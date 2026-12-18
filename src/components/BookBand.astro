@@ -1,0 +1,39 @@
+---
+// Reset Suite booking band: heading, Book button, phone note and the safety notes.
+import CtaBand from './CtaBand.astro';
+import Button from './Button.astro';
+import BookingNote from './BookingNote.astro';
+import { bookHref } from '../config';
+
+interface Props {
+  title: string;
+  tint: string;
+}
+const { title, tint } = Astro.props;
+---
+
+<CtaBand id="book" title={title} tint={tint} gap="var(--space-30)">
+  <Button href={bookHref}>Book a Reset Suite</Button>
+  <Fragment slot="notes">
+    <BookingNote />
+    <p class="note">You don’t need to be in therapy with us to book.</p>
+    <p class="caution">
+      Pregnant, or living with a pacemaker, another implanted device or a seizure condition? Please call before you book.
+    </p>
+  </Fragment>
+</CtaBand>
+
+<style>
+  .note {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    margin-top: var(--space-14);
+    max-width: 36em;
+  }
+  .caution {
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    margin-top: var(--space-10);
+    max-width: 36em;
+  }
+</style>

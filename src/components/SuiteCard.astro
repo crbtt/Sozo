@@ -1,0 +1,72 @@
+---
+// Reset Suites hub card: photo, room name, suite name, tagline and who it's for.
+import { Image } from 'astro:assets';
+import { photo } from '../lib/images';
+import { url } from '../lib/url';
+
+interface Props {
+  suite: { slug: string; name: string; room: string; accent: string; image: string; alt: string; tagline: string; forWhom: string };
+}
+const { suite } = Astro.props;
+const accent = `var(--color-${suite.accent})`;
+---
+
+<a href={url(`/reset-suites/${suite.slug}/`)} class="suite-card" style={`--accent: ${accent}`}>
+  <Image
+    src={photo(suite.image)}
+    alt={suite.alt}
+    widths={[480, 640, 960, 1280]}
+    sizes="(max-width: 1000px) 100vw, 620px"
+    class="photo"
+  />
+  <span class="room">{suite.room}</span>
+  <h3 class="title name">{suite.name}</h3>
+  <p class="tagline">{suite.tagline}</p>
+  <p class="for">{suite.forWhom}</p>
+</a>
+
+<style>
+  .suite-card {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0 var(--leaf-suite) 0 0;
+  }
+  .room {
+    display: block;
+    margin-top: var(--space-20);
+    font-size: var(--text-17);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-small);
+    color: var(--accent);
+  }
+  .name {
+    margin-top: var(--space-4);
+    font-size: var(--text-32);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
+  }
+  .suite-card:hover .name {
+    text-decoration-thickness: 2px;
+  }
+  .tagline {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    margin-top: var(--space-12);
+    font-weight: var(--weight-semibold);
+  }
+  .for {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-4);
+  }
+</style>

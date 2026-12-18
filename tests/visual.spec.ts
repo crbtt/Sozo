@@ -4,12 +4,13 @@
 // Tolerance, and why:
 // - Per-pixel color threshold 0.1 (pixelmatch default) with anti-aliasing ignored:
 //   absorbs sub-pixel text rendering differences.
-// - Up to MAX_DIFF_RATIO of pixels may differ: photos are re-encoded to AVIF/WebP
-//   by the build and fonts are self-hosted subsets rather than Google's CSS, so
-//   glyph rasterisation and image noise differ slightly everywhere. A real layout
-//   change (a missing line, a wrong size, a moved section) shifts everything
-//   below it and blows far past this limit.
-// - Page height may differ by up to MAX_HEIGHT_DELTA px for the same reasons.
+// - Up to MAX_DIFF_RATIO (1%) of pixels may differ. Photos are re-encoded to
+//   AVIF/WebP by the build and fonts are self-hosted rather than loaded from Google,
+//   so image noise and glyph edges can differ slightly; the homepage also has a
+//   pause button the design doesn't show (~0.1%). When this was written every page
+//   was at or below 0.11%. A real layout change (a missing line, a wrong size, a
+//   moved section) shifts everything below it and goes far past 1%.
+// - Page height may differ by up to MAX_HEIGHT_DELTA px (all pages matched exactly).
 // The actual screenshot and the diff image (changed pixels in red) are saved in
 // test-results/ and attached to the report: look at them, not just the number.
 import { test, expect } from '@playwright/test';
@@ -19,8 +20,8 @@ import pixelmatch from 'pixelmatch';
 import { designedPages } from './pages';
 import { loadEverything } from './helpers';
 
-const MAX_DIFF_RATIO = 0.03;
-const MAX_HEIGHT_DELTA = 24;
+const MAX_DIFF_RATIO = 0.01;
+const MAX_HEIGHT_DELTA = 8;
 
 test.use({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
 

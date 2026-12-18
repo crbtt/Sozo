@@ -1,0 +1,105 @@
+---
+// One Reset Suite page per entry in src/data/suites.json.
+// Designs: design-source/pages/Suite*.dc.html
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Button from '../../components/Button.astro';
+import BookingNote from '../../components/BookingNote.astro';
+import FocusSection from '../../components/FocusSection.astro';
+import ResetJourneys from '../../components/ResetJourneys.astro';
+import SoundBath from '../../components/SoundBath.astro';
+import OtherSuites from '../../components/OtherSuites.astro';
+import BookBand from '../../components/BookBand.astro';
+import { suites } from '../../data/suites.json';
+import { bookHref } from '../../config';
+import { photo } from '../../lib/images';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return suites.map((suite) => ({ params: { slug: suite.slug }, props: { suite } }));
+}
+
+const { suite } = Astro.props;
+type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
+---
+
+<BaseLayout
+  title={`${suite.name}, ${suite.room}`}
+  description={`${suite.name} (${suite.room}) at the SoZo Reset Suites in Sewickley, PA. ${suite.description}`}
+  path={`/reset-suites/${suite.slug}/`}
+  headerCta="book"
+>
+  <SplitHero tone={suite.tint as Tint} media="photo" mediaHeight="clamp(340px, 42vw, 600px)">
+    <a href={url('/reset-suites/')} class="crumb hub-link">The SoZo Reset Suites</a>
+    <p class="eyebrow" style={`color: var(--color-${suite.accent})`}>{suite.room}</p>
+    <h1>{suite.name}</h1>
+    <p class="tagline">{suite.tagline}</p>
+    <p class="lede">{suite.intro}</p>
+    <div class="book"><Button href={bookHref}>Book a Reset Suite</Button></div>
+    <BookingNote accent={suite.accent} />
+    <Image
+      slot="media"
+      src={photo(suite.image)}
+      alt={suite.alt}
+      widths={[480, 768, 1024, 1400]}
+      sizes="(max-width: 940px) 100vw, 50vw"
+      loading="eager"
+      fetchpriority="high"
+      class="hero-photo"
+    />
+  </SplitHero>
+
+  <FocusSection
+    variant="suite"
+    tagline={suite.forWhom}
+    text={suite.description}
+    listTitle="The experience includes"
+    items={suite.includes}
+    accent={suite.accent}
+  />
+
+  {
+    suite.journeys.length > 0 && (
+      <ResetJourneys
+        title="Make it a journey"
+        text={`Pair the ${suite.name.replace(/^The /, '')} with another suite.`}
+        tint={suite.tint}
+        ids={suite.journeys}
+      />
+    )
+  }
+  {suite.slug === 'sound' && <SoundBath />}
+
+  <OtherSuites current={suite.slug} />
+
+  <BookBand title="Ready for your reset?" tint={suite.closingTint} />
+</BaseLayout>
+
+<style>
+  .hub-link {
+    color: var(--color-ink);
+  }
+  .tagline {
+    font-size: var(--text-21);
+    line-height: var(--leading-body);
+    margin-top: var(--space-18);
+    font-weight: var(--weight-semibold);
+  }
+  .lede {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    margin-top: var(--space-14);
+    max-width: 30em;
+  }
+  .book {
+    margin-top: var(--space-30);
+  }
+  :global(.hero-photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

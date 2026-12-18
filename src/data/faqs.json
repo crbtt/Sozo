@@ -1,0 +1,21 @@
+{
+  "_comment": "Homepage 'Good to know.' questions, in order. The first one starts open.",
+  "faqs": [
+    {
+      "question": "Where is SoZo located?",
+      "answer": "We’re at 2000 Georgetown Drive, Suite 203, Sewickley, PA 15143."
+    },
+    {
+      "question": "What if I don’t know which therapist to choose?",
+      "answer": "Start by reaching out. We’ll talk through what you’re looking for and help you explore who’s available."
+    },
+    {
+      "question": "How do I find out about insurance and fees?",
+      "answer": "We accept most major health insurance plans, including Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Call us to confirm your coverage and payment options before you schedule."
+    },
+    {
+      "question": "Do I need to be in therapy to use the Reset Suites?",
+      "answer": "No. You can book a Reset Suite on its own, without a therapy appointment. Our team can help you decide which experiences are right for you. Please call before booking if you’re pregnant, or have a pacemaker, another implanted device or a seizure condition."
+    }
+  ]
+}

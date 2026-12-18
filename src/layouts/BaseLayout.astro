@@ -1,0 +1,138 @@
+---
+// Page shell: <head> (title, description, canonical, social tags, fonts, robots),
+// skip link, header, <main> and footer. Every page uses it.
+import { Font } from 'astro:assets';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header, { type HeaderCta } from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { config } from '../config';
+import { canonicalUrl, url } from '../lib/url';
+import site from '../data/site.json';
+import ogImage from '../assets/images/hero-stones-candles.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  /** Unique page title, without the site name. */
+  title: string;
+  description: string;
+  /** Path on the site, e.g. "/reset-suites/". Used for canonical and Open Graph URLs. */
+  path: string;
+  headerCta?: HeaderCta;
+  /** The homepage links its nav to its own sections. */
+  isHome?: boolean;
+  /** Keep this page out of search even after launch (style guide, 404). */
+  noindex?: boolean;
+  /** Emit MedicalBusiness structured data (homepage). */
+  structuredData?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  headerCta = 'therapist',
+  isHome = false,
+  noindex = false,
+  structuredData = false,
+} = Astro.props;
+
+const fullTitle = isHome ? `${config.name} | Therapy and wellness in Sewickley, PA` : `${title} | ${config.name}`;
+const canonical = canonicalUrl(path, config.canonicalDomain);
+const robots = config.preLaunch || noindex ? 'noindex, nofollow' : 'index, follow';
+const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
+const ogUrl = canonicalUrl(og.src.replace(import.meta.env.BASE_URL, '/'), config.canonicalDomain);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  name: config.name,
+  url: config.canonicalDomain + '/',
+  telephone: config.phone.e164,
+  email: config.email,
+  image: ogUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: config.address.street,
+    addressLocality: config.address.locality,
+    addressRegion: config.address.region,
+    postalCode: config.address.postalCode,
+    addressCountry: config.address.country,
+  },
+  areaServed: ['Sewickley, PA', 'Wexford, PA', 'Cranberry, PA'],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: site.hours.days,
+      opens: site.hours.opens,
+      closes: site.hours.closes,
+    },
+  ],
+  sameAs: [config.instagramUrl],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={url('favicon.png')} />
+    <meta name="theme-color" content="#FBFBFA" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={config.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content="Three smooth stones stacked between two lit candles, beside a white lotus" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
+    <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal' }]} />
+
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Header cta={headerCta} isHome={isHome} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--gutter);
+    top: var(--space-8);
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: var(--space-8) var(--space-16);
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-weight: var(--weight-semibold);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

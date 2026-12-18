@@ -1,0 +1,283 @@
+{
+  "_comment": "The six Relationship Labs, in display order. 'tint' is the background color (sage, lavender or aqua). 'waysToBegin' and 'programs' refer to ids in offerings.json and programs.json. 'art' is the circle drawing (viewBox 400x300); fills are sage, lavender or aqua, and ring: true draws a thin teal outline.",
+  "labs": [
+    {
+      "slug": "partnership",
+      "name": "The Partnership Lab",
+      "focusArea": "Couples & Premarital Counseling",
+      "summary": "Build a stronger foundation and navigate life’s challenges together.",
+      "tint": "lavender",
+      "intro": "Build a stronger foundation, deepen emotional intimacy and navigate life’s challenges together.",
+      "consultationLabel": "Schedule a relationship consultation",
+      "tagline": "Prepare. Strengthen. Rediscover.",
+      "taglineText": "Whether you are beginning your life as a couple or rediscovering one another after years together, our programs help you cultivate a more intentional and connected partnership.",
+      "workOnTogether": [
+        "Building a stronger foundation",
+        "Deepening emotional intimacy",
+        "Navigating life’s challenges together",
+        "Beginning your life as a couple",
+        "Rediscovering one another after years together"
+      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "relationship-intensives", "workshops-events"],
+      "programs": ["before-we-say-i-do", "rediscovering-us"],
+      "art": [
+        {
+          "cx": 152,
+          "cy": 150,
+          "r": 92,
+          "fill": "sage"
+        },
+        {
+          "cx": 248,
+          "cy": 150,
+          "r": 92,
+          "fill": "lavender"
+        }
+      ]
+    },
+    {
+      "slug": "reconnection",
+      "name": "The Reconnection Lab",
+      "focusArea": "Parent & Adult Offspring Reintroduction®",
+      "summary": "Rediscover one another beyond the patterns of the past.",
+      "tint": "aqua",
+      "intro": "As children become adults, the parent-child relationship must evolve. Explore changing roles, navigate unresolved hurts and rediscover one another beyond the patterns of the past.",
+      "consultationLabel": "Schedule a relationship consultation",
+      "tagline": "Rediscover. Understand. Reconnect.",
+      "taglineText": "Our signature programs help create opportunities for healthier, more meaningful adult-to-adult relationships.",
+      "workOnTogether": [
+        "Changing roles as children become adults",
+        "Unresolved hurts",
+        "Patterns of the past",
+        "A healthier adult-to-adult relationship"
+      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "relationship-intensives"],
+      "programs": ["meeting-each-other-again"],
+      "art": [
+        {
+          "cx": 128,
+          "cy": 150,
+          "r": 112,
+          "ring": true
+        },
+        {
+          "cx": 272,
+          "cy": 150,
+          "r": 112,
+          "ring": true
+        },
+        {
+          "cx": 128,
+          "cy": 150,
+          "r": 74,
+          "fill": "lavender"
+        },
+        {
+          "cx": 272,
+          "cy": 150,
+          "r": 74,
+          "fill": "aqua"
+        }
+      ]
+    },
+    {
+      "slug": "family",
+      "name": "The Family Lab",
+      "focusArea": "Family & Extended Family Therapy",
+      "summary": "Explore your family’s story and find healthier ways of moving forward.",
+      "tint": "sage",
+      "intro": "Every family has a story, shaped by generations of experiences, traditions and relationship patterns.",
+      "consultationLabel": "Schedule a relationship consultation",
+      "tagline": "Understand. Repair. Grow.",
+      "taglineText": "Together, we explore family dynamics, navigate difficult transitions and develop healthier ways of communicating, connecting and moving forward.",
+      "workOnTogether": [
+        "Family dynamics",
+        "Patterns passed down through generations",
+        "Difficult transitions",
+        "Healthier ways of communicating and connecting"
+      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "relationship-intensives"],
+      "programs": ["the-communication-reset"],
+      "art": [
+        {
+          "cx": 140,
+          "cy": 160,
+          "r": 92,
+          "fill": "sage"
+        },
+        {
+          "cx": 248,
+          "cy": 118,
+          "r": 70,
+          "fill": "lavender"
+        },
+        {
+          "cx": 292,
+          "cy": 206,
+          "r": 52,
+          "fill": "aqua"
+        },
+        {
+          "cx": 204,
+          "cy": 232,
+          "r": 34,
+          "fill": "lavender"
+        },
+        {
+          "cx": 330,
+          "cy": 98,
+          "r": 24,
+          "fill": "sage"
+        }
+      ]
+    },
+    {
+      "slug": "parenting",
+      "name": "The Parenting Lab",
+      "focusArea": "Parenting & Co-Parenting Support",
+      "summary": "Practical tools for raising emotionally resilient children, together or apart.",
+      "tint": "lavender",
+      "intro": "Parenting is an evolving journey that brings both joy and complexity.",
+      "consultationLabel": "Schedule a relationship consultation",
+      "tagline": "Guide. Collaborate. Nurture.",
+      "taglineText": "Develop practical tools for raising emotionally resilient children, navigating challenging developmental stages and creating cooperative parenting relationships, whether together or apart.",
+      "workOnTogether": [
+        "Raising emotionally resilient children",
+        "Challenging developmental stages",
+        "Cooperative parenting, together or apart"
+      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "workshops-events"],
+      "programs": ["parenting-as-a-team"],
+      "art": [
+        {
+          "cx": 134,
+          "cy": 118,
+          "r": 84,
+          "fill": "lavender"
+        },
+        {
+          "cx": 266,
+          "cy": 118,
+          "r": 84,
+          "fill": "sage"
+        },
+        {
+          "cx": 200,
+          "cy": 196,
+          "r": 62,
+          "fill": "aqua"
+        }
+      ]
+    },
+    {
+      "slug": "leadership",
+      "name": "The Leadership Lab",
+      "focusArea": "Workplace & Family Business Consulting",
+      "summary": "Create a workplace where people, teams and family businesses can thrive.",
+      "tint": "sage",
+      "intro": "Healthy businesses begin with healthy relationships.",
+      "consultationLabel": "Schedule a consultation",
+      "tagline": "Lead. Collaborate. Thrive.",
+      "taglineText": "Develop emotionally intelligent leadership, improve communication, navigate interpersonal challenges and create a workplace culture where individuals, teams and family-owned businesses can thrive.",
+      "workOnTogether": [
+        "Emotionally intelligent leadership",
+        "Better communication",
+        "Interpersonal challenges",
+        "Workplace culture",
+        "Family-owned businesses"
+      ],
+      "waysToBegin": ["professional-consulting", "signature-programs", "workshops-events"],
+      "programs": ["when-business-meets-family"],
+      "art": [
+        {
+          "cx": 200,
+          "cy": 66,
+          "r": 46,
+          "fill": "aqua"
+        },
+        {
+          "cx": 273,
+          "cy": 108,
+          "r": 46,
+          "fill": "sage"
+        },
+        {
+          "cx": 273,
+          "cy": 192,
+          "r": 46,
+          "fill": "lavender"
+        },
+        {
+          "cx": 200,
+          "cy": 234,
+          "r": 46,
+          "fill": "aqua"
+        },
+        {
+          "cx": 127,
+          "cy": 192,
+          "r": 46,
+          "fill": "sage"
+        },
+        {
+          "cx": 127,
+          "cy": 108,
+          "r": 46,
+          "fill": "lavender"
+        },
+        {
+          "cx": 200,
+          "cy": 150,
+          "r": 30,
+          "ring": true
+        }
+      ]
+    },
+    {
+      "slug": "connection",
+      "name": "The Connection Lab",
+      "focusArea": "Relationship Skills & Workshops",
+      "summary": "Learn and practice the skills that meaningful relationships are built on.",
+      "tint": "aqua",
+      "intro": "Meaningful relationships are built through skills we can learn and practice throughout our lives.",
+      "consultationLabel": "Schedule a relationship consultation",
+      "tagline": "Learn. Practice. Connect.",
+      "taglineText": "Our interactive workshops explore emotional intelligence, communication, boundaries, attachment and the art of navigating difficult conversations.",
+      "workOnTogether": [
+        "Emotional intelligence",
+        "Communication",
+        "Boundaries",
+        "Attachment",
+        "Difficult conversations"
+      ],
+      "waysToBegin": ["workshops-events", "signature-programs"],
+      "programs": ["the-communication-reset"],
+      "art": [
+        {
+          "cx": 84,
+          "cy": 172,
+          "r": 58,
+          "fill": "aqua"
+        },
+        {
+          "cx": 161,
+          "cy": 128,
+          "r": 58,
+          "fill": "sage"
+        },
+        {
+          "cx": 239,
+          "cy": 172,
+          "r": 58,
+          "fill": "lavender"
+        },
+        {
+          "cx": 316,
+          "cy": 128,
+          "r": 58,
+          "fill": "aqua"
+        }
+      ]
+    }
+  ]
+}

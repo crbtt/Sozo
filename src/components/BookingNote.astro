@@ -1,0 +1,34 @@
+---
+// "Call (412) 213-8195 to book. Online booking is coming soon." Shown only while
+// booking is by phone (config.bookingUrl empty or not https://).
+import { bookByPhone, config } from '../config';
+
+interface Props {
+  /** Phone link color: a Suite's accent on its hero, otherwise primary. */
+  accent?: string;
+}
+const { accent = 'primary' } = Astro.props;
+---
+
+{bookByPhone && (
+  <p class="booking-note">
+    Call{' '}
+    <a href={config.phone.href} style={`color: var(--color-${accent})`}>
+      {config.phone.display}
+    </a>{' '}
+    to book. Online booking is coming soon.
+  </p>
+)}
+
+<style>
+  .booking-note {
+    margin-top: var(--space-14);
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-ink);
+  }
+  a {
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+// Therapy topic pages (/therapy/anxiety/ etc.), one per entry in src/data/topic-pages.json.
+// No design exists: this template follows the Lab page layout (hero, "What we can work on
+// together", ways to begin, CTA band) using only existing components and tokens.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Button from '../../components/Button.astro';
+import FocusSection from '../../components/FocusSection.astro';
+import OfferingList from '../../components/OfferingList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { topics } from '../../data/topic-pages.json';
+import { config } from '../../config';
+import { photo } from '../../lib/images';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
+}
+
+const { topic } = Astro.props;
+
+// The homepage's approved service descriptions ("How we can help").
+const waysToBegin = [
+  {
+    name: 'Therapy and psychiatric care',
+    description:
+      'Individual, couples and family therapy tailored to you, with a psychiatric nurse practitioner on the team for medication questions.',
+  },
+  {
+    name: 'Wellness experiences',
+    description: 'Four sensory experiences that make space for rest, grounding and reconnection.',
+  },
+  { name: 'Mind-body care', description: 'Acupuncture and reflexology, on their own or alongside therapy.' },
+];
+const description =
+  topic.body[0].length > 155 ? topic.body[0].slice(0, topic.body[0].lastIndexOf(' ', 152)) + '…' : topic.body[0];
+---
+
+<BaseLayout title={topic.heading} description={description} path={`/therapy/${topic.slug}/`}>
+  <SplitHero tone="sage" media="photo" mediaHeight="clamp(300px, 38vw, 540px)">
+    <a href={url('/#therapy')} class="crumb">
+      Therapy and psychiatric care
+    </a>
+    <h1>{topic.label}</h1>
+    <p class="focus">{topic.heading}</p>
+    <div class="actions">
+      <Button href={config.intakeFormUrl}>Find your therapist</Button>
+      <Button href={config.phone.href} variant="secondary">
+        Call {config.phone.display}
+      </Button>
+    </div>
+    <Image
+      slot="media"
+      src={photo(topic.image)}
+      alt={topic.alt}
+      widths={[480, 768, 1024, 1400]}
+      sizes="(max-width: 940px) 100vw, 50vw"
+      loading="eager"
+      fetchpriority="high"
+      class="hero-photo"
+    />
+  </SplitHero>
+
+  <FocusSection text={topic.body} listTitle="What we can work on together" items={topic.approaches} />
+
+  <OfferingList title="Ways to begin" items={waysToBegin} />
+
+  <CtaBand
+    title="What if feeling better begins today?"
+    text="You bring yourself. We’ll help you find the way forward."
+    tint="lavender"
+  >
+    <Button href={config.intakeFormUrl}>Find your therapist</Button>
+    <Button href={config.phone.href} variant="secondary">
+      Call {config.phone.display}
+    </Button>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .focus {
+    font-size: var(--text-21);
+    line-height: var(--leading-body);
+    margin-top: var(--space-18);
+    font-weight: var(--weight-semibold);
+  }
+  :global(.hero-photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

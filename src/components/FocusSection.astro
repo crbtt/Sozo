@@ -1,0 +1,92 @@
+---
+// Italic tagline and paragraph on the left; a ruled list on the right
+// ("What we can work on together" on Lab and topic pages, "The experience includes" on Suites).
+interface Props {
+  tagline?: string;
+  text: string | string[];
+  listTitle: string;
+  items: string[];
+  /** Tagline color token name (primary, fire, earth, sound). */
+  accent?: string;
+  variant?: 'lab' | 'suite';
+}
+const { tagline, text, listTitle, items, accent = 'primary', variant = 'lab' } = Astro.props;
+const paragraphs = Array.isArray(text) ? text : [text];
+---
+
+<section class:list={['wrap', 'section', 'focus', variant]}>
+  <div class="left">
+    {tagline && (
+      <p class="display tagline" style={`color: var(--color-${accent})`}>
+        {tagline}
+      </p>
+    )}
+    {paragraphs.map((p) => (
+      <p class="text">{p}</p>
+    ))}
+  </div>
+  <div class="right">
+    <h2 class="title">{listTitle}</h2>
+    <ul>
+      {items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-36) var(--space-88);
+  }
+  .suite {
+    gap: var(--space-40) var(--space-88);
+  }
+  .left {
+    flex: 1 1 380px;
+  }
+  .right {
+    flex: 1.1 1 420px;
+    min-width: 0;
+  }
+  .tagline {
+    font-style: italic;
+    font-size: var(--text-tagline);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-h2);
+    text-wrap: balance;
+  }
+  .suite .tagline {
+    font-size: var(--text-suite-tagline);
+    line-height: var(--leading-suite-tagline);
+  }
+  .text {
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-20);
+    max-width: 29em;
+  }
+  .text:first-child {
+    margin-top: 0;
+  }
+  .suite .text {
+    margin-top: var(--space-22);
+    max-width: 30em;
+  }
+  ul {
+    list-style: none;
+    margin: var(--space-18) 0 0;
+    padding: 0;
+    border-bottom: var(--rule);
+  }
+  li {
+    border-top: var(--rule);
+    padding: var(--space-15) 0;
+    font-size: var(--text-20);
+    line-height: var(--leading-label);
+    font-weight: var(--weight-medium);
+  }
+</style>

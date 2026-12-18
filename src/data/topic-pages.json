@@ -1,0 +1,105 @@
+{
+  "_comment": "Therapy topic pages at /therapy/<slug>/. 'body' is the practice's own copy, taken word for word from the current site page named in 'source'; edit it only with the owner's approval. 'approaches' are the methods that copy names, listed under 'What we can work on together'. 'image' and 'alt' reuse a homepage photo and its approved alt text.",
+  "topics": [
+    {
+      "slug": "anxiety",
+      "label": "Anxiety and stress",
+      "heading": "Anxiety Treatment at SoZo Wellness Institute",
+      "source": "https://sozowellness.institute/anxiety",
+      "body": [
+        "At SoZo Wellness Institute, we understand anxiety not simply as a set of symptoms, but as a nervous system response shaped by brain circuitry and stress physiology. From a neuroscience perspective, anxiety occurs when the brain’s threat detection system (primarily the amygdala) becomes overactive, sending repeated “danger” signals to the body even when no real threat is present. This can lead to chronic activation of the stress response, affecting sleep, focus, mood, and overall well-being.",
+        "Our approach focuses on regulating and retraining the brain and nervous system. Through evidence-based therapy and integrative wellness treatments, we help calm the overactive threat response while strengthening the prefrontal cortex, the part of the brain responsible for reasoning, emotional regulation, and resilience. By combining neuroscience-informed psychotherapy with restorative wellness services such as red light therapy, nervous system regulation techniques, and holistic stress-reduction practices, we support the brain’s natural ability to heal and rebalance.",
+        "At SoZo, treatment is individualized and whole-person focused. We work with each client to create a personalized plan that supports neuroplasticity. Neuroplasticity being the brain’s ability to form new, healthier patterns of thinking and responding. Our goal is not just symptom relief, but helping clients experience a deeper sense of calm, clarity, and connection between mind and body.",
+        "Through this integrative, neuroscience-informed approach, SoZo Wellness Institute helps clients reset the nervous system, restore balance, and build lasting resilience to stress and anxiety."
+      ],
+      "approaches": [
+        "Neuroscience-informed psychotherapy",
+        "Red light therapy",
+        "Nervous system regulation techniques",
+        "Holistic stress-reduction practices"
+      ],
+      "image": "treatment-room-singing-bowl.jpg",
+      "alt": "A calm treatment room with a singing bowl"
+    },
+    {
+      "slug": "depression",
+      "label": "Depression and mood",
+      "heading": "Depression Therapy at SoZo Wellness Institute",
+      "source": "https://sozowellness.institute/depression-therapy",
+      "body": [
+        "At SoZo Wellness Institute, we understand depression as more than just feeling sad. It often reflects changes in the brain’s mood regulation, motivation, and stress response systems. From a neuroscience perspective, depression can occur when brain circuits involved in mood, energy, and reward (particularly those involving serotonin, dopamine, and the prefrontal cortex) become disregulated. This can lead to symptoms such as low mood, fatigue, loss of motivation, difficulty concentrating, and a reduced sense of hope or enjoyment in daily life.",
+        "Our approach focuses on helping clients re-engage the brain’s natural capacity for healing and change. Through evidence-based therapy and neuroscience-informed strategies, we work to strengthen emotional regulation, challenge unhelpful thought patterns, and gradually restore motivation and engagement with life. Treatment supports the brain’s ability to form new, healthier neural pathways through neuroplasticity, allowing clients to build resilience and regain a sense of balance.",
+        "At SoZo, depression therapy is individualized and compassionate. Each client begins with a comprehensive consultation to understand these unique experiences and needs. From there, we develop a personalized treatment plan that may include psychotherapy, nervous system regulation techniques, and integrative wellness services designed to support mood, energy, and overall well-being.",
+        "Our goal is to help clients restore hope, reconnect with meaning, and move toward a life that feels more fulfilling and balanced."
+      ],
+      "approaches": ["Psychotherapy", "Nervous system regulation techniques", "Integrative wellness services"],
+      "image": "reception.jpg",
+      "alt": "A sunlit reception area with soft chairs"
+    },
+    {
+      "slug": "trauma",
+      "label": "Trauma and healing",
+      "heading": "Trauma Therapy",
+      "source": "https://sozowellness.institute/trauma-therapy",
+      "body": [
+        "Over the past decade, the field of trauma therapy has advanced significantly. Research now shows that trauma is not just a memory, it is a physiological imprint on the nervous system. Evidence-based approaches such as EMDR, somatic therapies, and trauma-informed cognitive therapies demonstrate that the brain is capable of healing and change through neuroplasticity. Neuroscience continues to highlight the brain’s ability to form new pathways, helping individuals move from survival-based responses into greater regulation and resilience.",
+        "At Sozo Wellness Institute, our therapeutic approach to trauma work begins with an empathetic desire to meet our clients where they are now and support them as they safely process and heal from experiences that have overwhelmed the nervous system and continue to impact thoughts, emotions, and daily functioning. Trauma can stem from a single event or ongoing experiences, and it often lives on in the body and brain long after the event has passed. This results in shaping patterns of reactivity, avoidance, and disconnection.",
+        "Our approach is trauma-informed, neuroscience-based, and deeply individualized. We integrate a range of evidence-based modalities, including Cognitive Behavioral Therapy (CBT), somatic-based interventions, mindfulness practices, elements of Emotionally Focused Therapy (EFT), and Attachment Theory. This allows us to address trauma from both/either a top-down (cognitive) and bottom-up (body-based) perspective.",
+        "Trauma treatment has the goal of building safety and stabilization while creating a foundation for healing. We support our clients in developing skills for emotional regulation, grounding, and nervous system awareness. If therapeutically appropriate we guide the gradual processing of traumatic experiences in a way that feels manageable, empowering, and non-retraumatizing.",
+        "This approach is not necessarily about reliving the past, it’s about changing your relationship to it. Wounds become scars and that is ok. Through this work, clients often experience a reduction in anxiety, hypervigilance, and emotional distress, while building a greater sense of control and envisioning the life they were meant to live."
+      ],
+      "approaches": [
+        "Cognitive Behavioral Therapy (CBT)",
+        "Somatic-based interventions",
+        "Mindfulness practices",
+        "Elements of Emotionally Focused Therapy (EFT)",
+        "Attachment Theory"
+      ],
+      "image": "lavender-sunset.jpg",
+      "alt": "Lavender in bloom with the sun setting behind it"
+    },
+    {
+      "slug": "grief",
+      "label": "Grief and loss",
+      "heading": "Grief Therapy",
+      "source": "https://sozowellness.institute/grief-therapy",
+      "body": [
+        "We understand that grief is a deeply personal and often complex experience that can impact every part of your life. Whether you are navigating the loss of a loved one, a relationship, a life transition, or an anticipated loss, our grief therapy services provide a compassionate and supportive space to process your experience at your own pace.",
+        "Grounded in neuroscience and an integrative, evidence-based approach, our work draws from The Kübler-Ross model, Emotionally Focused Therapy (EFT), mindfulness-based practices, and elements of Acceptance and Commitment Therapy (ACT) to support both emotional processing and nervous system regulation. We help clients understand how grief lives in both the mind and body, while building awareness of thought patterns, emotional responses, and behavioral shifts that can occur throughout the grieving process.",
+        "There is no “right” way to grieve. Our approach focuses on honoring your unique experience while gently helping you move through waves of sadness, anger, guilt, confusion, or numbness with greater self-compassion and clarity. Through reflective conversation, meaning-making, and skill-building interventions, we support clients in developing coping strategies, processing unresolved emotions, and reconnecting with a sense of purpose.",
+        "We also incorporate elements of narrative therapy and family systems work when appropriate, helping clients explore the ongoing relationship with what has been lost and how it fits into their evolving identity and life story.",
+        "At SoZo, our goal is not to “move on” from grief, but to help you integrate it in a way that allows for healing, resilience, and continued growth. This creates space for both remembrance and renewed engagement in life."
+      ],
+      "approaches": [
+        "The Kübler-Ross model",
+        "Emotionally Focused Therapy (EFT)",
+        "Mindfulness-based practices",
+        "Elements of Acceptance and Commitment Therapy (ACT)",
+        "Narrative therapy",
+        "Family systems work"
+      ],
+      "image": "hero-stones-candles.jpg",
+      "alt": "Three smooth stones stacked between two lit candles, beside a white lotus"
+    },
+    {
+      "slug": "adhd",
+      "label": "ADHD",
+      "heading": "ADHD Treatment at SoZo Wellness Institute",
+      "source": "https://sozowellness.institute/adhd-treatment",
+      "body": [
+        "At SoZo Wellness Institute, we approach ADHD through a neuroscience-informed, whole-brain perspective. ADHD is not simply a problem of attention, it reflects differences in how the brain regulates dopamine, motivation, executive functioning, and emotional control. Key brain networks involved in focus and self-regulation, including the prefrontal cortex, may have difficulty coordinating attention, impulse control, and task initiation. This can lead to challenges with focus, organization, motivation, and follow-through.",
+        "Our treatment approach focuses on strengthening the brain systems that support attention, regulation, and motivation. Through evidence-based therapy and neuroscience-informed strategies, we help clients develop practical skills that improve executive functioning while supporting the brain’s natural capacity for neuroplasticity.",
+        "At SoZo, ADHD treatment is highly individualized. Each client begins with a comprehensive consultation where we identify their unique strengths, challenges, and nervous system patterns. From there, we create a personalized plan that may include therapeutic support, executive functioning strategies, nervous system regulation, and integrative wellness services designed to improve mental clarity, energy, and focus.",
+        "Our goal is not just to manage ADHD symptoms but to help individuals optimize how their brain works. This supports better concentration, improved motivation, emotional balance, and overall well-being. At SoZo Wellness Institute, we empower clients to understand their brain, build effective tools, and move toward greater success in school, work, and life."
+      ],
+      "approaches": [
+        "Therapeutic support",
+        "Executive functioning strategies",
+        "Nervous system regulation",
+        "Integrative wellness services"
+      ],
+      "image": "reset-suite-recliners.jpg",
+      "alt": "Two reclining chairs in warm, low light"
+    }
+  ]
+}

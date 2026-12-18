@@ -1,0 +1,81 @@
+---
+// The Sound Bath: on the Reset Suites hub and the Somatic Sound Reset page.
+import { Image } from 'astro:assets';
+import { photo } from '../lib/images';
+import { config } from '../config';
+---
+
+<section id="sound-bath" class="wrap section sound-bath">
+  <div class="photo-col">
+    <Image
+      src={photo('singing-bowl-ripples.jpg')}
+      alt="Sound ripples shimmering inside a singing bowl"
+      widths={[400, 600, 900]}
+      sizes="(max-width: 800px) 100vw, 520px"
+      class="photo"
+    />
+  </div>
+  <div class="text-col">
+    <p class="eyebrow">Guided wellness experience</p>
+    <h2 class="h2">The Sound Bath</h2>
+    <p class="tagline">Listen. Let go. Be present.</p>
+    <p class="text muted">
+      Immerse yourself in the resonant tones of crystal singing bowls during a therapist-led, trauma-informed
+      experience. Allow sound to become an invitation to slow down, practice mindfulness and make space for reflection.
+    </p>
+    <p class="text for">For those seeking meditative rest and present-moment awareness.</p>
+    <p class="text for">
+      <strong>Offered at select times, for individuals or groups.</strong> Call{' '}
+      <a href={config.phone.href}>{config.phone.display}</a> for upcoming dates.
+    </p>
+  </div>
+</section>
+
+<style>
+  .sound-bath {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-40) var(--space-80);
+  }
+  .photo-col {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0 var(--leaf-square) 0 0;
+  }
+  .text-col {
+    flex: 1.2 1 420px;
+    min-width: 0;
+  }
+  .tagline {
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    margin-top: var(--space-16);
+    font-weight: var(--weight-semibold);
+  }
+  .text {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    max-width: 32em;
+  }
+  .muted {
+    color: var(--color-muted);
+    margin-top: var(--space-12);
+  }
+  .for {
+    margin-top: var(--space-14);
+  }
+  strong {
+    font-weight: var(--weight-semibold);
+  }
+  a {
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+</style>

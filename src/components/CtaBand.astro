@@ -1,0 +1,41 @@
+---
+// Closing call-to-action band: heading, optional paragraph, then buttons (default slot)
+// and any notes (slot "notes").
+interface Props {
+  title: string;
+  text?: string;
+  tint: string;
+  id?: string;
+  /** Space above the buttons (design: 32px on Lab pages, 30px on Suites). */
+  gap?: string;
+}
+const { title, text, tint, id, gap = 'var(--space-32)' } = Astro.props;
+---
+
+<section id={id} style={`background: var(--color-${tint}-tint)`}>
+  <div class="wrap section">
+    <h2 class="h2">{title}</h2>
+    {text && <p class="text">{text}</p>}
+    <div class="actions" style={`margin-top: ${gap}`}>
+      <slot />
+    </div>
+    <slot name="notes" />
+  </div>
+</section>
+
+<style>
+  h2 {
+    max-width: 16em;
+  }
+  .text {
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    margin-top: var(--space-18);
+    max-width: 36em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-14);
+  }
+</style>

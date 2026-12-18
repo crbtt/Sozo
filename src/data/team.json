@@ -1,0 +1,28 @@
+{
+  "_comment": "To add someone: put their photo in src/assets/team/ (named after them, e.g. jane-doe.jpg), then add an entry. 'founders' show large; 'team' show in the grid below. 'background' is the tint shown while the photo loads: sage, lavender or aqua.",
+  "founders": [
+    {
+      "name": "Virginia Corbett",
+      "credentials": "LPC, BCC, co-founder",
+      "photo": "virginia-corbett.jpg",
+      "background": "sage"
+    },
+    { "name": "Anna Edwards", "credentials": "LPC, co-founder", "photo": "anna-edwards.jpg", "background": "lavender" }
+  ],
+  "team": [
+    { "name": "Kelly Penz", "credentials": "Practice Manager", "photo": "kelly-penz.jpg", "background": "aqua" },
+    {
+      "name": "Victoria Kunselman",
+      "credentials": "DNP, CRNP, PMHNP-BC",
+      "photo": "victoria-kunselman.jpg",
+      "background": "sage"
+    },
+    {
+      "name": "Phoebe Schweers",
+      "credentials": "M.S.Ed., LAPC",
+      "photo": "phoebe-schweers.jpg",
+      "background": "lavender"
+    },
+    { "name": "Ginneene Barone", "credentials": "M.A., LPC", "photo": "ginneene-barone.jpg", "background": "aqua" }
+  ]
+}

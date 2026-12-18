@@ -1,0 +1,82 @@
+---
+// Homepage team: founders large, everyone else in a four-column grid. Data: src/data/team.json.
+import { Image } from 'astro:assets';
+import { founders, team } from '../data/team.json';
+import { portrait } from '../lib/images';
+---
+
+<div class="founders">
+  {founders.map((person) => (
+    <div>
+      <Image
+        src={portrait(person.photo)}
+        alt={`Portrait of ${person.name}`}
+        widths={[400, 640, 900]}
+        sizes="(max-width: 700px) 100vw, 620px"
+        class="photo founder-photo"
+        style={`background: var(--color-portrait-${person.background})`}
+      />
+      <h3 class="title founder-name">{person.name}</h3>
+      <p class="credentials">{person.credentials}</p>
+    </div>
+  ))}
+</div>
+<div class="team">
+  {team.map((person) => (
+    <div>
+      <Image
+        src={portrait(person.photo)}
+        alt={`Portrait of ${person.name}`}
+        widths={[200, 320, 600]}
+        sizes="(max-width: 700px) 50vw, 300px"
+        class="photo team-photo"
+        style={`background: var(--color-portrait-${person.background})`}
+      />
+      <h3 class="title team-name">{person.name}</h3>
+      <p class="credentials">{person.credentials}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .founders {
+    margin-top: var(--space-52);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-40) var(--space-28);
+  }
+  .team {
+    margin-top: var(--space-48);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(140px, 20%), 1fr));
+    gap: var(--space-36) clamp(18px, 2vw, 28px);
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: 50% 0%;
+  }
+  .founder-photo {
+    aspect-ratio: 5 / 4;
+    border-radius: 0 var(--leaf-founder) 0 0;
+  }
+  .team-photo {
+    aspect-ratio: 1 / 1;
+    border-radius: 0 var(--leaf-team) 0 0;
+  }
+  .founder-name {
+    font-size: var(--text-30);
+    margin-top: var(--space-18);
+  }
+  .team-name {
+    font-size: var(--text-23);
+    margin-top: var(--space-18);
+  }
+  .credentials {
+    font-size: var(--text-16);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+// Homepage "How we can help" card: leaf-cornered photo, color bar, title, text and a link.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import TextLink from './TextLink.astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  bar: 'sage' | 'lavender' | 'aqua';
+  title: string;
+  text: string;
+  linkLabel: string;
+  href: string;
+}
+const { image, alt, bar, title, text, linkLabel, href } = Astro.props;
+---
+
+<article class="card">
+  <Image
+    src={image}
+    alt={alt}
+    widths={[400, 600, 800]}
+    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px"
+    class="photo"
+  />
+  <div class="bar" style={`background: var(--color-${bar})`}></div>
+  <div class="body">
+    <h3 class="title">{title}</h3>
+    <p class="text">{text}</p>
+    <div class="link">
+      <TextLink href={href}>{linkLabel}</TextLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0 var(--leaf-card) 0 0;
+  }
+  .bar {
+    height: var(--accent-bar);
+  }
+  .body {
+    padding: var(--space-28) var(--space-28) var(--space-22);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .text {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-14);
+  }
+  .link {
+    margin-top: auto;
+  }
+</style>

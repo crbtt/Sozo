@@ -1,0 +1,84 @@
+---
+// One Relationship Lab page per entry in src/data/labs.json.
+// Designs: design-source/pages/Lab*.dc.html (all six share this layout).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import LabArt from '../../components/LabArt.astro';
+import Button from '../../components/Button.astro';
+import FocusSection from '../../components/FocusSection.astro';
+import JourneyBand from '../../components/JourneyBand.astro';
+import OfferingList from '../../components/OfferingList.astro';
+import ProgramCards from '../../components/ProgramCards.astro';
+import OtherLabs from '../../components/OtherLabs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { labs } from '../../data/labs.json';
+import { config } from '../../config';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return labs.map((lab) => ({ params: { slug: lab.slug }, props: { lab } }));
+}
+
+const { lab } = Astro.props;
+---
+
+<BaseLayout
+  title={`${lab.name}: ${lab.focusArea}`}
+  description={`${lab.focusArea} at the SoZo Relationship Lab® in Sewickley, PA. ${lab.intro}`}
+  path={`/relationship-lab/${lab.slug}/`}
+  headerCta="consultation"
+>
+  <SplitHero tone={lab.tint as 'sage' | 'lavender' | 'aqua'} media="art">
+    <a href={url('/relationship-lab/')} class="crumb">
+      The SoZo Relationship Lab®
+    </a>
+    <h1>{lab.name}</h1>
+    <p class="focus">{lab.focusArea}</p>
+    <p class="lede">{lab.intro}</p>
+    <div class="actions">
+      <Button href={config.intakeFormUrl}>{lab.consultationLabel}</Button>
+    </div>
+    <LabArt slot="media" art={lab.art} width="94%" maxWidth="560px" />
+  </SplitHero>
+
+  <FocusSection
+    tagline={lab.tagline}
+    text={lab.taglineText}
+    listTitle="What we can work on together"
+    items={lab.workOnTogether}
+  />
+
+  <JourneyBand />
+
+  <OfferingList title="Ways to begin" ids={lab.waysToBegin} />
+
+  <ProgramCards ids={lab.programs} tint={lab.tint} />
+
+  <OtherLabs current={lab.slug} />
+
+  <CtaBand
+    title="Stronger relationships begin with intentional connection."
+    text="Tell us what you’re hoping for, and we’ll help you find the right place to start."
+    tint="lavender"
+  >
+    <Button href={config.intakeFormUrl}>{lab.consultationLabel}</Button>
+    <Button href={config.phone.href} variant="secondary">
+      Call {config.phone.display}
+    </Button>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .focus {
+    font-size: var(--text-21);
+    line-height: var(--leading-body);
+    margin-top: var(--space-18);
+    font-weight: var(--weight-semibold);
+  }
+  .lede {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    margin-top: var(--space-16);
+    max-width: 30em;
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+// Signature Reset Journey cards on a tinted band (hub: "What kind of reset do you need today?",
+// Suite pages: "Make it a journey"). Data: src/data/reset-journeys.json.
+import { journeys } from '../data/reset-journeys.json';
+
+interface Props {
+  title: string;
+  text: string;
+  tint: string;
+  ids?: string[];
+}
+const { title, text, tint, ids } = Astro.props;
+const list = ids
+  ? ids.map((id) => {
+      const found = journeys.find((j) => j.id === id);
+      if (!found) throw new Error(`Unknown journey id "${id}" (see src/data/reset-journeys.json)`);
+      return found;
+    })
+  : journeys;
+---
+
+<section id="menu" style={`background: var(--color-${tint}-tint)`}>
+  <div class="wrap section">
+    <h2 class="h2">{title}</h2>
+    <p class="intro">{text}</p>
+    <ul>
+      {list.map((j) => (
+        <li>
+          <div class="bars" aria-hidden="true">
+            {j.bars.map((bar) => (
+              <span style={`background: var(--color-${bar})`} />
+            ))}
+          </div>
+          <div class="body">
+            <p class="display feeling">{j.feeling}</p>
+            <h3 class="title name">{j.name}</h3>
+            <p class="text">{j.description}</p>
+            <p class="suites">{j.suites}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .intro {
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    margin-top: var(--space-16);
+  }
+  ul {
+    list-style: none;
+    margin: var(--space-44) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: var(--space-28);
+  }
+  li {
+    background: var(--color-white);
+    display: flex;
+    flex-direction: column;
+  }
+  .bars {
+    display: flex;
+  }
+  .bars span {
+    flex: 1;
+    height: var(--accent-bar);
+  }
+  .body {
+    padding: var(--space-28) var(--space-30) var(--space-30);
+  }
+  .feeling {
+    font-style: italic;
+    font-size: var(--text-32);
+    line-height: var(--leading-tight);
+    color: var(--color-primary);
+  }
+  .name {
+    margin-top: var(--space-14);
+    font-size: var(--text-25);
+  }
+  .text {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-8);
+  }
+  .suites {
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    margin-top: var(--space-14);
+    font-weight: var(--weight-semibold);
+  }
+</style>

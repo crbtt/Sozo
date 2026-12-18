@@ -1,0 +1,52 @@
+---
+// Section opening: optional eyebrow and an h2 on the left, a short paragraph on the right.
+// Put the heading text in the default slot (it may include <em class="accent">).
+interface Props {
+  eyebrow?: string;
+  text?: string;
+  /** Homepage sections use a slightly larger h2. */
+  home?: boolean;
+  /** Paragraph width in em (design: 30 on the homepage, 32 on hubs). */
+  textWidth?: number;
+}
+const { eyebrow, text, home = false, textWidth = 30 } = Astro.props;
+---
+
+<div class="intro">
+  {eyebrow ? (
+    <div class="heading">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class:list={['h2', { 'h2-home': home }]}>
+        <slot />
+      </h2>
+    </div>
+  ) : (
+    <h2 class:list={['h2', 'heading', { 'h2-home': home }]}>
+      <slot />
+    </h2>
+  )}
+  {text && (
+    <p class="text" style={`max-width: ${textWidth}em`}>
+      {text}
+    </p>
+  )}
+</div>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-20) var(--space-72);
+  }
+  .heading {
+    flex: 1 1 420px;
+  }
+  .text {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    flex: 1 1 340px;
+  }
+</style>

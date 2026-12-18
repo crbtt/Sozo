@@ -1,0 +1,85 @@
+---
+// Heading on the left, a ruled definition list of Relationship Lab offerings on the right.
+// Hub: "Discover your path to connection" (all offerings). Lab pages: "Ways to begin" (a subset).
+// Topic pages pass their own items.
+import { offerings } from '../data/offerings.json';
+
+interface Props {
+  title: string;
+  text?: string;
+  /** Offering ids from offerings.json, in order. */
+  ids?: string[];
+  /** Or explicit items, for pages outside the Relationship Lab. */
+  items?: { name: string; description: string }[];
+  id?: string;
+}
+const { title, text, ids, items, id } = Astro.props;
+const list =
+  items ??
+  (ids ?? offerings.map((o) => o.id)).map((oid) => {
+    const found = offerings.find((o) => o.id === oid);
+    if (!found) throw new Error(`Unknown offering id "${oid}" (see src/data/offerings.json)`);
+    return found;
+  });
+---
+
+<section id={id} class:list={['wrap', 'section', 'offerings', { 'has-text': text }]}>
+  <div class="left">
+    <h2 class="h2">{title}</h2>
+    {text && <p class="text">{text}</p>}
+  </div>
+  <dl>
+    {list.map((o) => (
+      <div>
+        <dt class="display">{o.name}</dt>
+        <dd>{o.description}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .offerings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-36) var(--space-88);
+  }
+  .left {
+    flex: 1 1 320px;
+  }
+  .has-text .left {
+    flex-basis: 340px;
+  }
+  .text {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-18);
+    max-width: 26em;
+  }
+  dl {
+    margin: 0;
+    flex: 1.5 1 480px;
+    min-width: 0;
+    border-bottom: var(--rule);
+  }
+  dl > div {
+    padding: var(--space-20) 0;
+    border-top: var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-28);
+    align-items: baseline;
+  }
+  dt {
+    font-size: var(--text-24);
+    line-height: var(--leading-dt);
+    flex: 1 1 210px;
+  }
+  dd {
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    flex: 1.5 1 260px;
+  }
+</style>

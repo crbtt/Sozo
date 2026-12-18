@@ -1,0 +1,88 @@
+{
+  "_comment": "The four Reset Suites, in display order. 'accent' is the room's text color (fire, earth, primary or sound); 'tint' the hero background (ember, sage, aqua or lavender). 'journeys' are ids from reset-journeys.json shown under 'Make it a journey'; leave empty to hide that section. 'closingTint' is the 'Ready for your reset?' band.",
+  "suites": [
+    {
+      "slug": "energy",
+      "name": "The Energy Reset",
+      "room": "The Fire Room",
+      "accent": "fire",
+      "tint": "ember",
+      "image": "suite-energy-salt-stones.jpg",
+      "alt": "Glowing amber salt stones",
+      "tagline": "Activate. Restore. Recharge.",
+      "forWhom": "For those seeking renewal, rest and a fresh start.",
+      "homeSummary": "Red light, a calming salt environment and gentle vibration.",
+      "intro": "When life leaves you feeling depleted, stagnant or uninspired, immerse yourself in a restorative environment designed to encourage renewal.",
+      "description": "Our Energy Reset combines red light, a calming salt environment and gentle sensory stimulation to create space for renewed vitality and intention.",
+      "includes": ["Red light therapy", "Himalayan salt environment", "InHarmony sound and vibration mat"],
+      "journeys": ["burnout", "calm", "clarity"],
+      "closingTint": "sage"
+    },
+    {
+      "slug": "grounding",
+      "name": "The Grounding Reset",
+      "room": "The Earth Room",
+      "accent": "earth",
+      "tint": "sage",
+      "image": "suite-grounding-stone-sand.jpg",
+      "alt": "A smooth dark stone in raked sand",
+      "tagline": "Rest. Reconnect. Stabilize.",
+      "forWhom": "For those feeling scattered, overstimulated or in need of stillness.",
+      "homeSummary": "PEMF mats, zero-gravity lounges and restorative stillness.",
+      "intro": "Step away from the demands and overstimulation of everyday life.",
+      "description": "Gentle sensory experiences, supportive positioning and restorative stillness invite you to slow down, reconnect with your body and cultivate a sense of grounding.",
+      "includes": [
+        "Pulsed electromagnetic field (PEMF) mats",
+        "Zero-gravity lounges",
+        "Optional weighted blankets",
+        "Calming sensory environment"
+      ],
+      "journeys": ["calm", "clarity", "ground"],
+      "closingTint": "lavender"
+    },
+    {
+      "slug": "vagus",
+      "name": "The Vagus Reset",
+      "room": "The Beach Room",
+      "accent": "primary",
+      "tint": "aqua",
+      "image": "suite-vagus-water-ripples.jpg",
+      "alt": "Warm and aqua light rippling across dark water",
+      "tagline": "Exhale. Unwind. Rebalance.",
+      "forWhom": "For those feeling tense, overwhelmed or unable to switch off.",
+      "homeSummary": "A zero-gravity massage chair with ocean sights and sounds.",
+      "intro": "Give yourself permission to slow down.",
+      "description": "Inspired by the restorative qualities of the ocean, this experience combines gentle massage, soothing sounds and intentional sensory elements to create an inviting space for relaxation and emotional ease.",
+      "includes": [
+        "Zero-gravity massage chair",
+        "Ocean imagery and soundscapes",
+        "Light-based sensory experiences",
+        "Optional aromatherapy"
+      ],
+      "journeys": ["burnout", "calm", "ground"],
+      "closingTint": "sage"
+    },
+    {
+      "slug": "sound",
+      "name": "The Somatic Sound Reset",
+      "room": "The Sound Room",
+      "accent": "sound",
+      "tint": "lavender",
+      "image": "suite-sound-galaxy.jpg",
+      "alt": "A soft lavender and aqua galaxy of light",
+      "tagline": "Immerse. Experience. Reconnect.",
+      "forWhom": "For those seeking a quiet, inward-focused sensory experience.",
+      "homeSummary": "Soothing audio, gentle vibration and low, ambient light.",
+      "intro": "Explore the connection between sound, vibration and body awareness.",
+      "description": "This immersive experience invites you to step away from external distractions and turn your attention inward through soothing audio, gentle vibration and ambient lighting.",
+      "includes": [
+        "Vibroacoustic sound mat",
+        "Immersive headphones",
+        "Galaxy projection",
+        "A low-light sensory environment"
+      ],
+      "journeys": [],
+      "closingTint": "sage"
+    }
+  ]
+}

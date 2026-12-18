@@ -1,0 +1,78 @@
+---
+// "Explore the other suites": small cards for every Suite except the current one.
+import { Image } from 'astro:assets';
+import { suites } from '../data/suites.json';
+import { photo } from '../lib/images';
+import { url } from '../lib/url';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+---
+
+<section class="wrap section">
+  <h2 class="h2">Explore the other suites</h2>
+  <ul>
+    {suites
+      .filter((s) => s.slug !== current)
+      .map((s) => (
+        <li>
+          <a href={url(`/reset-suites/${s.slug}/`)} style={`--accent: var(--color-${s.accent})`}>
+            <Image
+              src={photo(s.image)}
+              alt={s.alt}
+              widths={[400, 640, 840]}
+              sizes="(max-width: 900px) 100vw, 400px"
+              class="photo"
+            />
+            <span class="room">{s.room}</span>
+            <span class="display name">{s.name}</span>
+          </a>
+        </li>
+      ))}
+  </ul>
+</section>
+
+<style>
+  ul {
+    list-style: none;
+    margin: var(--space-34) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-32) var(--space-28);
+  }
+  a {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0 var(--leaf-mini) 0 0;
+  }
+  .room {
+    display: block;
+    margin-top: var(--space-14);
+    font-size: var(--text-16);
+    font-weight: var(--weight-semibold);
+    color: var(--accent);
+  }
+  .name {
+    display: block;
+    margin-top: var(--space-2);
+    font-size: var(--text-25);
+    line-height: var(--leading-snug);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  a:hover .name {
+    text-decoration-thickness: 2px;
+  }
+</style>

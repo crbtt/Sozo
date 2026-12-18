@@ -82,7 +82,7 @@ After the workflow is merged to `main`:
 ## Order of work
 
 1. The owner decides step 0.1.
-2. Update `docs/claude-code-prompt.md` as in step 1.
+2. ~~Update `docs/claude-code-prompt.md` as in step 1.~~ Done.
 3. Run the build with Claude Code. The deploy workflow (step 2) is part of its final "SEO and hosting" commit.
 4. The owner does step 3 and gets the preview link.
 5. Later: go live (step 4).

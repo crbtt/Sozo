@@ -24,6 +24,12 @@ Use **Astro** (latest stable) and generate a fully static site. Use plain CSS wi
 
 Why: the owner will make future changes by asking Claude, so the code has to be simple, readable and quick to edit. Static output also keeps the site fast, cheap to host and low-maintenance.
 
+The site is hosted on **GitHub Pages**, first at a sub-path preview (`https://crbtt.github.io/Sozo/`) and later at `https://sozowellness.institute/`. Build for both from day one:
+- In `astro.config.mjs`, read `site` and `base` from environment variables (`SITE_URL`, `SITE_BASE`). Preview: `https://crbtt.github.io` and `/Sozo`. Live: `https://sozowellness.institute` and `/`. Local `astro dev` and `astro build` default to the preview values.
+- **Every internal URL must respect the base path:** links, images, videos, posters, fonts, favicon, the logo, `#anchor` links to the homepage and the 404 page's links. Use Astro image imports and one small `url()` helper built on `import.meta.env.BASE_URL`. Never hard-code `href="/…"` or `src="/…"`.
+- Keep the **canonical domain** (`https://sozowellness.institute`) as its own config value, separate from `site`. Canonical tags, Open Graph URLs, the sitemap and JSON-LD always use it.
+- Set `trailingSlash: 'always'` and `build.format: 'directory'`, so each page is a folder with `index.html`. GitHub Pages URLs are case-sensitive, so keep every URL lowercase.
+
 Keep content that will change in **one obvious place**: `src/data/*.json` or Astro content collections for team members, programs (with a `comingSoon` flag), labs, suites, FAQs, hours and contact details. Then a request like "move Rediscovering Us off Coming soon" or "add a new therapist" means editing one data file.
 </tech_stack>
 
@@ -60,29 +66,42 @@ Keep content that will change in **one obvious place**: `src/data/*.json` or Ast
 - **Health-site privacy:** add **no analytics, tracking pixels, chat widgets or third-party scripts.** Visitors to a mental health site shouldn't be tracked without the owner's explicit decision. No forms on this site collect health information; intake stays in the Google Form for now.
 - **Safety:** keep the crisis notice in every footer exactly as designed ("We don't provide emergency care through this site… call or text 988… or call 911 in an emergency").
 - **SEO basics:** a unique `<title>` and meta description per page (taken from the design copy), Open Graph tags, a sitemap, a canonical domain of `https://sozowellness.institute` and `LocalBusiness`/`MedicalBusiness` JSON-LD with the address, phone and hours from the footer (Monday to Friday, 9 am to 8 pm).
-- **Pre-launch lock:** the site must **not be indexed yet**. Add `noindex` to every page and a disallow-all `robots.txt`, both controlled by one `PRE_LAUNCH=true` setting, so going live means changing one flag.
+- **Pre-launch lock:** the site must **not be indexed yet**. Add `noindex` to every page and a disallow-all `robots.txt`, both controlled by one `PRE_LAUNCH` environment variable (`true` by default), so going live means changing one flag.
+- **Security without server headers:** GitHub Pages can't set HTTP headers. Add a strict `<meta http-equiv="Content-Security-Policy">` (self-hosted fonts and no third-party scripts make `default-src 'self'` workable; allow only what the pages really need) and `<meta name="referrer" content="strict-origin-when-cross-origin">` to every page.
 - **Performance:** aim for Lighthouse 90+ on Performance, Accessibility, Best Practices and SEO on mobile.
 </quality_bar>
 
 <hosting>
-The owner wants a **preview link only for now**; the live domain stays where it is until they decide to switch. The repo is private, so set the project up for **Netlify** with a `netlify.toml` for build settings and security headers. Then write `docs/DEPLOY.md` with plain-English, click-by-click steps for a non-technical owner: create a free Netlify account, import this GitHub repo and get the preview link. Add a later section on pointing `sozowellness.institute` at the new site, plus a list of 301 redirects from old-site URLs to new ones (at least the five topic pages and `/client-login`) for when they go live.
+The owner wants a **preview link only for now**; the live domain stays where it is until they decide to switch. Host on **GitHub Pages**, deployed by GitHub Actions. Do **not** add Netlify files.
 
-Don't create accounts, buy anything, change DNS or touch the live site.
+- **Deploy workflow:** add `.github/workflows/deploy.yml`. It runs on push to `main` and on manual `workflow_dispatch`. A build job uses the official `withastro/action` to build and upload `dist/` as a Pages artifact. A deploy job uses `actions/deploy-pages`. Set permissions `contents: read`, `pages: write`, `id-token: write` and a `pages` concurrency group. Put `PRE_LAUNCH`, `SITE_URL` and `SITE_BASE` in the workflow's `env:` block, with the preview values, and comment that this is where to switch to live. Don't use a `gh-pages` branch or `.nojekyll`; the artifact deploy serves `dist/` as-is.
+- **Pull request check:** add `.github/workflows/check.yml`. On pull requests, it builds the site and runs the link checker and axe, without deploying.
+- **Pin Node:** use `.nvmrc` and `engines` in `package.json`, so local and CI builds match.
+- **404:** `src/pages/404.astro` becomes `404.html`, which GitHub Pages serves for unknown URLs.
+- **Old-site redirects:** GitHub Pages can't send 301 redirects. Keep an old-path to new-path list in `src/data/redirects.json`, with at least the five topic pages (`/anxiety`, `/depression-therapy`, `/trauma-therapy`, `/grief-therapy`, `/adhd-treatment`). For each entry, generate a stub page at the old path with an instant `<meta http-equiv="refresh">`, a `rel="canonical"` link to the new URL, `noindex` and a visible fallback link. Generate the stubs only when `PRE_LAUNCH` is `false`.
+- **Client portal:** `/client-login` is a page on the **current** site and stops existing when the domain moves. Keep the portal link in one config value, and flag in your final report that the owner needs the portal's real URL from its provider before go-live.
+- **`docs/DEPLOY.md`:** write plain-English, click-by-click steps for a non-technical owner:
+  1. *Before the first deploy:* GitHub Pages on a private repo needs a paid GitHub plan (GitHub Pro for a personal account). The alternative is making the repo public. The preview site can be opened by anyone with the link; `noindex` only keeps it out of search engines.
+  2. *Get the preview link:* Settings → Pages → Source → **GitHub Actions**, run the workflow, open `https://crbtt.github.io/Sozo/`, and what to check there.
+  3. *Going live (later):* verify the domain in GitHub account settings (a TXT record), change the workflow env to `SITE_URL=https://sozowellness.institute`, `SITE_BASE=/`, `PRE_LAUNCH=false`, set the custom domain in Settings → Pages, add DNS records (apex A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` and the matching AAAA records, plus `www` CNAME to `crbtt.github.io`), tick **Enforce HTTPS**, then submit the sitemap in Google Search Console and test the old URLs.
+  4. *Optional upgrade:* putting Cloudflare's free plan in front gives real 301 redirects and real security headers (such as frame blocking and HSTS), which GitHub Pages can't do on its own.
+
+Don't create accounts, buy anything, change repository settings, change DNS or touch the live site.
 </hosting>
 
 <how_to_work>
 1. **Explore first.** Read `design-source/README.md` and every design file, scripts included, before writing code.
 2. **Plan and stop.** Reply with a short plan: site structure, the shared components you'll extract, design tokens (colors and type scale with hex values), the data files, anything ambiguous in the design and the assumptions you'll make. **Wait for my approval before building.**
-3. **Build in small steps and commit after each one** with clear messages: scaffold and tokens → header and footer → homepage → Relationship Lab hub and the six Lab pages → Reset Suites hub and the four suite pages → topic pages → 404, SEO and hosting files.
-4. **Check your work visually.** Use Playwright to screenshot each page at 1360px and 390px and compare it against its design file. Fix differences in copy, order, spacing and color before moving on. Then run `astro build`, a link checker over the built site (no broken internal links or anchors) and an automated accessibility check (axe), and fix what they find.
-5. **Create `CLAUDE.md`** at the repo root for future sessions. Cover the stack, the commands, where each kind of content lives, the "copy is owner-approved, don't rewrite it" rule, the no-tracking rule, the `PRE_LAUNCH` flag and the `bookingUrl` setting.
+3. **Build in small steps and commit after each one** with clear messages: scaffold, tokens and the base-path `url()` helper → header and footer → homepage → Relationship Lab hub and the six Lab pages → Reset Suites hub and the four suite pages → topic pages → 404, SEO, redirect stubs and the GitHub Actions workflows.
+4. **Check your work visually.** Use Playwright to screenshot each page at 1360px and 390px and compare it against its design file. Fix differences in copy, order, spacing and color before moving on. Then run `astro build` **with the `/Sozo` base path**, a link checker over the built site served under `/Sozo/` (no broken internal links or anchors, so base-path mistakes get caught), and an automated accessibility check (axe), and fix what they find. Also build once with `SITE_BASE=/` and spot-check that links still work.
+5. **Create `CLAUDE.md`** at the repo root for future sessions. Cover the stack, the commands, where each kind of content lives, the "copy is owner-approved, don't rewrite it" rule, the no-tracking rule, the base-path rule (never hard-code `/` URLs), the `PRE_LAUNCH`, `SITE_URL` and `SITE_BASE` settings, the `bookingUrl` setting and the redirects file.
 6. Work on a branch named `build-site` and open a pull request into `main` when you're done. Don't push straight to `main`.
 </how_to_work>
 
 <final_report>
 When you've finished, give me a short, plain-English summary:
-- what was built and how to preview it (local command plus the Netlify steps in `docs/DEPLOY.md`)
+- what was built and how to preview it (local command plus the GitHub Pages steps in `docs/DEPLOY.md`)
 - every `[CONTENT NEEDED]` placeholder and anything you couldn't match exactly to the design
 - any colors you adjusted for contrast
-- the small changes I'll most likely want to make later and which file to ask about for each (adding a team member, turning on online booking, moving a program off "Coming soon", going live)
+- the small changes I'll most likely want to make later and which file to ask about for each (adding a team member, turning on online booking, moving a program off "Coming soon", adding an old-site redirect, going live)
 </final_report>

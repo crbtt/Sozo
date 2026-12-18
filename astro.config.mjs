@@ -18,25 +18,40 @@ export default defineConfig({
       PRE_LAUNCH: envField.boolean({ context: 'server', access: 'public', default: true }),
     },
   },
+  // Self-hosted from src/assets/fonts (see the README there for why they're
+  // committed instead of fetched from Google at build time).
   fonts: [
     {
-      provider: fontProviders.google(),
+      provider: fontProviders.local(),
       name: 'Libre Bodoni',
       cssVariable: '--font-serif',
-      weights: [400],
-      styles: ['normal', 'italic'],
-      subsets: ['latin'],
-      display: 'swap',
+      options: {
+        variants: [
+          { src: ['./src/assets/fonts/libre-bodoni-latin-400.woff2'], weight: 400, style: 'normal', display: 'swap' },
+          {
+            src: ['./src/assets/fonts/libre-bodoni-latin-400-italic.woff2'],
+            weight: 400,
+            style: 'italic',
+            display: 'swap',
+          },
+        ],
+      },
       fallbacks: ['Bodoni 72', 'Didot', 'Georgia', 'serif'],
     },
     {
-      provider: fontProviders.google(),
+      provider: fontProviders.local(),
       name: 'Figtree',
       cssVariable: '--font-sans',
-      weights: [400, 500, 600],
-      styles: ['normal'],
-      subsets: ['latin'],
-      display: 'swap',
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/figtree-latin-variable.woff2'],
+            weight: '300 900',
+            style: 'normal',
+            display: 'swap',
+          },
+        ],
+      },
       fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
     },
   ],

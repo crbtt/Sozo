@@ -23,17 +23,17 @@ npx playwright install --with-deps chromium
 
 ## Commands
 
-| Command               | What it does                                                                                                                                                    |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`         | Dev server at http://localhost:4321                                                                                                                             |
-| `npm run build`       | Static build into `dist/`                                                                                                                                       |
-| `npm run preview`     | Serve `dist/` with Astro                                                                                                                                        |
-| `npm run check`       | Type-check (`astro check`)                                                                                                                                      |
-| `npm run format`      | Format with Prettier (`format:check` to verify)                                                                                                                 |
-| `npm test`            | Accessibility (axe), keyboard, menu, video, privacy and overflow tests on the build                                                                             |
-| `npm run test:visual` | Compare each designed page at 1360px with its design reference                                                                                                  |
-| `npm run test:links`  | Crawl the build and report broken links, anchors and assets                                                                                                     |
-| `npm run refs`        | Re-render the design references into `tests/design-refs/` (CI redraws them before the visual tests, because text is drawn slightly differently on each machine) |
+| Command               | What it does                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| `npm run dev`         | Dev server at http://localhost:4321                                                 |
+| `npm run build`       | Static build into `dist/`                                                           |
+| `npm run preview`     | Serve `dist/` with Astro                                                            |
+| `npm run check`       | Type-check (`astro check`)                                                          |
+| `npm run format`      | Format with Prettier (`format:check` to verify)                                     |
+| `npm test`            | Accessibility (axe), keyboard, menu, video, privacy and overflow tests on the build |
+| `npm run test:visual` | Compare each designed page at 1360px with its design reference                      |
+| `npm run test:links`  | Crawl the build and report broken links, anchors and assets                         |
+| `npm run refs`        | Re-render the design references into `tests/design-refs/`                           |
 
 Tests run against the **build**, so run `npm run build` first. To test the preview's base path, build and test with the same `SITE_BASE`:
 

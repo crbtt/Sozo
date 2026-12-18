@@ -1,0 +1,47 @@
+---
+// Not-found page. Static hosts serve dist/404.html for unknown paths.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SplitHero from '../components/SplitHero.astro';
+import LabArt from '../components/LabArt.astro';
+import Button from '../components/Button.astro';
+import { config } from '../config';
+
+const art = [
+  { cx: 152, cy: 150, r: 92, fill: 'sage' },
+  { cx: 248, cy: 150, r: 92, fill: 'lavender' },
+];
+---
+
+<BaseLayout
+  title="Page not found"
+  description="This page doesn’t exist. Visit the soZo Wellness Institute homepage or call (412) 213-8195."
+  path="/404.html"
+  noindex
+>
+  <SplitHero tone="sage" media="art">
+    <h1>We can’t find that page.</h1>
+    <p class="lede">
+      The link may be out of date. Start from the homepage, or call us at <a href={config.phone.href}
+        >{config.phone.display}</a
+      >.
+    </p>
+    <div class="actions">
+      <Button href="/">Go to the homepage</Button>
+      <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+    </div>
+    <LabArt slot="media" art={art} width="94%" maxWidth="560px" />
+  </SplitHero>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    margin-top: var(--space-16);
+    max-width: 30em;
+  }
+  .lede a {
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,400 @@
+---
+// Style guide for the front-end team: every token and every component, rendered with real data.
+// Not linked from the site, noindex, and left out of the sitemap.
+import tokensCss from '../styles/tokens.css?raw';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SplitHero from '../components/SplitHero.astro';
+import LabArt from '../components/LabArt.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LabCard from '../components/LabCard.astro';
+import OtherLabs from '../components/OtherLabs.astro';
+import JourneyBand from '../components/JourneyBand.astro';
+import FocusSection from '../components/FocusSection.astro';
+import OfferingList from '../components/OfferingList.astro';
+import ProgramCards from '../components/ProgramCards.astro';
+import SuiteCard from '../components/SuiteCard.astro';
+import OtherSuites from '../components/OtherSuites.astro';
+import ResetJourneys from '../components/ResetJourneys.astro';
+import SoundBath from '../components/SoundBath.astro';
+import BookingNote from '../components/BookingNote.astro';
+import BookBand from '../components/BookBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import Faq from '../components/Faq.astro';
+import BackgroundVideo from '../components/BackgroundVideo.astro';
+import { labs } from '../data/labs.json';
+import { suites } from '../data/suites.json';
+import { config } from '../config';
+import { photo } from '../lib/images';
+import { url } from '../lib/url';
+
+// ---- Tokens, read straight from tokens.css so this page never drifts from it ----
+type Token = { name: string; value: string; note: string };
+const tokens: Token[] = [...tokensCss.matchAll(/(--[\w-]+):\s*([^;]+);(?:\s*\/\*\s*(.*?)\s*\*\/)?/g)].map((m) => ({
+  name: m[1],
+  value: m[2].trim(),
+  note: m[3] ?? '',
+}));
+const group = (prefix: string) => tokens.filter((t) => t.name.startsWith(prefix));
+
+function luminance(hex: string) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a: string, b: string) {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+const PAGE = '#fbfbfa';
+const INK = '#342f2e';
+const rate = (ratio: number) => (ratio >= 4.5 ? 'text' : ratio >= 3 ? 'large text / UI' : 'decoration only');
+const colors = group('--color-').map((t) => {
+  const onPage = contrast(t.value, PAGE);
+  const onInk = contrast(t.value, INK);
+  return { ...t, onPage, onInk };
+});
+const textSizes = group('--text-');
+const spaces = group('--space-');
+const leaves = group('--leaf-');
+---
+
+<BaseLayout
+  title="Style guide"
+  description="Design tokens and components of the soZo Wellness Institute website."
+  path="/styleguide/"
+  noindex
+>
+  <SplitHero tone="dark" media="art" panel="lavender">
+    <h1>Style guide</h1>
+    <p class="hero-lede">
+      Every design token and component on the site, rendered from the same code and data the pages use. Tokens live in
+      <code>src/styles/tokens.css</code>, components in <code>src/components/</code>.
+    </p>
+    <LabArt slot="media" art={labs[0].art} width="80%" maxWidth="460px" />
+  </SplitHero>
+
+  <div class="wrap section guide">
+    <nav aria-label="Style guide sections" class="toc">
+      <a href="#colors">Colors</a>
+      <a href="#type">Type</a>
+      <a href="#spacing">Spacing and shapes</a>
+      <a href="#components">Components</a>
+    </nav>
+
+    <section id="colors">
+      <h2 class="h2">Colors</h2>
+      <p class="intro">
+        Contrast is measured against the page (<code>{PAGE}</code>) and the ink band (<code>{INK}</code>). 4.5:1 is
+        needed for body text, 3:1 for large text and UI parts.
+      </p>
+      <ul class="swatches">
+        {
+          colors.map((c) => (
+            <li>
+              <span class="chip" style={`background: ${c.value}`} />
+              <code>{c.name}</code>
+              <span class="hex">{c.value.toUpperCase()}</span>
+              {c.note && <span class="note">{c.note}</span>}
+              <span class="note">
+                on page {c.onPage.toFixed(2)}:1 ({rate(c.onPage)}); on ink {c.onInk.toFixed(2)}:1 ({rate(c.onInk)})
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="type">
+      <h2 class="h2">Type</h2>
+      <p class="intro">
+        Libre Bodoni (400, 400 italic) for display, Figtree (400, 500, 600) for text. Sizes with <code>clamp()</code>
+        scale with the viewport.
+      </p>
+      <ul class="type">
+        {
+          textSizes.map((t) => (
+            <li>
+              <code>
+                {t.name}: {t.value}
+              </code>
+              {t.note && <span class="note">{t.note}</span>}
+              <span
+                class:list={['sample', { display: !/eyebrow|lede|-(2[0-2]|1\d)$/.test(t.name) }]}
+                style={`font-size: var(${t.name})`}
+              >
+                Feel better. Live more fully.
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="intro">
+        Weights, line heights and letter spacing: <code>--weight-*</code>, <code>--leading-*</code>,
+        <code>--tracking-*</code> in tokens.css.
+      </p>
+      <div class="samples">
+        <p class="eyebrow">Eyebrow (.eyebrow)</p>
+        <p class="h2">Section heading (.h2)</p>
+        <p class="h2 h2-home">Homepage section heading (.h2.h2-home)</p>
+        <p class="title">Card title (.title)</p>
+        <p>Body text, 18px Figtree at 1.6 line height. <a href="#type">An inline link.</a></p>
+      </div>
+    </section>
+
+    <section id="spacing">
+      <h2 class="h2">Spacing and shapes</h2>
+      <p class="intro">
+        Layout: <code>--page-max</code> 1400px, <code>--gutter</code> clamp(22px, 5vw, 68px), section padding
+        <code>--section-home</code> and <code>--section</code>. Touch targets are at least <code>--target</code> (44px).
+      </p>
+      <ul class="spaces">
+        {
+          spaces.map((s) => (
+            <li>
+              <code>{s.name}</code>
+              <span class="bar" style={`width: var(${s.name})`} />
+            </li>
+          ))
+        }
+      </ul>
+      <h3 class="title sub">Leaf corners</h3>
+      <ul class="leaves">
+        {
+          leaves.map((l) => (
+            <li>
+              <span class="leaf" style={`border-radius: 0 var(${l.name}) 0 0`} />
+              <code>{l.name}</code>
+              <span class="note">{l.value}</span>
+              {l.note && <span class="note">{l.note}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="components">
+      <h2 class="h2">Components</h2>
+      <p class="intro">
+        Page heroes use <code>SplitHero</code>: the top of this page is the dark variant with art. Tinted variants with
+        art are on the <a href={url('/relationship-lab/partnership/')}>Lab pages</a>, with photos on the
+        <a href={url('/reset-suites/energy/')}>Suite pages</a>. The header, mobile menu and footer frame every page.
+      </p>
+
+      <h3 class="title sub">Button and TextLink</h3>
+      <div class="row">
+        <Button href="#components">Primary</Button>
+        <Button href="#components" variant="secondary">Secondary</Button>
+        <TextLink href="#components">Text link</TextLink>
+      </div>
+      <div class="row on-dark dark-row">
+        <Button href="#components" variant="light">Light (on dark)</Button>
+        <Button href="#components" variant="ghost">Ghost (on dark)</Button>
+      </div>
+
+      <h3 class="title sub">BookingNote</h3>
+      <p class="note">Shown only while <code>bookingUrl</code> in src/config.ts is empty.</p>
+      <BookingNote />
+
+      <h3 class="title sub">SectionIntro</h3>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <SectionIntro eyebrow="How we can help" home text="Paragraph beside the heading, 30em wide.">
+      Heading with an <em class="accent">accent.</em>
+    </SectionIntro>
+  </div>
+
+  <div class="wrap guide-block">
+    <h3 class="title sub">ServiceCard, LabCard, SuiteCard</h3>
+    <div class="cards">
+      <ServiceCard
+        image={photo('reception.jpg')}
+        alt="A sunlit reception area with soft chairs"
+        bar="sage"
+        title="Therapy and psychiatric care"
+        text="Individual, couples and family therapy tailored to you, with a psychiatric nurse practitioner on the team for medication questions."
+        linkLabel="Explore therapy"
+        href="/#concerns"
+      />
+      <LabCard lab={labs[1]} showSummary />
+      <SuiteCard suite={suites[0]} />
+    </div>
+
+    <h3 class="title sub">BackgroundVideo</h3>
+    <div class="video-box">
+      <BackgroundVideo
+        video="video/lavender.mp4"
+        poster={photo('lavender-sunset.jpg')}
+        alt="Lavender in bloom with the sun setting behind it"
+        position="50% 36%"
+        label="lavender sample"
+      />
+    </div>
+    <h3 class="title sub">TeamGrid</h3>
+    <TeamGrid />
+    <h3 class="title sub">Faq</h3>
+    <Faq />
+  </div>
+
+  <FocusSection
+    tagline={labs[0].tagline}
+    text={labs[0].taglineText}
+    listTitle="FocusSection (lab variant)"
+    items={labs[0].workOnTogether}
+  />
+  <FocusSection
+    variant="suite"
+    tagline={suites[0].forWhom}
+    text={suites[0].description}
+    listTitle="FocusSection (suite variant)"
+    items={suites[0].includes}
+    accent={suites[0].accent}
+  />
+  <JourneyBand />
+  <OfferingList title="OfferingList" text="All offerings, as on the Relationship Lab hub." />
+  <ProgramCards tint="sage" showLabLink />
+  <OtherLabs current="partnership" />
+  <ResetJourneys title="ResetJourneys" text="All four journeys, as on the Reset Suites hub." tint="lavender" />
+  <SoundBath />
+  <OtherSuites current="energy" />
+  <CtaBand title="CtaBand" text="Closing band with buttons." tint="lavender">
+    <Button href={config.intakeFormUrl}>Find your therapist</Button>
+    <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+  </CtaBand>
+  <BookBand title="BookBand" tint="sage" />
+</BaseLayout>
+
+<style>
+  .hero-lede {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    margin-top: var(--space-16);
+    max-width: 30em;
+  }
+  code {
+    font-size: var(--text-15);
+  }
+  .guide section + section {
+    margin-top: var(--space-80);
+  }
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-28);
+    margin-bottom: var(--space-48);
+  }
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-weight: var(--weight-semibold);
+  }
+  .intro {
+    margin-top: var(--space-16);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    max-width: 44em;
+  }
+  .note {
+    display: block;
+    font-size: var(--text-15);
+    line-height: var(--leading-small);
+    color: var(--color-muted);
+  }
+  .swatches {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-32);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-28);
+  }
+  .swatches li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .chip {
+    height: 72px;
+    border: var(--rule);
+    border-radius: 0 var(--leaf-team) 0 0;
+    margin-bottom: var(--space-8);
+  }
+  .hex {
+    font-weight: var(--weight-semibold);
+  }
+  .type,
+  .spaces,
+  .leaves {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-32);
+  }
+  .type li {
+    border-top: var(--rule);
+    padding: var(--space-16) 0;
+  }
+  .sample {
+    display: block;
+    line-height: var(--leading-h2);
+    margin-top: var(--space-8);
+  }
+  .samples > * + * {
+    margin-top: var(--space-16);
+  }
+  .spaces li {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    min-height: var(--space-28);
+  }
+  .bar {
+    height: var(--space-12);
+    background: var(--color-aqua);
+  }
+  .leaves {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-28);
+  }
+  .leaf {
+    display: block;
+    height: 140px;
+    background: var(--color-lavender-tint);
+    margin-bottom: var(--space-8);
+  }
+  .sub {
+    margin: var(--space-48) 0 var(--space-20);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-14);
+  }
+  .dark-row {
+    margin-top: var(--space-14);
+    padding: var(--space-28);
+  }
+  .guide-block {
+    padding-bottom: var(--section);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-32) var(--space-28);
+    align-items: start;
+  }
+  .video-box {
+    position: relative;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 0 0 0 var(--leaf-hero);
+  }
+</style>

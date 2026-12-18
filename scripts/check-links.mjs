@@ -12,7 +12,8 @@ const pages = new Map(); // url (no hash) -> { ids:Set, status }
 const assets = new Map(); // url -> status
 const refs = []; // { from, to }
 const external = new Set();
-const queue = [start.href];
+// The style guide and 404 page aren't linked from the site, so start from them too.
+const queue = [start.href, new URL('styleguide/', start).href, new URL('404.html', start).href];
 
 const attr = (html, re) => [...html.matchAll(re)].map((m) => m[1].replace(/&amp;/g, '&'));
 

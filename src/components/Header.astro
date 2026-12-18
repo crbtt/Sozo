@@ -1,0 +1,80 @@
+---
+// Site header: logo, main nav (wide screens), section call to action and the
+// mobile menu (1140px and below). The CTA changes by section, as designed.
+// The logo is the brand's official file, served unmodified.
+import Button from './Button.astro';
+import MobileMenu from './MobileMenu.astro';
+import logo from '../assets/images/sozo-logo.png';
+import site from '../data/site.json';
+import { bookHref, config } from '../config';
+import { url } from '../lib/url';
+
+export type HeaderCta = 'therapist' | 'consultation' | 'book';
+
+interface Props {
+  cta: HeaderCta;
+  isHome: boolean;
+}
+const { cta, isHome } = Astro.props;
+
+const ctas = {
+  therapist: { label: 'Find your therapist', href: config.intakeFormUrl },
+  consultation: { label: 'Schedule a consultation', href: config.intakeFormUrl },
+  book: { label: 'Book a Reset Suite', href: bookHref },
+} as const;
+const links = site.nav.map((item) => ({ label: item.label, href: url(isHome ? item.home : item.page) }));
+---
+
+<header class="header wrap">
+  <a href={isHome ? '#main' : url('/')} class="logo">
+    <img src={logo.src} alt="SoZo Wellness Institute" width="128" height={Math.round((128 * logo.height) / logo.width)} />
+  </a>
+  <nav aria-label="Main" class="wide nav">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+  <div class="wide">
+    <Button href={ctas[cta].href}>{ctas[cta].label}</Button>
+  </div>
+  <MobileMenu links={links} />
+</header>
+
+<style>
+  .header {
+    padding-block: var(--space-16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+  .logo {
+    display: block;
+  }
+  .logo img {
+    width: 128px;
+    height: auto;
+  }
+  .nav {
+    display: flex;
+    gap: var(--space-28);
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--color-ink);
+    text-decoration: none;
+    font-size: var(--text-16);
+    font-weight: var(--weight-medium);
+  }
+  .nav a:hover {
+    text-decoration: underline;
+  }
+  .wide {
+    display: flex;
+  }
+  @media (max-width: 1140px) {
+    .wide {
+      display: none;
+    }
+  }
+</style>

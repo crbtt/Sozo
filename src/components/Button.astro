@@ -1,0 +1,47 @@
+---
+// The design's buttons. Variants:
+//   primary    teal fill, white text (light backgrounds)
+//   secondary  teal outline (light backgrounds)
+//   light      aqua fill, ink text (dark backgrounds)
+//   ghost      white outline (dark backgrounds)
+import { url } from '../lib/url';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'light' | 'ghost';
+  class?: string;
+}
+const { href, variant = 'primary', class: className } = Astro.props;
+---
+
+<a href={url(href)} class:list={['button', variant, className]}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--button-height);
+    padding: var(--space-12) var(--space-28);
+    border: 1.5px solid var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: var(--text-17);
+    font-weight: var(--weight-semibold);
+  }
+  .secondary {
+    background: transparent;
+    color: var(--color-primary);
+  }
+  .light {
+    background: var(--color-aqua);
+    border-color: var(--color-aqua);
+    color: var(--color-ink);
+  }
+  .ghost {
+    background: transparent;
+    border-color: var(--color-white);
+    color: var(--color-white);
+  }
+</style>

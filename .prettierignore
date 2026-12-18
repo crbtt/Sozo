@@ -1,0 +1,6 @@
+dist
+.astro
+node_modules
+design-source
+tests/design-refs
+package-lock.json

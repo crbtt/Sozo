@@ -1,0 +1,17 @@
+{
+  "nav": [
+    { "label": "Therapy", "home": "#therapy", "page": "/#therapy" },
+    { "label": "Wellness", "home": "#reset", "page": "/reset-suites/" },
+    { "label": "Relationships", "home": "#relationships", "page": "/relationship-lab/" },
+    { "label": "Our Approach", "home": "#approach", "page": "/#approach" },
+    { "label": "Our Team", "home": "#team", "page": "/#team" },
+    { "label": "Get Started", "home": "#start", "page": "/#start" }
+  ],
+  "hours": {
+    "display": "Monday to Friday, 9 am to 8 pm",
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "20:00"
+  },
+  "crisisNotice": "We don’t provide emergency care through this site. In the U.S., call or text 988 for the Suicide & Crisis Lifeline, or call 911 in an emergency."
+}

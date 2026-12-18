@@ -1,0 +1,79 @@
+---
+// Mobile menu (1140px and below), built on the design's <details> dropdown so it
+// works without JavaScript. The script adds: close on Escape (focus returns to
+// the toggle), close on an outside click, and close after a link is chosen.
+interface Props {
+  links: { label: string; href: string }[];
+}
+const { links } = Astro.props;
+---
+
+<details class="menu" data-menu>
+  <summary>Menu</summary>
+  <nav aria-label="Menu" class="panel">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+</details>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-menu]')) {
+    const toggle = menu.querySelector('summary')!;
+    const close = (returnFocus: boolean) => {
+      if (!menu.open) return;
+      menu.open = false;
+      if (returnFocus) toggle.focus();
+    };
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close(true);
+    });
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target as Node)) close(false);
+    });
+    menu.querySelector('nav')!.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) close(false);
+    });
+  }
+</script>
+
+<style>
+  .menu {
+    display: none;
+    position: relative;
+  }
+  summary {
+    min-height: var(--target);
+    display: flex;
+    align-items: center;
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+  }
+  .panel {
+    position: absolute;
+    right: 0;
+    top: 48px;
+    z-index: 5;
+    width: 210px;
+    padding: var(--space-14) var(--space-24);
+    background: var(--color-white);
+    border: var(--rule);
+    display: flex;
+    flex-direction: column;
+  }
+  .panel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--color-ink);
+    text-decoration: none;
+    font-size: var(--text-16);
+    font-weight: var(--weight-medium);
+  }
+  .panel a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 1140px) {
+    .menu {
+      display: block;
+    }
+  }
+</style>

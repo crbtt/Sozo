@@ -1,0 +1,22 @@
+---
+// Underlined call-to-action link with a 44px touch target ("Explore therapy", "Client portal").
+import { url } from '../lib/url';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className } = Astro.props;
+---
+
+<a href={url(href)} class:list={['text-link', className]}><slot /></a>
+
+<style>
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: var(--text-17);
+    font-weight: var(--weight-semibold);
+  }
+</style>

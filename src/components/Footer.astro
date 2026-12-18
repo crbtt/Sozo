@@ -1,0 +1,67 @@
+---
+// Site footer: logo, address, contact, hours, client portal, Instagram and the
+// crisis notice. The crisis notice must stay on every page, word for word.
+import logo from '../assets/images/sozo-logo.png';
+import TextLink from './TextLink.astro';
+import { config } from '../config';
+import site from '../data/site.json';
+---
+
+<footer class="footer">
+  <div class="wrap inner">
+    <div class="top">
+      <img src={logo.src} alt="SoZo Wellness Institute" width="150" height={Math.round((150 * logo.height) / logo.width)} loading="lazy" />
+      <address>
+        {config.address.street}<br />
+        {config.address.locality}, {config.address.region} {config.address.postalCode}<br />
+        <a href={config.phone.href}>{config.phone.display}</a><br />
+        <a href={`mailto:${config.email}`} class="email">{config.email}</a><br />
+        {site.hours.display}
+      </address>
+      <div class="links">
+        <TextLink href={config.clientPortalUrl}>Client portal</TextLink>
+        <TextLink href={config.instagramUrl}>Instagram</TextLink>
+      </div>
+    </div>
+    <p class="crisis">{site.crisisNotice}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-sage-tint);
+  }
+  .inner {
+    padding-top: var(--space-60);
+    padding-bottom: var(--space-44);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-36) var(--space-88);
+    align-items: flex-start;
+  }
+  img {
+    width: 150px;
+    height: auto;
+  }
+  address {
+    font-style: normal;
+    line-height: var(--leading-address);
+    flex: 1 1 260px;
+  }
+  .email {
+    overflow-wrap: anywhere;
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+  }
+  .crisis {
+    font-size: var(--text-16);
+    line-height: var(--leading-body);
+    margin-top: var(--space-40);
+    padding-top: var(--space-22);
+    border-top: 1px solid var(--color-line-sage);
+  }
+</style>

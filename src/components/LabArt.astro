@@ -23,15 +23,13 @@ const fills: Record<string, string> = {
 ---
 
 <svg viewBox={viewBox} aria-hidden="true" class="lab-art" style={`width: ${width}; max-width: ${maxWidth}`}>
-  {
-    art.map((c) =>
-      c.ring ? (
-        <circle cx={c.cx} cy={c.cy} r={c.r} fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
-      ) : (
-        <circle cx={c.cx} cy={c.cy} r={c.r} fill={fills[c.fill ?? 'sage']} fill-opacity="0.92" class="blend" />
-      ),
-    )
-  }
+  {art.map((c) =>
+    c.ring ? (
+      <circle cx={c.cx} cy={c.cy} r={c.r} fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
+    ) : (
+      <circle cx={c.cx} cy={c.cy} r={c.r} fill={fills[c.fill ?? 'sage']} fill-opacity="0.92" class="blend" />
+    ),
+  )}
 </svg>
 
 <style>

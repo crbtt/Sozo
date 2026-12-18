@@ -11,7 +11,9 @@ const { links } = Astro.props;
 <details class="menu" data-menu>
   <summary>Menu</summary>
   <nav aria-label="Menu" class="panel">
-    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    {links.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
   </nav>
 </details>
 

@@ -10,7 +10,9 @@ export async function loadEverything(page: Page) {
     window.scrollTo(0, 0);
     await document.fonts.ready;
     await Promise.all(
-      [...document.images].map((img) => (img.complete ? null : new Promise((r) => img.addEventListener('load', r, { once: true })))),
+      [...document.images].map((img) =>
+        img.complete ? null : new Promise((r) => img.addEventListener('load', r, { once: true })),
+      ),
     );
   });
   await page.waitForLoadState('networkidle');

@@ -14,25 +14,23 @@ const { current } = Astro.props;
 <section class="wrap section">
   <h2 class="h2">Explore the other suites</h2>
   <ul>
-    {
-      suites
-        .filter((s) => s.slug !== current)
-        .map((s) => (
-          <li>
-            <a href={url(`/reset-suites/${s.slug}/`)} style={`--accent: var(--color-${s.accent})`}>
-              <Image
-                src={photo(s.image)}
-                alt={s.alt}
-                widths={[400, 640, 840]}
-                sizes="(max-width: 900px) 100vw, 400px"
-                class="photo"
-              />
-              <span class="room">{s.room}</span>
-              <span class="display name">{s.name}</span>
-            </a>
-          </li>
-        ))
-    }
+    {suites
+      .filter((s) => s.slug !== current)
+      .map((s) => (
+        <li>
+          <a href={url(`/reset-suites/${s.slug}/`)} style={`--accent: var(--color-${s.accent})`}>
+            <Image
+              src={photo(s.image)}
+              alt={s.alt}
+              widths={[400, 640, 840]}
+              sizes="(max-width: 900px) 100vw, 400px"
+              class="photo"
+            />
+            <span class="room">{s.room}</span>
+            <span class="display name">{s.name}</span>
+          </a>
+        </li>
+      ))}
   </ul>
 </section>
 

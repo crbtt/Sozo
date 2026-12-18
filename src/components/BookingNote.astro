@@ -10,17 +10,15 @@ interface Props {
 const { accent = 'primary' } = Astro.props;
 ---
 
-{
-  bookByPhone && (
-    <p class="booking-note">
-      Call{' '}
-      <a href={config.phone.href} style={`color: var(--color-${accent})`}>
-        {config.phone.display}
-      </a>{' '}
-      to book. Online booking is coming soon.
-    </p>
-  )
-}
+{bookByPhone && (
+  <p class="booking-note">
+    Call{' '}
+    <a href={config.phone.href} style={`color: var(--color-${accent})`}>
+      {config.phone.display}
+    </a>{' '}
+    to book. Online booking is coming soon.
+  </p>
+)}
 
 <style>
   .booking-note {

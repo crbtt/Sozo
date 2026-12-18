@@ -45,7 +45,10 @@ for (const { path, ref } of designedPages) {
     const changed = pixelmatch(a.data, e.data, diff.data, width, height, { threshold: 0.1 });
     const ratio = changed / (width * height);
 
-    for (const [name, img] of [['actual', actual], ['diff', diff]] as const) {
+    for (const [name, img] of [
+      ['actual', actual],
+      ['diff', diff],
+    ] as const) {
       const file = testInfo.outputPath(`${ref}-${name}.png`);
       writeFileSync(file, PNG.sync.write(img));
       await testInfo.attach(`${ref}-${name}.png`, { path: file, contentType: 'image/png' });

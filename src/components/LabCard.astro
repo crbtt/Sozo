@@ -18,7 +18,9 @@ const { lab, showSummary = false } = Astro.props;
 ---
 
 <a href={url(`/relationship-lab/${lab.slug}/`)} class="lab-card">
-  <div class="art" style={`background: var(--color-${lab.tint}-tint)`}><LabArt art={lab.art} /></div>
+  <div class="art" style={`background: var(--color-${lab.tint}-tint)`}>
+    <LabArt art={lab.art} />
+  </div>
   <h3 class="title name">{lab.name}</h3>
   <p class="focus">{lab.focusArea}</p>
   {showSummary && <p class="summary">{lab.summary}</p>}

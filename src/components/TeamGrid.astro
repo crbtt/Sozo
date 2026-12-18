@@ -6,40 +6,36 @@ import { portrait } from '../lib/images';
 ---
 
 <div class="founders">
-  {
-    founders.map((person) => (
-      <div>
-        <Image
-          src={portrait(person.photo)}
-          alt={`Portrait of ${person.name}`}
-          widths={[400, 640, 900]}
-          sizes="(max-width: 700px) 100vw, 620px"
-          class="photo founder-photo"
-          style={`background: var(--color-portrait-${person.background})`}
-        />
-        <h3 class="title founder-name">{person.name}</h3>
-        <p class="credentials">{person.credentials}</p>
-      </div>
-    ))
-  }
+  {founders.map((person) => (
+    <div>
+      <Image
+        src={portrait(person.photo)}
+        alt={`Portrait of ${person.name}`}
+        widths={[400, 640, 900]}
+        sizes="(max-width: 700px) 100vw, 620px"
+        class="photo founder-photo"
+        style={`background: var(--color-portrait-${person.background})`}
+      />
+      <h3 class="title founder-name">{person.name}</h3>
+      <p class="credentials">{person.credentials}</p>
+    </div>
+  ))}
 </div>
 <div class="team">
-  {
-    team.map((person) => (
-      <div>
-        <Image
-          src={portrait(person.photo)}
-          alt={`Portrait of ${person.name}`}
-          widths={[200, 320, 600]}
-          sizes="(max-width: 700px) 50vw, 300px"
-          class="photo team-photo"
-          style={`background: var(--color-portrait-${person.background})`}
-        />
-        <h3 class="title team-name">{person.name}</h3>
-        <p class="credentials">{person.credentials}</p>
-      </div>
-    ))
-  }
+  {team.map((person) => (
+    <div>
+      <Image
+        src={portrait(person.photo)}
+        alt={`Portrait of ${person.name}`}
+        widths={[200, 320, 600]}
+        sizes="(max-width: 700px) 50vw, 300px"
+        class="photo team-photo"
+        style={`background: var(--color-portrait-${person.background})`}
+      />
+      <h3 class="title team-name">{person.name}</h3>
+      <p class="credentials">{person.credentials}</p>
+    </div>
+  ))}
 </div>
 
 <style>

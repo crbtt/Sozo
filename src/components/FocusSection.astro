@@ -16,13 +16,21 @@ const paragraphs = Array.isArray(text) ? text : [text];
 
 <section class:list={['wrap', 'section', 'focus', variant]}>
   <div class="left">
-    {tagline && <p class="display tagline" style={`color: var(--color-${accent})`}>{tagline}</p>}
-    {paragraphs.map((p) => <p class="text">{p}</p>)}
+    {tagline && (
+      <p class="display tagline" style={`color: var(--color-${accent})`}>
+        {tagline}
+      </p>
+    )}
+    {paragraphs.map((p) => (
+      <p class="text">{p}</p>
+    ))}
   </div>
   <div class="right">
     <h2 class="title">{listTitle}</h2>
     <ul>
-      {items.map((item) => <li>{item}</li>)}
+      {items.map((item) => (
+        <li>{item}</li>
+      ))}
     </ul>
   </div>
 </section>

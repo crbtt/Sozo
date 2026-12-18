@@ -13,21 +13,23 @@ const { eyebrow, text, home = false, textWidth = 30 } = Astro.props;
 ---
 
 <div class="intro">
-  {
-    eyebrow ? (
-      <div class="heading">
-        <p class="eyebrow">{eyebrow}</p>
-        <h2 class:list={['h2', { 'h2-home': home }]}>
-          <slot />
-        </h2>
-      </div>
-    ) : (
-      <h2 class:list={['h2', 'heading', { 'h2-home': home }]}>
+  {eyebrow ? (
+    <div class="heading">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class:list={['h2', { 'h2-home': home }]}>
         <slot />
       </h2>
-    )
-  }
-  {text && <p class="text" style={`max-width: ${textWidth}em`}>{text}</p>}
+    </div>
+  ) : (
+    <h2 class:list={['h2', 'heading', { 'h2-home': home }]}>
+      <slot />
+    </h2>
+  )}
+  {text && (
+    <p class="text" style={`max-width: ${textWidth}em`}>
+      {text}
+    </p>
+  )}
 </div>
 
 <style>

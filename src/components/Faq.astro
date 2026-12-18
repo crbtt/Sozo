@@ -4,14 +4,12 @@ import { faqs } from '../data/faqs.json';
 ---
 
 <div class="faq">
-  {
-    faqs.map((item, i) => (
-      <details open={i === 0}>
-        <summary>{item.question}</summary>
-        <p>{item.answer}</p>
-      </details>
-    ))
-  }
+  {faqs.map((item, i) => (
+    <details open={i === 0}>
+      <summary>{item.question}</summary>
+      <p>{item.answer}</p>
+    </details>
+  ))}
 </div>
 
 <style>

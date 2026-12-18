@@ -31,6 +31,9 @@ for (const path of allPages) {
     levels.forEach((level, i) => {
       if (i > 0) expect(level - levels[i - 1], `heading h${level} after h${levels[i - 1]}`).toBeLessThanOrEqual(1);
     });
-    expect(ids.filter((id, i) => ids.indexOf(id) !== i), 'duplicate ids').toEqual([]);
+    expect(
+      ids.filter((id, i) => ids.indexOf(id) !== i),
+      'duplicate ids',
+    ).toEqual([]);
   });
 }

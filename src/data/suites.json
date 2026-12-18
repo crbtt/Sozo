@@ -31,7 +31,12 @@
       "homeSummary": "PEMF mats, zero-gravity lounges and restorative stillness.",
       "intro": "Step away from the demands and overstimulation of everyday life.",
       "description": "Gentle sensory experiences, supportive positioning and restorative stillness invite you to slow down, reconnect with your body and cultivate a sense of grounding.",
-      "includes": ["Pulsed electromagnetic field (PEMF) mats", "Zero-gravity lounges", "Optional weighted blankets", "Calming sensory environment"],
+      "includes": [
+        "Pulsed electromagnetic field (PEMF) mats",
+        "Zero-gravity lounges",
+        "Optional weighted blankets",
+        "Calming sensory environment"
+      ],
       "journeys": ["calm", "clarity", "ground"],
       "closingTint": "lavender"
     },
@@ -48,7 +53,12 @@
       "homeSummary": "A zero-gravity massage chair with ocean sights and sounds.",
       "intro": "Give yourself permission to slow down.",
       "description": "Inspired by the restorative qualities of the ocean, this experience combines gentle massage, soothing sounds and intentional sensory elements to create an inviting space for relaxation and emotional ease.",
-      "includes": ["Zero-gravity massage chair", "Ocean imagery and soundscapes", "Light-based sensory experiences", "Optional aromatherapy"],
+      "includes": [
+        "Zero-gravity massage chair",
+        "Ocean imagery and soundscapes",
+        "Light-based sensory experiences",
+        "Optional aromatherapy"
+      ],
       "journeys": ["burnout", "calm", "ground"],
       "closingTint": "sage"
     },
@@ -65,7 +75,12 @@
       "homeSummary": "Soothing audio, gentle vibration and low, ambient light.",
       "intro": "Explore the connection between sound, vibration and body awareness.",
       "description": "This immersive experience invites you to step away from external distractions and turn your attention inward through soothing audio, gentle vibration and ambient lighting.",
-      "includes": ["Vibroacoustic sound mat", "Immersive headphones", "Galaxy projection", "A low-light sensory environment"],
+      "includes": [
+        "Vibroacoustic sound mat",
+        "Immersive headphones",
+        "Galaxy projection",
+        "A low-light sensory environment"
+      ],
       "journeys": [],
       "closingTint": "sage"
     }

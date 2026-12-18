@@ -26,20 +26,18 @@ const labFor = (slug: string) => labs.find((l) => l.slug === slug);
   <div class="wrap section">
     <h2 class="h2">{list.length === 1 ? 'Signature program' : 'Signature programs'}</h2>
     <ul>
-      {
-        list.map((program) => (
-          <li>
-            {program.comingSoon && <p class="badge">Coming soon</p>}
-            <h3 class="title">{program.name}</h3>
-            <p class="text">{program.description}</p>
-            {showLabLink && (
-              <div class="link">
-                <TextLink href={`/relationship-lab/${program.lab}/`}>{labFor(program.lab)?.name}</TextLink>
-              </div>
-            )}
-          </li>
-        ))
-      }
+      {list.map((program) => (
+        <li>
+          {program.comingSoon && <p class="badge">Coming soon</p>}
+          <h3 class="title">{program.name}</h3>
+          <p class="text">{program.description}</p>
+          {showLabLink && (
+            <div class="link">
+              <TextLink href={`/relationship-lab/${program.lab}/`}>{labFor(program.lab)?.name}</TextLink>
+            </div>
+          )}
+        </li>
+      ))}
     </ul>
   </div>
 </section>

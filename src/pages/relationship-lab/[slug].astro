@@ -29,7 +29,9 @@ const { lab } = Astro.props;
   headerCta="consultation"
 >
   <SplitHero tone={lab.tint as 'sage' | 'lavender' | 'aqua'} media="art">
-    <a href={url('/relationship-lab/')} class="crumb">The SoZo Relationship Lab®</a>
+    <a href={url('/relationship-lab/')} class="crumb">
+      The SoZo Relationship Lab®
+    </a>
     <h1>{lab.name}</h1>
     <p class="focus">{lab.focusArea}</p>
     <p class="lede">{lab.intro}</p>
@@ -60,7 +62,9 @@ const { lab } = Astro.props;
     tint="lavender"
   >
     <Button href={config.intakeFormUrl}>{lab.consultationLabel}</Button>
-    <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+    <Button href={config.phone.href} variant="secondary">
+      Call {config.phone.display}
+    </Button>
   </CtaBand>
 </BaseLayout>
 

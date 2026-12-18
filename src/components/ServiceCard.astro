@@ -28,7 +28,9 @@ const { image, alt, bar, title, text, linkLabel, href } = Astro.props;
   <div class="body">
     <h3 class="title">{title}</h3>
     <p class="text">{text}</p>
-    <div class="link"><TextLink href={href}>{linkLabel}</TextLink></div>
+    <div class="link">
+      <TextLink href={href}>{linkLabel}</TextLink>
+    </div>
   </div>
 </article>
 

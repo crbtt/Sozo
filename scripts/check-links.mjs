@@ -19,7 +19,11 @@ const attr = (html, re) => [...html.matchAll(re)].map((m) => m[1].replace(/&amp;
 
 async function fetchStatus(url) {
   const res = await fetch(url, { redirect: 'manual' });
-  return { status: res.status, type: res.headers.get('content-type') || '', body: res.status === 200 ? await res.text() : '' };
+  return {
+    status: res.status,
+    type: res.headers.get('content-type') || '',
+    body: res.status === 200 ? await res.text() : '',
+  };
 }
 
 while (queue.length) {
@@ -72,7 +76,8 @@ for (const { from, to } of refs) {
   const target = pages.get(clean);
   if (!new URL(to).pathname.startsWith(base)) problems.push(`${from} -> ${to}: outside base path ${base}`);
   else if (!target || target.status !== 200) problems.push(`${from} -> ${to}: HTTP ${target?.status}`);
-  else if (hash && !target.ids.has(decodeURIComponent(hash))) problems.push(`${from} -> ${to}: no element with id "${hash}"`);
+  else if (hash && !target.ids.has(decodeURIComponent(hash)))
+    problems.push(`${from} -> ${to}: no element with id "${hash}"`);
 }
 for (const [url, status] of assets) if (status !== 200) problems.push(`asset ${url}: ${status}`);
 

@@ -31,12 +31,18 @@ type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
   headerCta="book"
 >
   <SplitHero tone={suite.tint as Tint} media="photo" mediaHeight="clamp(340px, 42vw, 600px)">
-    <a href={url('/reset-suites/')} class="crumb hub-link">The SoZo Reset Suites</a>
-    <p class="eyebrow" style={`color: var(--color-${suite.accent})`}>{suite.room}</p>
+    <a href={url('/reset-suites/')} class="crumb hub-link">
+      The SoZo Reset Suites
+    </a>
+    <p class="eyebrow" style={`color: var(--color-${suite.accent})`}>
+      {suite.room}
+    </p>
     <h1>{suite.name}</h1>
     <p class="tagline">{suite.tagline}</p>
     <p class="lede">{suite.intro}</p>
-    <div class="book"><Button href={bookHref}>Book a Reset Suite</Button></div>
+    <div class="book">
+      <Button href={bookHref}>Book a Reset Suite</Button>
+    </div>
     <BookingNote accent={suite.accent} />
     <Image
       slot="media"
@@ -59,16 +65,14 @@ type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
     accent={suite.accent}
   />
 
-  {
-    suite.journeys.length > 0 && (
-      <ResetJourneys
-        title="Make it a journey"
-        text={`Pair the ${suite.name.replace(/^The /, '')} with another suite.`}
-        tint={suite.tint}
-        ids={suite.journeys}
-      />
-    )
-  }
+  {suite.journeys.length > 0 && (
+    <ResetJourneys
+      title="Make it a journey"
+      text={`Pair the ${suite.name.replace(/^The /, '')} with another suite.`}
+      tint={suite.tint}
+      ids={suite.journeys}
+    />
+  )}
   {suite.slug === 'sound' && <SoundBath />}
 
   <OtherSuites current={suite.slug} />

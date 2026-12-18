@@ -18,16 +18,8 @@
         "Beginning your life as a couple",
         "Rediscovering one another after years together"
       ],
-      "waysToBegin": [
-        "relationship-therapy",
-        "signature-programs",
-        "relationship-intensives",
-        "workshops-events"
-      ],
-      "programs": [
-        "before-we-say-i-do",
-        "rediscovering-us"
-      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "relationship-intensives", "workshops-events"],
+      "programs": ["before-we-say-i-do", "rediscovering-us"],
       "art": [
         {
           "cx": 152,
@@ -59,14 +51,8 @@
         "Patterns of the past",
         "A healthier adult-to-adult relationship"
       ],
-      "waysToBegin": [
-        "relationship-therapy",
-        "signature-programs",
-        "relationship-intensives"
-      ],
-      "programs": [
-        "meeting-each-other-again"
-      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "relationship-intensives"],
+      "programs": ["meeting-each-other-again"],
       "art": [
         {
           "cx": 128,
@@ -110,14 +96,8 @@
         "Difficult transitions",
         "Healthier ways of communicating and connecting"
       ],
-      "waysToBegin": [
-        "relationship-therapy",
-        "signature-programs",
-        "relationship-intensives"
-      ],
-      "programs": [
-        "the-communication-reset"
-      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "relationship-intensives"],
+      "programs": ["the-communication-reset"],
       "art": [
         {
           "cx": 140,
@@ -166,14 +146,8 @@
         "Challenging developmental stages",
         "Cooperative parenting, together or apart"
       ],
-      "waysToBegin": [
-        "relationship-therapy",
-        "signature-programs",
-        "workshops-events"
-      ],
-      "programs": [
-        "parenting-as-a-team"
-      ],
+      "waysToBegin": ["relationship-therapy", "signature-programs", "workshops-events"],
+      "programs": ["parenting-as-a-team"],
       "art": [
         {
           "cx": 134,
@@ -212,14 +186,8 @@
         "Workplace culture",
         "Family-owned businesses"
       ],
-      "waysToBegin": [
-        "professional-consulting",
-        "signature-programs",
-        "workshops-events"
-      ],
-      "programs": [
-        "when-business-meets-family"
-      ],
+      "waysToBegin": ["professional-consulting", "signature-programs", "workshops-events"],
+      "programs": ["when-business-meets-family"],
       "art": [
         {
           "cx": 200,
@@ -282,13 +250,8 @@
         "Attachment",
         "Difficult conversations"
       ],
-      "waysToBegin": [
-        "workshops-events",
-        "signature-programs"
-      ],
-      "programs": [
-        "the-communication-reset"
-      ],
+      "waysToBegin": ["workshops-events", "signature-programs"],
+      "programs": ["the-communication-reset"],
       "art": [
         {
           "cx": 84,

@@ -24,23 +24,21 @@ const list = ids
     <h2 class="h2">{title}</h2>
     <p class="intro">{text}</p>
     <ul>
-      {
-        list.map((j) => (
-          <li>
-            <div class="bars" aria-hidden="true">
-              {j.bars.map((bar) => (
-                <span style={`background: var(--color-${bar})`} />
-              ))}
-            </div>
-            <div class="body">
-              <p class="display feeling">{j.feeling}</p>
-              <h3 class="title name">{j.name}</h3>
-              <p class="text">{j.description}</p>
-              <p class="suites">{j.suites}</p>
-            </div>
-          </li>
-        ))
-      }
+      {list.map((j) => (
+        <li>
+          <div class="bars" aria-hidden="true">
+            {j.bars.map((bar) => (
+              <span style={`background: var(--color-${bar})`} />
+            ))}
+          </div>
+          <div class="body">
+            <p class="display feeling">{j.feeling}</p>
+            <h3 class="title name">{j.name}</h3>
+            <p class="text">{j.description}</p>
+            <p class="suites">{j.suites}</p>
+          </div>
+        </li>
+      ))}
     </ul>
   </div>
 </section>

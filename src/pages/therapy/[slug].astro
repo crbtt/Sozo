@@ -33,17 +33,22 @@ const waysToBegin = [
   },
   { name: 'Mind-body care', description: 'Acupuncture and reflexology, on their own or alongside therapy.' },
 ];
-const description = topic.body[0].length > 155 ? topic.body[0].slice(0, topic.body[0].lastIndexOf(' ', 152)) + '…' : topic.body[0];
+const description =
+  topic.body[0].length > 155 ? topic.body[0].slice(0, topic.body[0].lastIndexOf(' ', 152)) + '…' : topic.body[0];
 ---
 
 <BaseLayout title={topic.heading} description={description} path={`/therapy/${topic.slug}/`}>
   <SplitHero tone="sage" media="photo" mediaHeight="clamp(300px, 38vw, 540px)">
-    <a href={url('/#therapy')} class="crumb">Therapy and psychiatric care</a>
+    <a href={url('/#therapy')} class="crumb">
+      Therapy and psychiatric care
+    </a>
     <h1>{topic.label}</h1>
     <p class="focus">{topic.heading}</p>
     <div class="actions">
       <Button href={config.intakeFormUrl}>Find your therapist</Button>
-      <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+      <Button href={config.phone.href} variant="secondary">
+        Call {config.phone.display}
+      </Button>
     </div>
     <Image
       slot="media"
@@ -67,7 +72,9 @@ const description = topic.body[0].length > 155 ? topic.body[0].slice(0, topic.bo
     tint="lavender"
   >
     <Button href={config.intakeFormUrl}>Find your therapist</Button>
-    <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+    <Button href={config.phone.href} variant="secondary">
+      Call {config.phone.display}
+    </Button>
   </CtaBand>
 </BaseLayout>
 

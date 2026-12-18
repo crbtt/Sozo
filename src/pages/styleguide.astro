@@ -92,19 +92,17 @@ const leaves = group('--leaf-');
         needed for body text, 3:1 for large text and UI parts.
       </p>
       <ul class="swatches">
-        {
-          colors.map((c) => (
-            <li>
-              <span class="chip" style={`background: ${c.value}`} />
-              <code>{c.name}</code>
-              <span class="hex">{c.value.toUpperCase()}</span>
-              {c.note && <span class="note">{c.note}</span>}
-              <span class="note">
-                on page {c.onPage.toFixed(2)}:1 ({rate(c.onPage)}); on ink {c.onInk.toFixed(2)}:1 ({rate(c.onInk)})
-              </span>
-            </li>
-          ))
-        }
+        {colors.map((c) => (
+          <li>
+            <span class="chip" style={`background: ${c.value}`} />
+            <code>{c.name}</code>
+            <span class="hex">{c.value.toUpperCase()}</span>
+            {c.note && <span class="note">{c.note}</span>}
+            <span class="note">
+              on page {c.onPage.toFixed(2)}:1 ({rate(c.onPage)}); on ink {c.onInk.toFixed(2)}:1 ({rate(c.onInk)})
+            </span>
+          </li>
+        ))}
       </ul>
     </section>
 
@@ -115,22 +113,20 @@ const leaves = group('--leaf-');
         scale with the viewport.
       </p>
       <ul class="type">
-        {
-          textSizes.map((t) => (
-            <li>
-              <code>
-                {t.name}: {t.value}
-              </code>
-              {t.note && <span class="note">{t.note}</span>}
-              <span
-                class:list={['sample', { display: !/eyebrow|lede|-(2[0-2]|1\d)$/.test(t.name) }]}
-                style={`font-size: var(${t.name})`}
-              >
-                Feel better. Live more fully.
-              </span>
-            </li>
-          ))
-        }
+        {textSizes.map((t) => (
+          <li>
+            <code>
+              {t.name}: {t.value}
+            </code>
+            {t.note && <span class="note">{t.note}</span>}
+            <span
+              class:list={['sample', { display: !/eyebrow|lede|-(2[0-2]|1\d)$/.test(t.name) }]}
+              style={`font-size: var(${t.name})`}
+            >
+              Feel better. Live more fully.
+            </span>
+          </li>
+        ))}
       </ul>
       <p class="intro">
         Weights, line heights and letter spacing: <code>--weight-*</code>, <code>--leading-*</code>,
@@ -141,7 +137,9 @@ const leaves = group('--leaf-');
         <p class="h2">Section heading (.h2)</p>
         <p class="h2 h2-home">Homepage section heading (.h2.h2-home)</p>
         <p class="title">Card title (.title)</p>
-        <p>Body text, 18px Figtree at 1.6 line height. <a href="#type">An inline link.</a></p>
+        <p>
+          Body text, 18px Figtree at 1.6 line height. <a href="#type">An inline link.</a>
+        </p>
       </div>
     </section>
 
@@ -152,27 +150,23 @@ const leaves = group('--leaf-');
         <code>--section-home</code> and <code>--section</code>. Touch targets are at least <code>--target</code> (44px).
       </p>
       <ul class="spaces">
-        {
-          spaces.map((s) => (
-            <li>
-              <code>{s.name}</code>
-              <span class="bar" style={`width: var(${s.name})`} />
-            </li>
-          ))
-        }
+        {spaces.map((s) => (
+          <li>
+            <code>{s.name}</code>
+            <span class="bar" style={`width: var(${s.name})`} />
+          </li>
+        ))}
       </ul>
       <h3 class="title sub">Leaf corners</h3>
       <ul class="leaves">
-        {
-          leaves.map((l) => (
-            <li>
-              <span class="leaf" style={`border-radius: 0 var(${l.name}) 0 0`} />
-              <code>{l.name}</code>
-              <span class="note">{l.value}</span>
-              {l.note && <span class="note">{l.note}</span>}
-            </li>
-          ))
-        }
+        {leaves.map((l) => (
+          <li>
+            <span class="leaf" style={`border-radius: 0 var(${l.name}) 0 0`} />
+            <code>{l.name}</code>
+            <span class="note">{l.value}</span>
+            {l.note && <span class="note">{l.note}</span>}
+          </li>
+        ))}
       </ul>
     </section>
 
@@ -187,16 +181,24 @@ const leaves = group('--leaf-');
       <h3 class="title sub">Button and TextLink</h3>
       <div class="row">
         <Button href="#components">Primary</Button>
-        <Button href="#components" variant="secondary">Secondary</Button>
+        <Button href="#components" variant="secondary">
+          Secondary
+        </Button>
         <TextLink href="#components">Text link</TextLink>
       </div>
       <div class="row on-dark dark-row">
-        <Button href="#components" variant="light">Light (on dark)</Button>
-        <Button href="#components" variant="ghost">Ghost (on dark)</Button>
+        <Button href="#components" variant="light">
+          Light (on dark)
+        </Button>
+        <Button href="#components" variant="ghost">
+          Ghost (on dark)
+        </Button>
       </div>
 
       <h3 class="title sub">BookingNote</h3>
-      <p class="note">Shown only while <code>bookingUrl</code> in src/config.ts is empty.</p>
+      <p class="note">
+        Shown only while <code>bookingUrl</code> in src/config.ts is empty.
+      </p>
       <BookingNote />
 
       <h3 class="title sub">SectionIntro</h3>
@@ -264,7 +266,9 @@ const leaves = group('--leaf-');
   <OtherSuites current="energy" />
   <CtaBand title="CtaBand" text="Closing band with buttons." tint="lavender">
     <Button href={config.intakeFormUrl}>Find your therapist</Button>
-    <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+    <Button href={config.phone.href} variant="secondary">
+      Call {config.phone.display}
+    </Button>
   </CtaBand>
   <BookBand title="BookBand" tint="sage" />
 </BaseLayout>

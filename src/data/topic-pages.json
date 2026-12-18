@@ -32,11 +32,7 @@
         "At SoZo, depression therapy is individualized and compassionate. Each client begins with a comprehensive consultation to understand these unique experiences and needs. From there, we develop a personalized treatment plan that may include psychotherapy, nervous system regulation techniques, and integrative wellness services designed to support mood, energy, and overall well-being.",
         "Our goal is to help clients restore hope, reconnect with meaning, and move toward a life that feels more fulfilling and balanced."
       ],
-      "approaches": [
-        "Psychotherapy",
-        "Nervous system regulation techniques",
-        "Integrative wellness services"
-      ],
+      "approaches": ["Psychotherapy", "Nervous system regulation techniques", "Integrative wellness services"],
       "image": "reception.jpg",
       "alt": "A sunlit reception area with soft chairs"
     },

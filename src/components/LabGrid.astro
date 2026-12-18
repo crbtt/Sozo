@@ -10,13 +10,11 @@ const { showSummary = false } = Astro.props;
 ---
 
 <ul class="lab-grid">
-  {
-    labs.map((lab) => (
-      <li>
-        <LabCard lab={lab} showSummary={showSummary} />
-      </li>
-    ))
-  }
+  {labs.map((lab) => (
+    <li>
+      <LabCard lab={lab} showSummary={showSummary} />
+    </li>
+  ))}
 </ul>
 
 <style>

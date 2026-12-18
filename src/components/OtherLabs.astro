@@ -13,20 +13,18 @@ const { current } = Astro.props;
 <section class="wrap section">
   <h2 class="h2">Explore the other labs</h2>
   <ul>
-    {
-      labs
-        .filter((lab) => lab.slug !== current)
-        .map((lab) => (
-          <li>
-            <a href={url(`/relationship-lab/${lab.slug}/`)}>
-              <div class="art" style={`background: var(--color-${lab.tint}-tint)`}>
-                <LabArt art={lab.art} width="64%" />
-              </div>
-              <span class="name">{lab.name}</span>
-            </a>
-          </li>
-        ))
-    }
+    {labs
+      .filter((lab) => lab.slug !== current)
+      .map((lab) => (
+        <li>
+          <a href={url(`/relationship-lab/${lab.slug}/`)}>
+            <div class="art" style={`background: var(--color-${lab.tint}-tint)`}>
+              <LabArt art={lab.art} width="64%" />
+            </div>
+            <span class="name">{lab.name}</span>
+          </a>
+        </li>
+      ))}
   </ul>
 </section>
 

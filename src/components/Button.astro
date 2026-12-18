@@ -14,7 +14,9 @@ interface Props {
 const { href, variant = 'primary', class: className } = Astro.props;
 ---
 
-<a href={url(href)} class:list={['button', variant, className]}><slot /></a>
+<a href={url(href)} class:list={['button', variant, className]}>
+  <slot />
+</a>
 
 <style>
   .button {

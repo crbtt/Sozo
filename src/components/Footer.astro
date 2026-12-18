@@ -10,12 +10,24 @@ import site from '../data/site.json';
 <footer class="footer">
   <div class="wrap inner">
     <div class="top">
-      <img src={logo.src} alt="SoZo Wellness Institute" width="150" height={Math.round((150 * logo.height) / logo.width)} loading="lazy" />
+      <img
+        src={logo.src}
+        alt="SoZo Wellness Institute"
+        width="150"
+        height={Math.round((150 * logo.height) / logo.width)}
+        loading="lazy"
+      />
       <address>
-        {config.address.street}<br />
-        {config.address.locality}, {config.address.region} {config.address.postalCode}<br />
-        <a href={config.phone.href}>{config.phone.display}</a><br />
-        <a href={`mailto:${config.email}`} class="email">{config.email}</a><br />
+        {config.address.street}
+        <br />
+        {config.address.locality}, {config.address.region} {config.address.postalCode}
+        <br />
+        <a href={config.phone.href}>{config.phone.display}</a>
+        <br />
+        <a href={`mailto:${config.email}`} class="email">
+          {config.email}
+        </a>
+        <br />
         {site.hours.display}
       </address>
       <div class="links">

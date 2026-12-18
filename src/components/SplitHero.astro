@@ -17,7 +17,9 @@ const panelBackground = panel === 'page' ? 'var(--color-page)' : `var(--color-${
 ---
 
 <section class:list={['hero', { 'on-dark': tone === 'dark' }]} style={`background: ${background}`}>
-  <div class="text"><slot /></div>
+  <div class="text">
+    <slot />
+  </div>
   <div
     class:list={['media', media]}
     style={`min-height: ${mediaHeight};${media === 'art' ? ` background: ${panelBackground};` : ''}`}

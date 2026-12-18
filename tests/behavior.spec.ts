@@ -34,9 +34,10 @@ test.describe('mobile menu', () => {
   test('menu items are at least 44px tall', async ({ page }) => {
     await page.goto('');
     await page.locator('summary', { hasText: 'Menu' }).click();
-    for (const box of await page.getByRole('navigation', { name: 'Menu' }).getByRole('link').evaluateAll((els) =>
-      els.map((el) => el.getBoundingClientRect().height),
-    )) {
+    for (const box of await page
+      .getByRole('navigation', { name: 'Menu' })
+      .getByRole('link')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))) {
       expect(box).toBeGreaterThanOrEqual(44);
     }
   });
@@ -104,4 +105,44 @@ test.describe('every page', () => {
       }
     });
   }
+});
+
+test.describe('keyboard', () => {
+  for (const path of ['', 'relationship-lab/partnership/']) {
+    test(`/${path}: skip link comes first and moves focus to main`, async ({ page }) => {
+      await page.goto(path);
+      await page.keyboard.press('Tab');
+      const skip = page.getByRole('link', { name: 'Skip to content' });
+      await expect(skip).toBeFocused();
+      await expect(skip).toBeInViewport();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('main')).toBeFocused();
+    });
+  }
+
+  test('hero video pause button is reachable by Tab and works with Enter', async ({ page }) => {
+    await page.goto('');
+    const button = page.getByRole('button', { name: /video \(stacking stones\)/i });
+    for (let i = 0; i < 20 && !(await button.evaluate((b) => b === document.activeElement)); i++) {
+      await page.keyboard.press('Tab');
+    }
+    await expect(button).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(button).toHaveAccessibleName(/^play/i);
+  });
+
+  test('every focusable element shows a visible outline', async ({ page }) => {
+    await page.goto('relationship-lab/partnership/');
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const outline = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement;
+        const s = getComputedStyle(el);
+        return { width: parseFloat(s.outlineWidth), style: s.outlineStyle, tag: el.tagName };
+      });
+      if (outline.tag === 'BODY') break; // tabbed past the last element
+      expect(outline.style, `${outline.tag} #${i}`).not.toBe('none');
+      expect(outline.width).toBeGreaterThanOrEqual(2);
+    }
+  });
 });

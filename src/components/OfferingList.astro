@@ -14,11 +14,13 @@ interface Props {
   id?: string;
 }
 const { title, text, ids, items, id } = Astro.props;
-const list = items ?? (ids ?? offerings.map((o) => o.id)).map((oid) => {
-  const found = offerings.find((o) => o.id === oid);
-  if (!found) throw new Error(`Unknown offering id "${oid}" (see src/data/offerings.json)`);
-  return found;
-});
+const list =
+  items ??
+  (ids ?? offerings.map((o) => o.id)).map((oid) => {
+    const found = offerings.find((o) => o.id === oid);
+    if (!found) throw new Error(`Unknown offering id "${oid}" (see src/data/offerings.json)`);
+    return found;
+  });
 ---
 
 <section id={id} class:list={['wrap', 'section', 'offerings', { 'has-text': text }]}>
@@ -27,14 +29,12 @@ const list = items ?? (ids ?? offerings.map((o) => o.id)).map((oid) => {
     {text && <p class="text">{text}</p>}
   </div>
   <dl>
-    {
-      list.map((o) => (
-        <div>
-          <dt class="display">{o.name}</dt>
-          <dd>{o.description}</dd>
-        </div>
-      ))
-    }
+    {list.map((o) => (
+      <div>
+        <dt class="display">{o.name}</dt>
+        <dd>{o.description}</dd>
+      </div>
+    ))}
   </dl>
 </section>
 

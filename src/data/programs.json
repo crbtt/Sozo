@@ -1,11 +1,47 @@
 {
   "_comment": "Signature programs. Set comingSoon to false when a program launches: the 'Coming soon' label disappears everywhere. 'lab' is the Lab the hub card links to (a slug from labs.json).",
   "programs": [
-    { "id": "before-we-say-i-do", "name": "Before We Say I Do", "description": "Build a thoughtful foundation for a lifetime together.", "lab": "partnership", "comingSoon": true },
-    { "id": "rediscovering-us", "name": "Rediscovering Us", "description": "Renew your connection and rediscover the joy of partnership.", "lab": "partnership", "comingSoon": true },
-    { "id": "meeting-each-other-again", "name": "Meeting Each Other Again", "description": "Reimagine the relationship between parents and their adult children.", "lab": "reconnection", "comingSoon": true },
-    { "id": "the-communication-reset", "name": "The Communication Reset", "description": "Move beyond recurring conflict and develop healthier ways of communicating.", "lab": "connection", "comingSoon": true },
-    { "id": "parenting-as-a-team", "name": "Parenting as a Team", "description": "Build a collaborative and intentional approach to parenting.", "lab": "parenting", "comingSoon": true },
-    { "id": "when-business-meets-family", "name": "When Business Meets Family", "description": "Navigate the unique intersection of professional responsibilities and family relationships.", "lab": "leadership", "comingSoon": true }
+    {
+      "id": "before-we-say-i-do",
+      "name": "Before We Say I Do",
+      "description": "Build a thoughtful foundation for a lifetime together.",
+      "lab": "partnership",
+      "comingSoon": true
+    },
+    {
+      "id": "rediscovering-us",
+      "name": "Rediscovering Us",
+      "description": "Renew your connection and rediscover the joy of partnership.",
+      "lab": "partnership",
+      "comingSoon": true
+    },
+    {
+      "id": "meeting-each-other-again",
+      "name": "Meeting Each Other Again",
+      "description": "Reimagine the relationship between parents and their adult children.",
+      "lab": "reconnection",
+      "comingSoon": true
+    },
+    {
+      "id": "the-communication-reset",
+      "name": "The Communication Reset",
+      "description": "Move beyond recurring conflict and develop healthier ways of communicating.",
+      "lab": "connection",
+      "comingSoon": true
+    },
+    {
+      "id": "parenting-as-a-team",
+      "name": "Parenting as a Team",
+      "description": "Build a collaborative and intentional approach to parenting.",
+      "lab": "parenting",
+      "comingSoon": true
+    },
+    {
+      "id": "when-business-meets-family",
+      "name": "When Business Meets Family",
+      "description": "Navigate the unique intersection of professional responsibilities and family relationships.",
+      "lab": "leadership",
+      "comingSoon": true
+    }
   ]
 }

@@ -25,19 +25,19 @@ const steps = [
 <section class="on-dark">
   <div class="wrap section">
     <p class="eyebrow">Informed by neuroscience, grounded in human connection</p>
-    <h2 class="h2">Your journey to <em class="accent">healthier relationships.</em></h2>
+    <h2 class="h2">
+      Your journey to <em class="accent">healthier relationships.</em>
+    </h2>
     <ol>
-      {
-        steps.map((step) => (
-          <li>
-            <h3 class="title step" style={`color: var(--color-${step.color})`}>
-              {step.title}
-            </h3>
-            <p class="lead">{step.lead}</p>
-            <p class="text">{step.text}</p>
-          </li>
-        ))
-      }
+      {steps.map((step) => (
+        <li>
+          <h3 class="title step" style={`color: var(--color-${step.color})`}>
+            {step.title}
+          </h3>
+          <p class="lead">{step.lead}</p>
+          <p class="text">{step.text}</p>
+        </li>
+      ))}
     </ol>
   </div>
 </section>

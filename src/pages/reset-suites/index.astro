@@ -40,24 +40,26 @@ const ways = [
       to help you reconnect with yourself.
     </p>
     <div class="actions">
-      <Button href="#menu" variant="light">Find your reset</Button>
-      <Button href="#suites" variant="ghost">Explore our suites</Button>
+      <Button href="#menu" variant="light">
+        Find your reset
+      </Button>
+      <Button href="#suites" variant="ghost">
+        Explore our suites
+      </Button>
     </div>
     <div slot="media" class="mosaic" aria-hidden="true">
-      {
-        suites.map((s, i) => (
-          <div>
-            <Image
-              src={photo(s.image)}
-              alt=""
-              widths={[320, 480, 720]}
-              sizes="(max-width: 940px) 50vw, 340px"
-              loading={i < 2 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'auto'}
-            />
-          </div>
-        ))
-      }
+      {suites.map((s, i) => (
+        <div>
+          <Image
+            src={photo(s.image)}
+            alt=""
+            widths={[320, 480, 720]}
+            sizes="(max-width: 940px) 50vw, 340px"
+            loading={i < 2 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+          />
+        </div>
+      ))}
     </div>
   </SplitHero>
 
@@ -65,16 +67,15 @@ const ways = [
     <SectionIntro
       textWidth={32}
       text="Whether you are preparing for psychotherapy or simply making space for your own well-being, discover a restorative experience designed around your needs."
-      >Explore our signature Reset Suites</SectionIntro
     >
+      Explore our signature Reset Suites
+    </SectionIntro>
     <ul class="suites">
-      {
-        suites.map((suite) => (
-          <li>
-            <SuiteCard suite={suite} />
-          </li>
-        ))
-      }
+      {suites.map((suite) => (
+        <li>
+          <SuiteCard suite={suite} />
+        </li>
+      ))}
     </ul>
   </section>
 
@@ -90,7 +91,9 @@ const ways = [
     <div class="wrap section science">
       <div class="science-head">
         <p class="eyebrow">The science behind the experience</p>
-        <h2 class="h2">Preparing the mind <em class="accent">through the body.</em></h2>
+        <h2 class="h2">
+          Preparing the mind <em class="accent">through the body.</em>
+        </h2>
       </div>
       <div class="science-text">
         <p>
@@ -108,14 +111,12 @@ const ways = [
   <section class="wrap section">
     <h2 class="h2 ways-title">Three ways to experience SoZo Wellness</h2>
     <ul class="ways">
-      {
-        ways.map((way) => (
-          <li>
-            <h3 class="title">{way.title}</h3>
-            <p>{way.text}</p>
-          </li>
-        ))
-      }
+      {ways.map((way) => (
+        <li>
+          <h3 class="title">{way.title}</h3>
+          <p>{way.text}</p>
+        </li>
+      ))}
     </ul>
   </section>
 

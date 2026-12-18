@@ -27,10 +27,17 @@ const links = site.nav.map((item) => ({ label: item.label, href: url(isHome ? it
 
 <header class="header wrap">
   <a href={isHome ? '#main' : url('/')} class="logo">
-    <img src={logo.src} alt="SoZo Wellness Institute" width="128" height={Math.round((128 * logo.height) / logo.width)} />
+    <img
+      src={logo.src}
+      alt="SoZo Wellness Institute"
+      width="128"
+      height={Math.round((128 * logo.height) / logo.width)}
+    />
   </a>
   <nav aria-label="Main" class="wide nav">
-    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    {links.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
   </nav>
   <div class="wide">
     <Button href={ctas[cta].href}>{ctas[cta].label}</Button>

@@ -16,7 +16,9 @@ const { title, text, tint, id, gap = 'var(--space-32)' } = Astro.props;
   <div class="wrap section">
     <h2 class="h2">{title}</h2>
     {text && <p class="text">{text}</p>}
-    <div class="actions" style={`margin-top: ${gap}`}><slot /></div>
+    <div class="actions" style={`margin-top: ${gap}`}>
+      <slot />
+    </div>
     <slot name="notes" />
   </div>
 </section>

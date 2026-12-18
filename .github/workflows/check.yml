@@ -41,6 +41,11 @@ jobs:
         run: npm run test:links
         env:
           SITE_BASE: /Sozo
+      # Each machine anti-aliases text a little differently, so the design
+      # references are redrawn here: both sides of the visual comparison then
+      # come from the same machine, browser and font files.
+      - name: Redraw design references on this machine
+        run: npm run refs
       - name: Accessibility, behavior and visual tests
         run: npx playwright test --trace off
         env:

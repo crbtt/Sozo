@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+tests/**/*-snapshots/*-actual.png
+tests/**/*-snapshots/*-diff.png
+.DS_Store
+.env

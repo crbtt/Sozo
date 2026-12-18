@@ -1,0 +1,386 @@
+[
+  {
+    "id": "/",
+    "kind": "designed-page",
+    "url": "/",
+    "design": "design-source/pages/BrandStones.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/relationship-lab/",
+    "kind": "designed-page",
+    "url": "/relationship-lab/",
+    "design": "design-source/pages/RelationshipLab.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/relationship-lab/partnership/",
+    "kind": "designed-page",
+    "url": "/relationship-lab/partnership/",
+    "design": "design-source/pages/LabPartnership.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/relationship-lab/reconnection/",
+    "kind": "designed-page",
+    "url": "/relationship-lab/reconnection/",
+    "design": "design-source/pages/LabReconnection.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/relationship-lab/family/",
+    "kind": "designed-page",
+    "url": "/relationship-lab/family/",
+    "design": "design-source/pages/LabFamily.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/relationship-lab/parenting/",
+    "kind": "designed-page",
+    "url": "/relationship-lab/parenting/",
+    "design": "design-source/pages/LabParenting.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/relationship-lab/leadership/",
+    "kind": "designed-page",
+    "url": "/relationship-lab/leadership/",
+    "design": "design-source/pages/LabLeadership.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/relationship-lab/connection/",
+    "kind": "designed-page",
+    "url": "/relationship-lab/connection/",
+    "design": "design-source/pages/LabConnection.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/reset-suites/",
+    "kind": "designed-page",
+    "url": "/reset-suites/",
+    "design": "design-source/pages/ResetSuites.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/reset-suites/energy/",
+    "kind": "designed-page",
+    "url": "/reset-suites/energy/",
+    "design": "design-source/pages/SuiteEnergy.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/reset-suites/grounding/",
+    "kind": "designed-page",
+    "url": "/reset-suites/grounding/",
+    "design": "design-source/pages/SuiteGrounding.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/reset-suites/vagus/",
+    "kind": "designed-page",
+    "url": "/reset-suites/vagus/",
+    "design": "design-source/pages/SuiteVagus.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/reset-suites/sound/",
+    "kind": "designed-page",
+    "url": "/reset-suites/sound/",
+    "design": "design-source/pages/SuiteSound.dc.html",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/therapy/anxiety/",
+    "kind": "topic-page",
+    "url": "/therapy/anxiety/",
+    "design": null,
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/therapy/depression/",
+    "kind": "topic-page",
+    "url": "/therapy/depression/",
+    "design": null,
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/therapy/trauma/",
+    "kind": "topic-page",
+    "url": "/therapy/trauma/",
+    "design": null,
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/therapy/grief/",
+    "kind": "topic-page",
+    "url": "/therapy/grief/",
+    "design": null,
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/therapy/adhd/",
+    "kind": "topic-page",
+    "url": "/therapy/adhd/",
+    "design": null,
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/404.html",
+    "kind": "utility-page",
+    "url": "/404.html",
+    "design": null,
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "/styleguide/",
+    "kind": "utility-page",
+    "url": "/styleguide/",
+    "design": null,
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "Header",
+    "kind": "component",
+    "url": null,
+    "design": "all pages (header)",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "MobileMenu",
+    "kind": "component",
+    "url": null,
+    "design": "all pages (details.phone)",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "Footer",
+    "kind": "component",
+    "url": null,
+    "design": "all pages (footer)",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "Button",
+    "kind": "component",
+    "url": null,
+    "design": "primary / secondary / on-dark variants",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "TextLink",
+    "kind": "component",
+    "url": null,
+    "design": "arrowless underlined CTA link",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "SectionIntro",
+    "kind": "component",
+    "url": null,
+    "design": "eyebrow + h2 + side paragraph",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "SplitHero",
+    "kind": "component",
+    "url": null,
+    "design": "hero with text column and media/art column",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "VideoHero",
+    "kind": "component",
+    "url": null,
+    "design": "BrandStones hero + pause control",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "ServiceCard",
+    "kind": "component",
+    "url": null,
+    "design": "BrandStones #therapy cards",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "StepList",
+    "kind": "component",
+    "url": null,
+    "design": "BrandStones #approach steps",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "ConcernList",
+    "kind": "component",
+    "url": null,
+    "design": "BrandStones #concerns",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "SuiteList",
+    "kind": "component",
+    "url": null,
+    "design": "BrandStones #reset list",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "LabCard",
+    "kind": "component",
+    "url": null,
+    "design": "lab grid cards (home + hub)",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "LabArt",
+    "kind": "component",
+    "url": null,
+    "design": "lab SVG circle art",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "OtherLabs",
+    "kind": "component",
+    "url": null,
+    "design": "Explore the other labs",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "JourneyBand",
+    "kind": "component",
+    "url": null,
+    "design": "Your journey to healthier relationships",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "OfferingList",
+    "kind": "component",
+    "url": null,
+    "design": "dl: offerings / Ways to begin",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "ProgramCard",
+    "kind": "component",
+    "url": null,
+    "design": "Signature programs cards (comingSoon flag)",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "FocusList",
+    "kind": "component",
+    "url": null,
+    "design": "What we can work on together / The experience includes",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "SuiteCard",
+    "kind": "component",
+    "url": null,
+    "design": "Reset Suites hub suite cards",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "OtherSuites",
+    "kind": "component",
+    "url": null,
+    "design": "Explore the other suites",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "ResetJourneyCard",
+    "kind": "component",
+    "url": null,
+    "design": "What kind of reset / Make it a journey",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "SoundBath",
+    "kind": "component",
+    "url": null,
+    "design": "The Sound Bath section",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "CtaBand",
+    "kind": "component",
+    "url": null,
+    "design": "closing CTA bands",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "BookingNote",
+    "kind": "component",
+    "url": null,
+    "design": "bookHref + coming-soon line",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "TeamGrid",
+    "kind": "component",
+    "url": null,
+    "design": "BrandStones #team",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "Faq",
+    "kind": "component",
+    "url": null,
+    "design": "BrandStones #faq (native details)",
+    "status": "todo",
+    "passes": false
+  },
+  {
+    "id": "BaseLayout",
+    "kind": "component",
+    "url": null,
+    "design": "head, SEO, skip link, JSON-LD",
+    "status": "todo",
+    "passes": false
+  }
+]

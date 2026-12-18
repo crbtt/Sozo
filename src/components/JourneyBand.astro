@@ -1,0 +1,73 @@
+---
+// "Your journey to healthier relationships." Regulate, Rewire, Reconnect. Same on the hub and every Lab page.
+const steps = [
+  {
+    title: 'Regulate',
+    lead: 'Create emotional safety.',
+    text: 'Develop the capacity to remain grounded and present during relationship challenges.',
+    color: 'sage',
+  },
+  {
+    title: 'Rewire',
+    lead: 'Transform relationship patterns.',
+    text: 'Recognize unhelpful beliefs, emotional responses and inherited relationship dynamics.',
+    color: 'lavender',
+  },
+  {
+    title: 'Reconnect',
+    lead: 'Cultivate meaningful connection.',
+    text: 'Practice healthier communication, establish boundaries and strengthen your relationships.',
+    color: 'aqua',
+  },
+];
+---
+
+<section class="on-dark">
+  <div class="wrap section">
+    <p class="eyebrow">Informed by neuroscience, grounded in human connection</p>
+    <h2 class="h2">Your journey to <em class="accent">healthier relationships.</em></h2>
+    <ol>
+      {
+        steps.map((step) => (
+          <li>
+            <h3 class="title step" style={`color: var(--color-${step.color})`}>
+              {step.title}
+            </h3>
+            <p class="lead">{step.lead}</p>
+            <p class="text">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 0 var(--space-44);
+  }
+  li {
+    margin-top: var(--space-48);
+  }
+  .step {
+    font-size: var(--text-32);
+  }
+  .lead {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    color: var(--color-white);
+    margin-top: var(--space-8);
+    font-weight: var(--weight-semibold);
+  }
+  .text {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    margin-top: var(--space-8);
+    max-width: 26em;
+  }
+</style>

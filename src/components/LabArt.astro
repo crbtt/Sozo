@@ -10,9 +10,11 @@ interface Circle {
 interface Props {
   art: Circle[];
   viewBox?: string;
-  class?: string;
+  /** Width relative to its container (design: 62% on cards, 64% small cards, 92–94% in heroes). */
+  width?: string;
+  maxWidth?: string;
 }
-const { art, viewBox = '0 0 400 300', class: className } = Astro.props;
+const { art, viewBox = '0 0 400 300', width = '62%', maxWidth = 'none' } = Astro.props;
 const fills: Record<string, string> = {
   sage: 'var(--color-sage)',
   lavender: 'var(--color-lavender)',
@@ -20,7 +22,7 @@ const fills: Record<string, string> = {
 };
 ---
 
-<svg viewBox={viewBox} aria-hidden="true" class:list={['lab-art', className]}>
+<svg viewBox={viewBox} aria-hidden="true" class="lab-art" style={`width: ${width}; max-width: ${maxWidth}`}>
   {
     art.map((c) =>
       c.ring ? (
@@ -34,7 +36,6 @@ const fills: Record<string, string> = {
 
 <style>
   .lab-art {
-    width: 62%;
     height: auto;
     margin: 0 auto;
   }

@@ -1,0 +1,64 @@
+---
+// "Explore the other labs": small cards for every Lab except the current one.
+import LabArt from './LabArt.astro';
+import { labs } from '../data/labs.json';
+import { url } from '../lib/url';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+---
+
+<section class="wrap section">
+  <h2 class="h2">Explore the other labs</h2>
+  <ul>
+    {
+      labs
+        .filter((lab) => lab.slug !== current)
+        .map((lab) => (
+          <li>
+            <a href={url(`/relationship-lab/${lab.slug}/`)}>
+              <div class="art" style={`background: var(--color-${lab.tint}-tint)`}>
+                <LabArt art={lab.art} width="64%" />
+              </div>
+              <span class="name">{lab.name}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+</section>
+
+<style>
+  ul {
+    list-style: none;
+    margin: var(--space-30) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: var(--space-26) var(--space-28);
+  }
+  a {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .art {
+    border-radius: 0 var(--leaf-lab-mini) 0 0;
+    padding: var(--space-12) 0;
+  }
+  .name {
+    display: block;
+    margin-top: var(--space-12);
+    font-size: var(--text-18);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-label);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-underline-offset: 5px;
+  }
+  a:hover .name {
+    text-decoration-thickness: 2px;
+  }
+</style>

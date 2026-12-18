@@ -1,0 +1,84 @@
+---
+// Page hero: text on the left, a media or art panel on the right with the
+// leaf-shaped bottom-left corner. Wraps to one column on narrow screens.
+//   tone       hero background: 'dark' (ink) or a tint name (sage, lavender, aqua, ember)
+//   media      'art' = centered drawing on a colored panel; 'photo' = image fills the panel
+//   panel      background of an 'art' panel (a tint name or 'page')
+interface Props {
+  tone: 'dark' | 'sage' | 'lavender' | 'aqua' | 'ember';
+  media: 'art' | 'photo';
+  panel?: 'page' | 'sage' | 'lavender' | 'aqua' | 'ember';
+  /** Media panel min-height (design value, differs by page type). */
+  mediaHeight?: string;
+}
+const { tone, media, panel = 'page', mediaHeight = 'clamp(300px, 38vw, 540px)' } = Astro.props;
+const background = tone === 'dark' ? 'var(--color-ink)' : `var(--color-${tone}-tint)`;
+const panelBackground = panel === 'page' ? 'var(--color-page)' : `var(--color-${panel}-tint)`;
+---
+
+<section class:list={['hero', { 'on-dark': tone === 'dark' }]} style={`background: ${background}`}>
+  <div class="text"><slot /></div>
+  <div
+    class:list={['media', media]}
+    style={`min-height: ${mediaHeight};${media === 'art' ? ` background: ${panelBackground};` : ''}`}
+  >
+    <slot name="media" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--color-ink);
+  }
+  .hero.on-dark {
+    color: var(--color-white);
+  }
+  .text {
+    flex: 1 1 480px;
+    min-width: 0;
+    padding: var(--hero-pad) var(--gutter);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .media {
+    flex: 1 1 460px;
+    min-width: 0;
+    border-radius: 0 0 0 var(--leaf-hero);
+  }
+  .art {
+    padding: var(--space-32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo {
+    position: relative;
+    overflow: hidden;
+  }
+  .text :global(h1) {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-h1);
+    line-height: var(--leading-h1);
+    letter-spacing: var(--tracking-hero);
+    text-wrap: balance;
+  }
+  .text :global(.crumb) {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    margin-bottom: var(--space-8);
+    font-size: var(--text-17);
+    font-weight: var(--weight-semibold);
+  }
+  .text :global(.actions) {
+    margin-top: var(--space-32);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-14);
+  }
+</style>

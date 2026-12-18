@@ -1,0 +1,90 @@
+---
+// The SoZo Relationship Lab® hub. Design: design-source/pages/RelationshipLab.dc.html
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import LabArt from '../../components/LabArt.astro';
+import Button from '../../components/Button.astro';
+import SectionIntro from '../../components/SectionIntro.astro';
+import LabGrid from '../../components/LabGrid.astro';
+import JourneyBand from '../../components/JourneyBand.astro';
+import OfferingList from '../../components/OfferingList.astro';
+import ProgramCards from '../../components/ProgramCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { config } from '../../config';
+
+const heroArt = [
+  { cx: 190, cy: 190, r: 128, fill: 'sage' },
+  { cx: 318, cy: 168, r: 112, fill: 'lavender' },
+  { cx: 270, cy: 290, r: 96, fill: 'aqua' },
+  { cx: 412, cy: 280, r: 56, fill: 'sage' },
+  { cx: 110, cy: 310, r: 44, fill: 'lavender' },
+  { cx: 268, cy: 214, r: 34, ring: true },
+];
+---
+
+<BaseLayout
+  title="The SoZo Relationship Lab®"
+  description="Therapy, signature programs, relationship intensives and workshops in Sewickley, PA, designed to strengthen the relationships that shape our lives."
+  path="/relationship-lab/"
+  headerCta="consultation"
+>
+  <SplitHero tone="dark" media="art" panel="lavender">
+    <h1>The SoZo Relationship Lab®</h1>
+    <p class="tagline">Better relationships. Healthier connections. More meaningful lives.</p>
+    <p class="lede">
+      Relationships are at the heart of a life well lived. Yet navigating the complexities of connection, communication
+      and change can be challenging.
+    </p>
+    <div class="actions">
+      <Button href="#labs" variant="light">Explore our programs</Button>
+      <Button href={config.intakeFormUrl} variant="ghost">Schedule a relationship consultation</Button>
+    </div>
+    <LabArt slot="media" art={heroArt} viewBox="0 0 520 420" width="92%" maxWidth="560px" />
+  </SplitHero>
+
+  <section id="labs" class="wrap section">
+    <SectionIntro
+      textWidth={32}
+      text="Personalized therapy, signature programs, relationship intensives and experiential workshops, designed to strengthen the relationships that shape our lives."
+      >Explore our Relationship Labs</SectionIntro
+    >
+    <LabGrid showSummary />
+  </section>
+
+  <JourneyBand />
+
+  <OfferingList
+    id="offerings"
+    title="Discover your path to connection"
+    text="Every relationship is unique. We offer a variety of experiences to meet you wherever you are in your relationship journey."
+  />
+
+  <ProgramCards id="programs" tint="sage" showLabLink />
+
+  <CtaBand
+    title="Stronger relationships begin with intentional connection."
+    text="Whether you are building a relationship, repairing one or navigating a new season of life, the SoZo Relationship Lab® offers a place to learn, grow and reconnect."
+    tint="lavender"
+  >
+    <Button href={config.intakeFormUrl}>Schedule a relationship consultation</Button>
+    <Button href="/relationship-lab/connection/" variant="secondary">Discover upcoming workshops</Button>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .tagline {
+    font-size: var(--text-22);
+    line-height: var(--leading-body);
+    color: var(--color-aqua);
+    margin-top: var(--space-22);
+    font-weight: var(--weight-semibold);
+    max-width: 24em;
+  }
+  .lede {
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    margin-top: var(--space-16);
+    max-width: 30em;
+  }
+</style>

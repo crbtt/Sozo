@@ -41,6 +41,11 @@ jobs:
         run: npm run test:links
         env:
           SITE_BASE: /Sozo
+      # Text is drawn slightly differently on each machine (glyph hinting), so the
+      # design references are redrawn here before the visual comparison: both
+      # sides of the comparison then come from the same machine and browser.
+      - name: Redraw design references on this machine
+        run: npm run refs
       - name: Accessibility, behavior and visual tests
         run: npx playwright test --trace off
         env:

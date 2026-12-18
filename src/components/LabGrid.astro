@@ -1,0 +1,31 @@
+---
+// Grid of all six Lab cards (homepage and the Relationship Lab hub).
+import LabCard from './LabCard.astro';
+import { labs } from '../data/labs.json';
+
+interface Props {
+  showSummary?: boolean;
+}
+const { showSummary = false } = Astro.props;
+---
+
+<ul class="lab-grid">
+  {
+    labs.map((lab) => (
+      <li>
+        <LabCard lab={lab} showSummary={showSummary} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .lab-grid {
+    list-style: none;
+    margin: var(--space-48) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-44) var(--space-28);
+  }
+</style>

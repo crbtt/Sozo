@@ -1,9 +1,9 @@
-// Starts `astro preview` on the current build, runs the link check against it, stops the server.
+// Serves the current build (scripts/serve.mjs), runs the link check against it, stops the server.
 import { spawn } from 'node:child_process';
 
 const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
 const url = `http://localhost:4322${base}`;
-const server = spawn('npx', ['astro', 'preview', '--port', '4322'], { stdio: 'ignore' });
+const server = spawn('node', ['scripts/serve.mjs', '4322'], { stdio: 'ignore' });
 
 let code = 1;
 try {

@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-// Tests run against the built site (npm run build first), served by `astro preview`
+// Tests run against the built site (npm run build first), served by scripts/serve.mjs
 // under the same base path it was built with (SITE_BASE, default "/").
 const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
 const port = 4321;
@@ -21,7 +21,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: `npx astro preview --port ${port}`,
+    command: `node scripts/serve.mjs ${port}`,
     url: `http://localhost:${port}${base}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

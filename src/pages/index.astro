@@ -1,7 +1,585 @@
 ---
+// Homepage. Design: design-source/pages/BrandStones.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BackgroundVideo from '../components/BackgroundVideo.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LabGrid from '../components/LabGrid.astro';
+import BookingNote from '../components/BookingNote.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import Faq from '../components/Faq.astro';
+import { Image } from 'astro:assets';
+import { bookHref, config } from '../config';
+import { url } from '../lib/url';
+import { photo } from '../lib/images';
+import { concerns } from '../data/topics.json';
+import { suites } from '../data/suites.json';
+
+const concernHref = (c: (typeof concerns)[number]) =>
+  'topic' in c && c.topic ? url(`/therapy/${c.topic}/`) : c.href === 'intake' ? config.intakeFormUrl : (c.href ?? '');
+
+const steps = [
+  {
+    label: 'STEP ONE',
+    title: 'Regulate the Nervous System',
+    text: 'Healing begins with feeling safe. We help you ease stress, read your body’s signals and feel more grounded.',
+    color: 'sage',
+  },
+  {
+    label: 'STEP TWO',
+    title: 'Rewire the Brain',
+    text: 'Your brain can change throughout your life. We help you explore the patterns that keep you stuck and build healthier ones.',
+    color: 'lavender',
+  },
+  {
+    label: 'STEP THREE',
+    title: 'Build Resilience & Live Fully',
+    text: 'Healing is more than reducing distress. We help you make room for connection, meaning and joy.',
+    color: 'aqua',
+  },
+];
+
+const beginSteps = [
+  { title: 'Connect.', text: 'Share what matters to you.', color: 'lavender' },
+  { title: 'Discover.', text: 'Find a therapist or wellness experience that feels right for you.', color: 'sage' },
+  { title: 'Begin.', text: 'Take your next step with confidence and support.', color: 'aqua' },
+];
 ---
 
-<BaseLayout title="Home" description="placeholder" path="/" isHome structuredData>
-  <p>Homepage coming next.</p>
+<BaseLayout
+  title="Home"
+  description="Personalized mental health care in Sewickley, Pennsylvania: therapy and psychiatric care, the SoZo Relationship Lab® and the SoZo Reset Suites, serving Sewickley, Wexford and Cranberry."
+  path="/"
+  isHome
+  structuredData
+>
+  <section class="hero on-dark">
+    <div class="hero-text">
+      <h1 class="display hero-title">Feel better.<br /><em class="accent">Live more fully.</em></h1>
+      <p class="hero-lede">
+        Personalized mental health care in Sewickley, Pennsylvania, bringing together psychotherapy, emotional wellness
+        and mind-body experiences.
+      </p>
+      <div>
+        <div class="buttons">
+          <Button href={config.intakeFormUrl} variant="light">Find your therapist</Button>
+          <Button href="#reset" variant="ghost">Explore wellness</Button>
+        </div>
+        <div class="call"><TextLink href={config.phone.href}>Or call {config.phone.display}</TextLink></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <BackgroundVideo
+        video="video/hero-stones.mp4"
+        poster={photo('hero-stones-candles.jpg')}
+        alt="Three smooth stones stacked between two lit candles, beside a white lotus"
+        position="33% 50%"
+        priority
+        label="stacking stones"
+      />
+    </div>
+  </section>
+
+  <section id="therapy" class="wrap section-home">
+    <SectionIntro
+      eyebrow="How we can help"
+      home
+      text="Whether you’re navigating a difficult season, seeking deeper connection or feeling ready for change, there is a place for you here."
+      >Care for every part of you.</SectionIntro
+    >
+    <div class="services">
+      <ServiceCard
+        image={photo('reception.jpg')}
+        alt="A sunlit reception area with soft chairs"
+        bar="sage"
+        title="Therapy and psychiatric care"
+        text="Individual, couples and family therapy tailored to you, with a psychiatric nurse practitioner on the team for medication questions."
+        linkLabel="Explore therapy"
+        href="#concerns"
+      />
+      <ServiceCard
+        image={photo('reset-suite-recliners.jpg')}
+        alt="Two reclining chairs in warm, low light"
+        bar="lavender"
+        title="Wellness experiences"
+        text="Four sensory experiences that make space for rest, grounding and reconnection."
+        linkLabel="Explore the Reset Suites"
+        href="#reset"
+      />
+      <ServiceCard
+        image={photo('treatment-room-singing-bowl.jpg')}
+        alt="A calm treatment room with a singing bowl"
+        bar="aqua"
+        title="Mind-body care"
+        text="Acupuncture and reflexology, on their own or alongside therapy."
+        linkLabel="Ask about mind-body care"
+        href={config.intakeFormUrl}
+      />
+    </div>
+  </section>
+
+  <section id="approach" class="on-dark">
+    <div class="approach-top">
+      <div class="approach-text">
+        <p class="eyebrow">The SoZo Difference</p>
+        <h2 class="h2 statement">More than a <em class="accent">place to talk.</em></h2>
+        <h3 class="display approach-subhead">Begin Your Journey to Mind-Body Healing</h3>
+        <p class="approach-lede">
+          Evidence-based therapy and intentional wellness experiences, brought together in three steps to help you heal
+          and live fully.
+        </p>
+      </div>
+      <div class="approach-media">
+        <BackgroundVideo
+          video="video/lavender.mp4"
+          poster={photo('lavender-sunset.jpg')}
+          alt="Lavender in bloom with the sun setting behind it"
+          position="50% 36%"
+          label="lavender"
+        />
+      </div>
+    </div>
+    <div class="wrap steps-wrap">
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li style={`--step-color: var(--color-${step.color})`}>
+              <p class="step-label">{step.label}</p>
+              <h4 class="display step-title">{step.title}</h4>
+              <p class="step-text">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="concerns" class="wrap section-home concerns">
+    <div class="concerns-intro">
+      <p class="eyebrow">What brings you here?</p>
+      <h2 class="h2 h2-home">You don’t have to figure it all out alone.</h2>
+      <p class="concerns-text">Our clinicians can help you explore life’s challenges and find a path forward.</p>
+    </div>
+    <ul class="concern-list">
+      {
+        concerns.map((c) => (
+          <li>
+            <a href={concernHref(c)}>{c.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="reset" class="reset">
+    <div class="wrap section-home reset-inner">
+      <div class="reset-photo">
+        <Image
+          src={photo('reset-suite-recliners.jpg')}
+          alt="Two reclining chairs beside a glowing salt lamp"
+          widths={[480, 720, 1000]}
+          sizes="(max-width: 940px) 100vw, 560px"
+        />
+      </div>
+      <div class="reset-text">
+        <h2 class="h2 h2-home">
+          The Reset Suites: a moment to come back to <em class="accent">yourself.</em>
+        </h2>
+        <ul class="suite-list">
+          {
+            suites.map((suite) => (
+              <li>
+                <h3 class="display suite-name">
+                  <a href={url(`/reset-suites/${suite.slug}/`)}>{suite.name}</a>
+                </h3>
+                <p class="suite-summary">{suite.homeSummary}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="buttons">
+          <Button href={bookHref}>Book a Reset Suite</Button>
+          <Button href="/reset-suites/" variant="secondary">Explore the Reset Suites</Button>
+        </div>
+        <BookingNote />
+        <p class="caution">
+          Pregnant, or living with a pacemaker, another implanted device or a seizure condition? Please call before you
+          book.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="relationships" class="wrap section-home">
+    <SectionIntro
+      eyebrow="Better relationships. Healthier connections."
+      home
+      text="Therapy, signature programs, intensives and workshops to strengthen the relationships that shape our lives."
+      >The SoZo Relationship Lab®</SectionIntro
+    >
+    <LabGrid />
+    <div class="more"><Button href="/relationship-lab/">Explore the Relationship Lab</Button></div>
+  </section>
+
+  <section id="start" class="on-dark">
+    <div class="wrap section-home">
+      <h2 class="display start-title">What if feeling better begins today?</h2>
+      <p class="start-lede">You bring yourself. We’ll help you find the way forward.</p>
+      <ol class="begin">
+        {
+          beginSteps.map((step) => (
+            <li style={`--step-color: var(--color-${step.color})`}>
+              <h3 class="display begin-title">{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <Button href={config.intakeFormUrl} variant="light">Begin Your Journey</Button>
+    </div>
+  </section>
+
+  <section id="team" class="wrap section-home">
+    <div class="team-intro">
+      <h2 class="h2 h2-home team-title">Real connection. <em class="accent">Thoughtful care.</em></h2>
+      <p class="team-text">
+        Virginia Corbett and Anna Edwards founded SoZo to offer whole-person care. Each member of our team brings their
+        own perspective to that work.
+      </p>
+    </div>
+    <TeamGrid />
+  </section>
+
+  <section id="faq" class="faq-section">
+    <div class="wrap section-home faq-inner">
+      <h2 class="h2 h2-home faq-title">Good to know.</h2>
+      <div class="faq-list"><Faq /></div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .hero-text {
+    flex: 1 1 480px;
+    min-width: 0;
+    min-height: clamp(0px, 41.5vw, 590px);
+    padding: clamp(44px, 4.2vw, 64px) var(--gutter);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-30);
+  }
+  .hero-title {
+    font-size: var(--text-hero);
+    line-height: var(--leading-hero);
+    letter-spacing: var(--tracking-hero);
+  }
+  .hero-lede {
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    max-width: 26em;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-14);
+  }
+  .call {
+    margin-top: var(--space-12);
+  }
+  .call :global(a) {
+    color: var(--color-white);
+  }
+  .hero-media {
+    flex: 1 1 460px;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(340px, 41.5vw, 590px);
+    border-radius: 0 0 0 var(--leaf-hero);
+  }
+
+  /* How we can help */
+  .services {
+    margin-top: var(--space-52);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: var(--space-32) var(--space-28);
+  }
+
+  /* The SoZo Difference */
+  .approach-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .approach-text {
+    flex: 1 1 480px;
+    min-width: 0;
+    padding: clamp(60px, 7vw, 96px) var(--gutter) var(--space-20);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .statement {
+    font-size: var(--text-statement);
+  }
+  .approach-subhead {
+    margin-top: clamp(44px, 4.4vw, 60px);
+    letter-spacing: var(--tracking-title);
+    font-size: var(--text-subhead);
+    line-height: var(--leading-subhead);
+    text-wrap: balance;
+  }
+  .approach-lede {
+    margin-top: var(--space-14);
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    max-width: 42em;
+  }
+  .approach-media {
+    flex: 1 1 460px;
+    min-width: 0;
+    position: relative;
+    min-height: clamp(320px, 43vw, 600px);
+    overflow: hidden;
+    border-radius: 0 0 0 var(--leaf-hero);
+  }
+  .steps-wrap {
+    padding-bottom: var(--section-home);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 0 var(--space-44);
+  }
+  .steps li {
+    margin-top: var(--space-52);
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .step-label {
+    font-size: var(--text-15);
+    line-height: var(--leading-small);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-caps);
+    color: var(--step-color);
+  }
+  .step-title {
+    margin-top: var(--space-8);
+    letter-spacing: var(--tracking-title);
+    font-size: var(--text-29);
+    line-height: var(--leading-title);
+    text-wrap: balance;
+    color: var(--step-color);
+  }
+  .step-text {
+    margin-top: var(--space-14);
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    max-width: 30em;
+  }
+
+  /* What brings you here? */
+  .concerns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-40) var(--space-88);
+  }
+  .concerns-intro {
+    flex: 1 1 360px;
+  }
+  .concerns-text {
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-20);
+    max-width: 27em;
+  }
+  .concern-list {
+    flex: 1.2 1 440px;
+    min-width: 0;
+    list-style: none;
+    padding: 0;
+    border-bottom: var(--rule);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 0 var(--space-32);
+  }
+  .concern-list li {
+    border-top: var(--rule);
+  }
+  .concern-list a {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    min-height: 62px;
+    padding: var(--space-10) var(--space-4);
+    color: var(--color-ink);
+    font-size: var(--text-20);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+  .concern-list a:hover {
+    text-decoration: underline;
+  }
+
+  /* The Reset Suites */
+  .reset {
+    background: var(--color-lavender-tint);
+  }
+  .reset-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-48) var(--space-80);
+  }
+  .reset-photo {
+    flex: 1 1 400px;
+    min-width: 0;
+  }
+  .reset-photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    object-position: 30% 50%;
+    border-radius: 0 var(--leaf-feature) 0 0;
+  }
+  .reset-text {
+    flex: 1.15 1 440px;
+    min-width: 0;
+  }
+  .suite-list {
+    list-style: none;
+    margin: var(--space-36) 0 var(--space-32);
+    padding: 0;
+    border-bottom: 1px solid var(--color-line-lavender);
+  }
+  .suite-list li {
+    padding: var(--space-22) 0;
+    border-top: 1px solid var(--color-line-lavender);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-28);
+    align-items: baseline;
+  }
+  .suite-name {
+    font-size: var(--text-25);
+    line-height: var(--leading-title);
+    letter-spacing: var(--tracking-title);
+    flex: 1 1 230px;
+  }
+  .suite-name a {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-primary);
+  }
+  .suite-summary {
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    flex: 1.3 1 260px;
+  }
+  .caution {
+    font-size: var(--text-16);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-18);
+    max-width: 34em;
+  }
+
+  .more {
+    margin-top: var(--space-48);
+  }
+
+  /* Get started */
+  .start-title {
+    font-size: var(--text-cta);
+    line-height: var(--leading-cta);
+    letter-spacing: var(--tracking-cta);
+    text-wrap: balance;
+    max-width: 13em;
+  }
+  .start-lede {
+    margin-top: var(--space-20);
+    font-size: var(--text-lede-home);
+    line-height: var(--leading-lede);
+    color: var(--color-on-dark);
+    max-width: 32em;
+  }
+  .begin {
+    list-style: none;
+    margin: var(--space-56) 0 var(--space-52);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-40) var(--space-48);
+  }
+  .begin li {
+    border-top: 2px solid var(--step-color);
+    padding-top: var(--space-22);
+  }
+  .begin-title {
+    font-style: italic;
+    font-size: var(--text-36);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-step);
+    color: var(--step-color);
+  }
+  .begin p {
+    margin-top: var(--space-10);
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    max-width: 19em;
+  }
+
+  /* Team */
+  .team-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-20) var(--space-72);
+  }
+  .team-title {
+    flex: 1 1 420px;
+  }
+  .team-text {
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    flex: 1 1 340px;
+    max-width: 30em;
+  }
+
+  /* FAQ */
+  .faq-section {
+    background: var(--color-white);
+  }
+  .faq-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-32) var(--space-88);
+  }
+  .faq-title {
+    flex: 1 1 280px;
+  }
+  .faq-list {
+    flex: 2.2 1 480px;
+    min-width: 0;
+  }
+</style>

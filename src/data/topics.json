@@ -1,0 +1,13 @@
+{
+  "_comment": "Homepage 'What brings you here?' list. Items with 'topic' link to /therapy/<topic>/; others link to 'href' ('intake' = the intake form, '#relationships' = homepage section).",
+  "concerns": [
+    { "label": "Anxiety and stress", "topic": "anxiety" },
+    { "label": "Depression and mood", "topic": "depression" },
+    { "label": "Trauma and healing", "topic": "trauma" },
+    { "label": "Grief and loss", "topic": "grief" },
+    { "label": "ADHD", "topic": "adhd" },
+    { "label": "Relationships", "href": "#relationships" },
+    { "label": "Life transitions", "href": "intake" },
+    { "label": "Emotional overwhelm", "href": "intake" }
+  ]
+}

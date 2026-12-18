@@ -10,12 +10,14 @@
 //   change (a missing line, a wrong size, a moved section) shifts everything
 //   below it and blows far past this limit.
 // - Page height may differ by up to MAX_HEIGHT_DELTA px for the same reasons.
-// On failure the diff image is attached to the report: look at it, not just the number.
+// The actual screenshot and the diff image (changed pixels in red) are saved in
+// test-results/ and attached to the report: look at them, not just the number.
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 import { designedPages } from './pages';
+import { loadEverything } from './helpers';
 
 const MAX_DIFF_RATIO = 0.03;
 const MAX_HEIGHT_DELTA = 24;
@@ -25,7 +27,7 @@ test.use({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 1, reduced
 for (const { path, ref } of designedPages) {
   test(`${ref} matches its design at 1360px`, async ({ page }, testInfo) => {
     await page.goto(path, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
+    await loadEverything(page);
     const actual = PNG.sync.read(await page.screenshot({ fullPage: true, animations: 'disabled' }));
     const expected = PNG.sync.read(readFileSync(`tests/design-refs/${ref}.png`));
 
@@ -42,8 +44,11 @@ for (const { path, ref } of designedPages) {
     const changed = pixelmatch(a.data, e.data, diff.data, width, height, { threshold: 0.1 });
     const ratio = changed / (width * height);
 
-    await testInfo.attach(`${ref}-actual.png`, { body: PNG.sync.write(actual), contentType: 'image/png' });
-    await testInfo.attach(`${ref}-diff.png`, { body: PNG.sync.write(diff), contentType: 'image/png' });
+    for (const [name, img] of [['actual', actual], ['diff', diff]] as const) {
+      const file = testInfo.outputPath(`${ref}-${name}.png`);
+      writeFileSync(file, PNG.sync.write(img));
+      await testInfo.attach(`${ref}-${name}.png`, { path: file, contentType: 'image/png' });
+    }
     console.log(`${ref}: ${(ratio * 100).toFixed(2)}% pixels differ, height ${actual.height} vs ${expected.height}`);
 
     expect(Math.abs(actual.height - expected.height), 'page height vs design').toBeLessThanOrEqual(MAX_HEIGHT_DELTA);

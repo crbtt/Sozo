@@ -1,0 +1,60 @@
+---
+// A Relationship Lab card: art on a tinted leaf, name, focus area and (on the hub) a summary.
+import LabArt from './LabArt.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  lab: {
+    slug: string;
+    name: string;
+    focusArea: string;
+    summary: string;
+    tint: string;
+    art: { cx: number; cy: number; r: number; fill?: string; ring?: boolean }[];
+  };
+  showSummary?: boolean;
+}
+const { lab, showSummary = false } = Astro.props;
+---
+
+<a href={url(`/relationship-lab/${lab.slug}/`)} class="lab-card">
+  <div class="art" style={`background: var(--color-${lab.tint}-tint)`}><LabArt art={lab.art} /></div>
+  <h3 class="title name">{lab.name}</h3>
+  <p class="focus">{lab.focusArea}</p>
+  {showSummary && <p class="summary">{lab.summary}</p>}
+</a>
+
+<style>
+  .lab-card {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .art {
+    border-radius: 0 var(--leaf-lab) 0 0;
+    padding: var(--space-22) 0;
+  }
+  .name {
+    margin-top: var(--space-20);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  .lab-card:hover .name {
+    text-decoration-thickness: 2px;
+  }
+  .focus {
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    margin-top: var(--space-8);
+    font-weight: var(--weight-semibold);
+  }
+  .summary {
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    margin-top: var(--space-6);
+    max-width: 25em;
+  }
+</style>

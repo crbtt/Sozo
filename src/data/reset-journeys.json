@@ -1,0 +1,9 @@
+{
+  "_comment": "Signature Reset Journeys: pairings of suites. 'bars' are the colored strips on each card (ember, aqua, sage).",
+  "journeys": [
+    { "id": "burnout", "feeling": "I feel depleted.", "name": "Burnout Reset", "description": "An invitation to replenish yourself, step away from life’s demands and make room for renewal.", "suites": "Energy + Vagus Reset", "bars": ["ember", "aqua"] },
+    { "id": "calm", "feeling": "I need to unwind.", "name": "Calm & Regulation", "description": "A multisensory restorative experience for those seeking stillness, ease and a moment of calm.", "suites": "Vagus + Grounding + Energy Reset", "bars": ["aqua", "sage", "ember"] },
+    { "id": "clarity", "feeling": "I feel stuck.", "name": "Clarity & Momentum", "description": "Create space to pause, reflect and reconnect with a sense of purpose and direction.", "suites": "Energy + Grounding Reset", "bars": ["ember", "sage"] },
+    { "id": "ground", "feeling": "I feel overwhelmed.", "name": "Ground & Stabilize", "description": "Step away from overstimulation and enjoy a supportive environment for rest and body awareness.", "suites": "Grounding + Vagus Reset", "bars": ["sage", "aqua"] }
+  ]
+}

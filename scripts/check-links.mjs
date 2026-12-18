@@ -2,7 +2,7 @@
 // base URL, and reports broken internal links, missing #anchors and missing assets
 // (href, src, srcset, poster, preload links, CSS url()).
 //
-// Usage: npm run build && npx astro preview &   then   node scripts/check-links.mjs [startUrl]
+// Usage: npm run build, node scripts/serve.mjs &, then node scripts/check-links.mjs [startUrl]
 // npm run test:links does both. External links (https://other-site, tel:, mailto:) are listed, not fetched.
 const start = new URL(process.argv[2] || `http://localhost:4321${(process.env.SITE_BASE || '/').replace(/\/?$/, '/')}`);
 const origin = start.origin;

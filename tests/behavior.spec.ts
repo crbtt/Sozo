@@ -45,12 +45,12 @@ test.describe('mobile menu', () => {
 test.describe('hero video', () => {
   test('plays muted and can be paused and resumed', async ({ page }) => {
     await page.goto('');
-    const video = page.locator('[data-hero-video]');
-    const button = page.getByRole('button', { name: /pause|play/i });
+    const video = page.locator('[data-bg-video] video').first();
+    const button = page.getByRole('button', { name: /(pause|play) video \(stacking stones\)/i });
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.muted)).toBe(true);
     await button.click();
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-    await expect(button).toHaveAccessibleName(/play/i);
+    await expect(button).toHaveAccessibleName(/^play/i);
     await button.click();
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
   });

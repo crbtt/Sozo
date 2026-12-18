@@ -15,7 +15,7 @@ export const designedPages = [
   { path: 'reset-suites/sound/', ref: 'SuiteSound' },
 ];
 
-export const otherPages = [
+export const otherPages: string[] = [
   'therapy/anxiety/',
   'therapy/depression/',
   'therapy/trauma/',

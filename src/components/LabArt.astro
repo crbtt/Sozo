@@ -1,0 +1,44 @@
+---
+// The overlapping-circle drawings that stand for each Relationship Lab. Decorative.
+interface Circle {
+  cx: number;
+  cy: number;
+  r: number;
+  fill?: string;
+  ring?: boolean;
+}
+interface Props {
+  art: Circle[];
+  viewBox?: string;
+  class?: string;
+}
+const { art, viewBox = '0 0 400 300', class: className } = Astro.props;
+const fills: Record<string, string> = {
+  sage: 'var(--color-sage)',
+  lavender: 'var(--color-lavender)',
+  aqua: 'var(--color-aqua)',
+};
+---
+
+<svg viewBox={viewBox} aria-hidden="true" class:list={['lab-art', className]}>
+  {
+    art.map((c) =>
+      c.ring ? (
+        <circle cx={c.cx} cy={c.cy} r={c.r} fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
+      ) : (
+        <circle cx={c.cx} cy={c.cy} r={c.r} fill={fills[c.fill ?? 'sage']} fill-opacity="0.92" class="blend" />
+      ),
+    )
+  }
+</svg>
+
+<style>
+  .lab-art {
+    width: 62%;
+    height: auto;
+    margin: 0 auto;
+  }
+  .blend {
+    mix-blend-mode: multiply;
+  }
+</style>

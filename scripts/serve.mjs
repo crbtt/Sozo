@@ -1,5 +1,7 @@
 // Minimal static server for tests: serves dist/ under SITE_BASE (default "/"),
 // like a plain static host would. Unknown paths get dist/404.html with status 404.
+// Like Cloudflare, it applies dist/_redirects (at base "/" only, where the live site
+// runs) and the "/*" headers in dist/_headers, and never serves those two files.
 // Usage: node scripts/serve.mjs [port]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -24,7 +26,38 @@ const types = {
   '.mp4': 'video/mp4',
 };
 
+async function readRules(name) {
+  try {
+    return (await readFile(path.join(root, name), 'utf8')).split('\n');
+  } catch {
+    return [];
+  }
+}
+
+/** "/from /to 301" lines -> Map(from -> { to, status }). */
+const redirects = new Map(
+  base === '/'
+    ? (await readRules('_redirects'))
+        .map((line) => line.trim().split(/\s+/))
+        .filter(([from, to]) => from?.startsWith('/') && to)
+        .map(([from, to, status]) => [from, { to, status: Number(status) || 302 }])
+    : [],
+);
+
+/** The indented "Name: value" lines under "/*" in _headers. */
+const headers = {};
+let inSiteWide = false;
+for (const line of await readRules('_headers')) {
+  if (!line.trim() || line.trim().startsWith('#')) continue;
+  if (!/^\s/.test(line)) inSiteWide = line.trim() === '/*';
+  else if (inSiteWide) {
+    const i = line.indexOf(':');
+    headers[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+}
+
 async function resolveFile(urlPath) {
+  if (/\/_(redirects|headers)$/.test(urlPath)) return null;
   if (!urlPath.startsWith(base)) return null;
   let file = path.join(root, decodeURIComponent(urlPath.slice(base.length)));
   if (!file.startsWith(root)) return null;
@@ -39,6 +72,12 @@ async function resolveFile(urlPath) {
 
 createServer(async (req, res) => {
   const urlPath = new URL(req.url, 'http://x').pathname;
+  for (const [name, value] of Object.entries(headers)) res.setHeader(name, value);
+  const redirect = redirects.get(urlPath);
+  if (redirect) {
+    res.writeHead(redirect.status, { Location: redirect.to });
+    return res.end();
+  }
   // Like most static hosts: /foo -> /foo/ when /foo/ is a directory.
   if (!urlPath.endsWith('/') && !path.extname(urlPath)) {
     const dir = await resolveFile(urlPath + '/');

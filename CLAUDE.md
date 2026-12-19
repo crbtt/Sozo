@@ -10,4 +10,5 @@
 - **Structured data** (JSON-LD) comes from `src/lib/schema.ts`: BaseLayout emits the practice and breadcrumbs on every page; pages pass `schema` for a clinician (Person), a service (Service) or the FAQ (FAQPage).
 - **Insurance plans and the self-pay rate** live in `src/config.ts` (`insurancePlans`, `selfPayRate`).
 - **Search titles and descriptions** live in `src/data/seo.json` (copied from each design file's `<title>` and description). A new page should get an entry there.
+- **Hosting files:** `dist/_redirects` and `dist/_headers` are written by `integrations/host-files.mjs` from `src/data/redirects.json`; edit the JSON, never `dist/`. The live address is `https://www.sozowellness.institute` (`canonicalDomain`).
 - The crisis notice in the footer must stay on every page, word for word.

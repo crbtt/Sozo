@@ -7,3 +7,4 @@ tests/**/*-snapshots/*-actual.png
 tests/**/*-snapshots/*-diff.png
 .DS_Store
 .env
+.wrangler

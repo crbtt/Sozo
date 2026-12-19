@@ -14,7 +14,7 @@ import { portrait } from '../../lib/images';
 import { url } from '../../lib/url';
 
 const bars = ['sage', 'lavender', 'aqua'];
-const { insurancePlans, selfPayRate } = config;
+const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
 ---
 
 <BaseLayout
@@ -32,8 +32,8 @@ const { insurancePlans, selfPayRate } = config;
         Cranberry, and take most major health insurances.
       </p>
       <p class="coverage">
-        Insurance plans we accept include {insurancePlans}. Self-pay is {selfPayRate} per session. Sessions are
-        available in person or by telehealth.
+        Insurance plans we accept include {insurancePlans}. Self-pay is {selfPayRate} per psychotherapy session and
+        {psychiatricSelfPayRate} per psychiatric session. Sessions are available in person or by telehealth.
       </p>
       <div class="actions">
         <Button href={config.intakeFormUrl} variant="light">Find your therapist</Button>

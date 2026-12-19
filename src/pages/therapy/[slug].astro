@@ -31,7 +31,8 @@ if (page.topic && !topic) throw new Error(`No topic "${page.topic}" in topic-pag
 // Fallback only: the search description normally comes from src/data/seo.json.
 const description = topic ? topic.body[0].slice(0, 150) : (page.intro ?? page.subheading);
 const coverageNote =
-  `We accept ${config.insurancePlans}. Self-pay is ${config.selfPayRate} per session. ` +
+  `We accept ${config.insurancePlans}. Self-pay is ${config.selfPayRate} per psychotherapy session and ` +
+  `${config.psychiatricSelfPayRate} per psychiatric session. ` +
   'Sessions are available in person in Sewickley or by telehealth.';
 ---
 
@@ -45,7 +46,7 @@ const coverageNote =
       path: `/therapy/${page.slug}/`,
       description: `${page.subheading}. In person in Sewickley or by telehealth.`,
       price: config.selfPayRate,
-      priceNote: 'Self-pay rate per session. Most major health insurance plans accepted.',
+      priceNote: 'Self-pay rate per psychotherapy session. Most major health insurance plans accepted.',
     }),
   ]}
 >

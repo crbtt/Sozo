@@ -19,8 +19,9 @@ export const config = {
   /** Insurance plans named on the Therapy pages and in the FAQ. */
   insurancePlans:
     'Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan',
-  /** Self-pay rate for a therapy session. */
+  /** Self-pay rates: a psychotherapy session, and a psychiatric session with the nurse practitioner. */
   selfPayRate: '$200',
+  psychiatricSelfPayRate: '$300',
   instagramUrl: 'https://instagram.com/sozowellnessinstitute/',
   phone: { display: '(412) 213-8195', href: 'tel:+14122138195', e164: '+14122138195' },
   email: 'sozowellnessinstitute@gmail.com',

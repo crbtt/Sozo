@@ -51,7 +51,7 @@ Menu names below are as of December 2026; Cloudflare and Squarespace rename thin
    | `SITE_BASE`    | `/`                                      |
    | `PRE_LAUNCH`   | `true` (change to `false` on launch day) |
 
-   Every push to `main` then deploys. The first deploy gives a `*.workers.dev` address to check the site on before launch.
+   Every push to `main` then deploys. The first deploy gives a `*.workers.dev` address to check the site on before launch. Check it with `npm run build && npm run check:site -- https://<name>.<account>.workers.dev`: it tests every old-site redirect, the headers, the 404 page, `noindex`, the crisis notice and that Cloudflare adds no scripts.
 
 3. **Keep these off** (they add code to every page and would break the no-tracking rule and the CSP): **Web Analytics**, **Email Address Obfuscation** (under Scrape Shield) and **Rocket Loader** (under Speed).
 4. **Add the domain.** Add `sozowellness.institute` to the Cloudflare account (free plan). Cloudflare copies the existing DNS records; check that the `google-site-verification` TXT record came across, so Google Search Console stays verified. Don't change the nameservers yet.
@@ -62,7 +62,7 @@ Menu names below are as of December 2026; Cloudflare and Squarespace rename thin
 2. Add a proxied DNS record for the bare domain (for example `AAAA @ 100::`) and a **Redirect Rule** sending every request for `sozowellness.institute/*` to `https://www.sozowellness.institute/${path}` with status 301, keeping the query string.
 3. In **Squarespace → Domains → sozowellness.institute → DNS → Nameservers**, switch to the two Cloudflare nameservers that Cloudflare shows. The domain stays registered at Squarespace. The switch usually takes minutes, sometimes a few hours.
 4. In the Worker's build settings, set `PRE_LAUNCH` to `false` and redeploy.
-5. Check: `https://sozowellness.institute` → `https://www.sozowellness.institute/`; a few old addresses (`/anxiety`, `/client-login`, `/couples-therapy`) redirect; a made-up address shows the 404 page; the menu and homepage videos work.
+5. Check: `PRE_LAUNCH=false npm run build && npm run check:site -- https://www.sozowellness.institute --launched --bare https://sozowellness.institute` (every redirect, the bare domain → www, headers, 404, robots, no added scripts); then by hand, the menu and homepage videos work.
 6. **HTTPS.** In **SSL/TLS**, set the mode to **Full (strict)** and turn on **Always Use HTTPS**. Once everything works over HTTPS, turn on **HSTS** (`max-age` 12 months, include subdomains, no preload at first).
 7. **Search.** In Google Search Console, submit `https://www.sozowellness.institute/sitemap.xml`.
 

@@ -1,0 +1,105 @@
+---
+// Clinician cards on the therapy hub ("Find the right fit.") and the specialty pages
+// ("Meet the clinicians who offer this care"). Photo, name linking to the bio, credentials.
+// Designs: design-source/pages/Therapy*.dc.html. Data: team.json and specialties.json.
+import { Image } from 'astro:assets';
+import { founders, team } from '../data/team.json';
+import { clinicianCards } from '../data/specialties.json';
+import { portrait } from '../lib/images';
+import { url } from '../lib/url';
+
+interface Props {
+  /** team.json slugs, in the order shown. */
+  slugs: string[];
+  /** 'hub' is six across on wide screens; 'page' caps the row at four cards. */
+  layout: 'hub' | 'page';
+}
+const { slugs, layout } = Astro.props;
+
+const people = [...founders, ...team];
+const cards = slugs.map((slug) => {
+  const person = people.find((p) => 'slug' in p && p.slug === slug);
+  if (!person) throw new Error(`No team.json entry with slug "${slug}"`);
+  const credentials = (clinicianCards as Record<string, { cardCredentials: string }>)[slug]?.cardCredentials;
+  return { slug, name: person.name, photo: person.photo, credentials };
+});
+const maxWidth = layout === 'page' ? `${Math.min(4, cards.length) * 300}px` : undefined;
+---
+
+<ul class:list={['cards', layout]} style={maxWidth ? `max-width: ${maxWidth}` : undefined}>
+  {
+    cards.map((card) => (
+      <li>
+        <Image
+          src={portrait(card.photo)}
+          alt={`Portrait of ${card.name}`}
+          widths={[240, 360, 600]}
+          sizes="(max-width: 560px) 50vw, 300px"
+          class="photo"
+        />
+        <div class="text">
+          <h3 class="title">
+            <a href={url(`/team/${card.slug}/`)}>{card.name}</a>
+          </h3>
+          <p>{card.credentials}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: var(--space-44) 0 0;
+    padding: 0;
+    display: grid;
+  }
+  .page {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-28);
+  }
+  /* Six across, three on tablets, two on phones, as designed. */
+  .hub {
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-20);
+  }
+  @media (max-width: 1180px) {
+    .hub {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .hub {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+  }
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 0%;
+    background: var(--color-portrait-lavender);
+    border-radius: 0 var(--leaf-clinician) 0 0;
+  }
+  .text {
+    padding: var(--space-22) var(--space-22) var(--space-16);
+  }
+  .title a {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-primary);
+  }
+  p {
+    margin-top: var(--space-8);
+    font-size: var(--text-17);
+    line-height: var(--leading-small);
+    color: var(--color-muted);
+  }
+</style>

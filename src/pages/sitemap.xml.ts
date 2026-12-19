@@ -4,7 +4,7 @@ import { config } from '../config';
 import { canonicalUrl } from '../lib/url';
 import { labs } from '../data/labs.json';
 import { suites } from '../data/suites.json';
-import { topics } from '../data/topic-pages.json';
+import { pages as specialties } from '../data/specialties.json';
 import { founders, team } from '../data/team.json';
 
 export const GET: APIRoute = () => {
@@ -14,7 +14,8 @@ export const GET: APIRoute = () => {
     ...labs.map((l) => `/relationship-lab/${l.slug}/`),
     '/reset-suites/',
     ...suites.map((s) => `/reset-suites/${s.slug}/`),
-    ...topics.map((t) => `/therapy/${t.slug}/`),
+    '/therapy/',
+    ...specialties.map((p) => `/therapy/${p.slug}/`),
     ...[...founders, ...team].flatMap((p) => ('slug' in p ? [`/team/${p.slug}/`] : [])),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>

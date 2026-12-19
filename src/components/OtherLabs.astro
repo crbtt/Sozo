@@ -43,8 +43,14 @@ const { current } = Astro.props;
     margin: var(--space-30) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    /* Five across down to tablet width, as designed; one column on phones. */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--space-26) var(--space-28);
+  }
+  @media (max-width: 560px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
   }
   a {
     display: block;

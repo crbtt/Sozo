@@ -1,10 +1,17 @@
 ---
-// Site footer: logo, address, contact, hours, client portal, Instagram and the
-// crisis notice. The crisis notice must stay on every page, word for word.
+// Site footer: logo, address, contact, hours, client portal, Instagram, the therapy
+// specialty links and the crisis notice. The crisis notice must stay on every page, word for word.
 import logo from '../assets/images/sozo-logo.png';
 import TextLink from './TextLink.astro';
 import { config } from '../config';
 import site from '../data/site.json';
+import { pages as specialties } from '../data/specialties.json';
+import { url } from '../lib/url';
+
+const specialtyLinks = [
+  { label: 'Therapy & areas of care', href: url('/therapy/') },
+  ...specialties.map((p) => ({ label: p.label, href: url(`/therapy/${p.slug}/`) })),
+];
 ---
 
 <footer class="footer">
@@ -35,6 +42,18 @@ import site from '../data/site.json';
         <TextLink href={config.instagramUrl}>Instagram</TextLink>
       </div>
     </div>
+    <nav aria-label="Therapy specialties" class="specialties">
+      <h2>Therapy specialties</h2>
+      <ul>
+        {
+          specialtyLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     <p class="crisis">{site.crisisNotice}</p>
   </div>
 </footer>
@@ -68,6 +87,31 @@ import site from '../data/site.json';
   .links {
     display: flex;
     flex-direction: column;
+  }
+  .specialties {
+    margin-top: var(--space-44);
+    padding-top: var(--space-26);
+    border-top: 1px solid var(--color-line-sage);
+  }
+  .specialties h2 {
+    margin-bottom: var(--space-6);
+    font-size: var(--text-17);
+    line-height: var(--leading-label);
+    font-weight: var(--weight-semibold);
+  }
+  .specialties ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-26);
+  }
+  .specialties a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: var(--text-16);
+    font-weight: var(--weight-medium);
   }
   .crisis {
     font-size: var(--text-16);

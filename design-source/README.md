@@ -27,6 +27,24 @@ They were exported from a design canvas. They are reference material, not produc
 | `TeamLindsayDeiley.dc.html` | Lindsay Deiley bio | `/team/lindsay-deiley/` |
 | `TeamVictoriaKunselman.dc.html` | Victoria Kunselman bio | `/team/victoria-kunselman/` |
 | `TeamJamieSchlier.dc.html` | Jamie Schlier bio | `/team/jamie-schlier/` |
+| `Therapy.dc.html` | Therapy hub: six areas of care | `/therapy/` |
+| `TherapyIndividual.dc.html` | Individual Therapy | `/therapy/individual-therapy/` |
+| `TherapyAnxiety.dc.html` | Anxiety Therapy (practice's own text) | `/therapy/anxiety/` |
+| `TherapyDepression.dc.html` | Depression Counseling (practice's own text) | `/therapy/depression/` |
+| `TherapyTrauma.dc.html` | Trauma Therapy (practice's own text) | `/therapy/trauma/` |
+| `TherapyADHD.dc.html` | ADHD Counseling (practice's own text) | `/therapy/adhd/` |
+| `TherapyCouples.dc.html` | Couples Therapy | `/therapy/couples-counseling/` |
+| `TherapyMarriage.dc.html` | Marriage Counseling | `/therapy/marriage-counseling/` |
+| `TherapyPremarital.dc.html` | Premarital Counseling | `/therapy/premarital-counseling/` |
+| `TherapyCouplesIntensives.dc.html` | Couples Intensives | `/therapy/couples-intensives/` |
+| `TherapyFamily.dc.html` | Family Therapy | `/therapy/family-therapy/` |
+| `TherapyGrief.dc.html` | Grief Counseling (practice's own text) | `/therapy/grief/` |
+| `TherapyWomen.dc.html` | Women’s Mental Health | `/therapy/womens-mental-health/` |
+| `TherapySomatic.dc.html` | Somatic Therapy | `/therapy/somatic-therapy/` |
+| `TherapyIFS.dc.html` | Internal Family Systems (IFS) | `/therapy/ifs-therapy/` |
+| `TherapyChristian.dc.html` | Christian Counseling | `/therapy/christian-counseling/` |
+
+Each page's `<title>` and `<meta name="description">` are its search title and description; `src/data/seo.json` holds the same values for the site.
 
 ## How to read a design file
 

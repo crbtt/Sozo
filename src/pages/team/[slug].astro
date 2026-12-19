@@ -8,6 +8,10 @@ import { founders, team } from '../../data/team.json';
 import { config } from '../../config';
 import { portrait } from '../../lib/images';
 import { url } from '../../lib/url';
+import { bioLinks } from '../../data/specialties.json';
+
+// Bio list items that name a therapy specialty link to its page.
+const specialtyHref = (item: string) => (bioLinks as Record<string, string | undefined>)[item];
 
 export function getStaticPaths() {
   return [
@@ -62,9 +66,10 @@ const description =
         <div>
           <h2 class="title">{list.title}</h2>
           <ul>
-            {list.items.map((item) => (
-              <li>{item}</li>
-            ))}
+            {list.items.map((item) => {
+              const href = specialtyHref(item);
+              return <li>{href ? <a href={url(href)}>{item}</a> : item}</li>;
+            })}
           </ul>
         </div>
       ))}
@@ -171,6 +176,10 @@ const description =
     font-size: var(--text-19);
     line-height: 1.45;
     font-weight: var(--weight-medium);
+  }
+  li a {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-primary);
   }
   .book {
     background: var(--color-sage-tint);

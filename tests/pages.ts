@@ -19,16 +19,24 @@ export const designedPages = [
   { path: 'team/lindsay-deiley/', ref: 'TeamLindsayDeiley' },
   { path: 'team/victoria-kunselman/', ref: 'TeamVictoriaKunselman' },
   { path: 'team/jamie-schlier/', ref: 'TeamJamieSchlier' },
+  { path: 'therapy/', ref: 'Therapy' },
+  { path: 'therapy/individual-therapy/', ref: 'TherapyIndividual' },
+  { path: 'therapy/anxiety/', ref: 'TherapyAnxiety' },
+  { path: 'therapy/depression/', ref: 'TherapyDepression' },
+  { path: 'therapy/trauma/', ref: 'TherapyTrauma' },
+  { path: 'therapy/adhd/', ref: 'TherapyADHD' },
+  { path: 'therapy/couples-counseling/', ref: 'TherapyCouples' },
+  { path: 'therapy/marriage-counseling/', ref: 'TherapyMarriage' },
+  { path: 'therapy/premarital-counseling/', ref: 'TherapyPremarital' },
+  { path: 'therapy/couples-intensives/', ref: 'TherapyCouplesIntensives' },
+  { path: 'therapy/family-therapy/', ref: 'TherapyFamily' },
+  { path: 'therapy/grief/', ref: 'TherapyGrief' },
+  { path: 'therapy/womens-mental-health/', ref: 'TherapyWomen' },
+  { path: 'therapy/somatic-therapy/', ref: 'TherapySomatic' },
+  { path: 'therapy/ifs-therapy/', ref: 'TherapyIFS' },
+  { path: 'therapy/christian-counseling/', ref: 'TherapyChristian' },
 ];
 
-export const otherPages: string[] = [
-  'therapy/anxiety/',
-  'therapy/depression/',
-  'therapy/trauma/',
-  'therapy/grief/',
-  'therapy/adhd/',
-  'styleguide/',
-  '404.html',
-];
+export const otherPages: string[] = ['styleguide/', '404.html'];
 
 export const allPages = [...designedPages.map((p) => p.path), ...otherPages];

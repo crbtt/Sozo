@@ -1,0 +1,885 @@
+{
+  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links.",
+  "pages": [
+    {
+      "slug": "individual-therapy",
+      "ref": "TherapyIndividual",
+      "label": "Individual Therapy",
+      "area": "Therapy at SoZo",
+      "heading": "A space that is entirely yours.",
+      "subheading": "Individual therapy in Sewickley, Pennsylvania",
+      "intro": "One-on-one psychotherapy that meets you where you are and helps you move toward the life you want.",
+      "tagline": "Understand. Heal. Grow.",
+      "paragraphs": [
+        "Individual therapy gives you dedicated time with a licensed clinician to make sense of what you’re carrying, notice the patterns that keep you stuck and build new ways of responding.",
+        "Our therapists bring different backgrounds and approaches, from neuroscience-informed care to Internal Family Systems and faith-informed counseling, so we can help you find a fit that feels right."
+      ],
+      "helpsWith": [
+        "Anxiety, stress and overwhelm",
+        "Trauma and difficult past experiences",
+        "Life transitions and identity",
+        "Self-esteem and confidence",
+        "Grief, loss and unmet expectations",
+        "Relationship challenges"
+      ],
+      "approaches": [
+        "Integrative psychotherapy",
+        "Neuroscience-informed psychotherapy",
+        "Internal Family Systems (IFS)",
+        "Cognitive Behavioral Therapy (CBT)",
+        "Psychodynamic psychotherapy",
+        "Trauma-informed care"
+      ],
+      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley"],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Grief Counseling",
+          "path": "/therapy/grief/"
+        },
+        {
+          "label": "Psychiatric care & medication management",
+          "path": "/team/victoria-kunselman/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "anxiety",
+      "ref": "TherapyAnxiety",
+      "label": "Anxiety Therapy",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "From overwhelm to inner calm.",
+      "subheading": "Anxiety and stress therapy in Sewickley, Pennsylvania",
+      "topic": "anxiety",
+      "clinicians": ["anna-edwards", "lindsay-deiley", "ginneene-barone", "virginia-corbett"],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Depression Counseling",
+          "path": "/therapy/depression/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Psychiatric care & medication management",
+          "path": "/team/victoria-kunselman/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "depression",
+      "ref": "TherapyDepression",
+      "label": "Depression Counseling",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "When everything feels heavy.",
+      "subheading": "Depression counseling in Sewickley, Pennsylvania",
+      "topic": "depression",
+      "clinicians": ["victoria-kunselman"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Grief Counseling",
+          "path": "/therapy/grief/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "Psychiatric care & medication management",
+          "path": "/team/victoria-kunselman/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "trauma",
+      "ref": "TherapyTrauma",
+      "label": "Trauma Therapy",
+      "area": "Trauma & Healing",
+      "heading": "Healing at your own pace.",
+      "subheading": "Trauma therapy near Pittsburgh, in Sewickley, Pennsylvania",
+      "topic": "trauma",
+      "clinicians": ["lindsay-deiley", "anna-edwards", "ginneene-barone", "jamie-schlier"],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Internal Family Systems (IFS)",
+          "path": "/therapy/ifs-therapy/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Women’s Mental Health",
+          "path": "/therapy/womens-mental-health/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "adhd",
+      "ref": "TherapyADHD",
+      "label": "ADHD Counseling",
+      "area": "ADHD & Executive Functioning",
+      "heading": "Work with your brain, not against it.",
+      "subheading": "Adult ADHD support near Pittsburgh, in Sewickley, Pennsylvania",
+      "topic": "adhd",
+      "clinicians": ["victoria-kunselman"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "Psychiatric care & medication management",
+          "path": "/team/victoria-kunselman/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "couples-counseling",
+      "ref": "TherapyCouples",
+      "label": "Couples Therapy",
+      "area": "Relationships & Family",
+      "heading": "Become a team again.",
+      "subheading": "Couples counseling in Sewickley, Pennsylvania",
+      "intro": "Couples therapy to help you communicate more effectively, navigate differences and rediscover connection.",
+      "tagline": "Two people. One shared story.",
+      "paragraphs": [
+        "Every couple faces seasons of distance, conflict or change. Couples therapy gives you a guided space to slow down, really hear one another and understand the patterns you fall into together.",
+        "Couples counseling at SoZo is part of The Partnership Lab, which pairs therapy with signature programs, intensives and practical relationship skills."
+      ],
+      "helpsWith": [
+        "Recurring conflict and communication",
+        "Emotional and physical intimacy",
+        "Rebuilding trust",
+        "Navigating life changes together",
+        "Feeling more like roommates than partners",
+        "Rediscovering one another"
+      ],
+      "approaches": [
+        "Family systems and relational therapy",
+        "Regulate, Rewire, Reconnect framework",
+        "Practical relationship skills",
+        "Experiential exercises"
+      ],
+      "clinicians": ["virginia-corbett"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "The Partnership Lab",
+          "path": "/relationship-lab/partnership/"
+        },
+        {
+          "label": "Marriage Counseling",
+          "path": "/therapy/marriage-counseling/"
+        },
+        {
+          "label": "Premarital Counseling",
+          "path": "/therapy/premarital-counseling/"
+        },
+        {
+          "label": "Couples Intensives",
+          "path": "/therapy/couples-intensives/"
+        },
+        {
+          "label": "The Family Lab",
+          "path": "/relationship-lab/family/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "marriage-counseling",
+      "ref": "TherapyMarriage",
+      "label": "Marriage Counseling",
+      "area": "Relationships & Family",
+      "heading": "Invest in the relationship that matters most.",
+      "subheading": "Marriage counseling in Sewickley, Pennsylvania",
+      "intro": "Marriage counseling for couples who want to strengthen their foundation, whether you’re in a hard season or simply want more.",
+      "tagline": "Repair. Renew. Rediscover.",
+      "paragraphs": [
+        "Marriages change as life changes: careers, children, caregiving and loss all leave their mark. Counseling helps you understand what’s happening between you and find your way back to each other.",
+        "Through The Partnership Lab, couples can combine counseling with programs like Rediscovering Us, designed to renew connection after years together."
+      ],
+      "helpsWith": [
+        "Communication breakdowns",
+        "Rebuilding trust and closeness",
+        "Navigating major life transitions",
+        "Parenting and family stress on a marriage",
+        "Generational and relational patterns",
+        "Rediscovering one another after years together"
+      ],
+      "approaches": [
+        "Family systems and relational therapy",
+        "Integrative psychotherapy",
+        "Practical relationship skills",
+        "Signature program: Rediscovering Us"
+      ],
+      "clinicians": ["virginia-corbett"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "The Partnership Lab",
+          "path": "/relationship-lab/partnership/"
+        },
+        {
+          "label": "Couples Therapy",
+          "path": "/therapy/couples-counseling/"
+        },
+        {
+          "label": "Couples Intensives",
+          "path": "/therapy/couples-intensives/"
+        },
+        {
+          "label": "The Family Lab",
+          "path": "/relationship-lab/family/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "premarital-counseling",
+      "ref": "TherapyPremarital",
+      "label": "Premarital Counseling",
+      "area": "Relationships & Family",
+      "heading": "Begin with a strong foundation.",
+      "subheading": "Premarital counseling near Pittsburgh, in Sewickley, Pennsylvania",
+      "intro": "Premarital counseling to help you understand each other more deeply and prepare for a lifetime together.",
+      "tagline": "Prepare. Strengthen. Begin.",
+      "paragraphs": [
+        "The months before a wedding are full of planning. Premarital counseling makes time to plan for the marriage itself: how you communicate, handle conflict and bring your families and histories together.",
+        "Our signature program, Before We Say I Do, offered through The Partnership Lab, gives engaged couples a structured, goal-oriented way to build that foundation."
+      ],
+      "helpsWith": [
+        "Communication and conflict skills",
+        "Expectations about roles and family life",
+        "Family-of-origin patterns",
+        "Finances, faith and future plans",
+        "Blending families and traditions",
+        "Beginning your life as a couple"
+      ],
+      "approaches": [
+        "Signature program: Before We Say I Do",
+        "Family systems and relational therapy",
+        "Practical relationship skills",
+        "Spiritually integrated counseling, when desired"
+      ],
+      "clinicians": ["virginia-corbett"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "The Partnership Lab",
+          "path": "/relationship-lab/partnership/"
+        },
+        {
+          "label": "Couples Therapy",
+          "path": "/therapy/couples-counseling/"
+        },
+        {
+          "label": "Marriage Counseling",
+          "path": "/therapy/marriage-counseling/"
+        },
+        {
+          "label": "Christian Counseling",
+          "path": "/therapy/christian-counseling/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "couples-intensives",
+      "ref": "TherapyCouplesIntensives",
+      "label": "Couples Intensives",
+      "area": "Relationships & Family",
+      "heading": "Time to focus deeply, together.",
+      "subheading": "Marriage counseling intensives near Pittsburgh, in Sewickley, Pennsylvania",
+      "intro": "Relationship intensives give couples dedicated time and space to focus deeply on their relationship, without waiting week to week.",
+      "tagline": "Go deeper, sooner.",
+      "paragraphs": [
+        "Weekly sessions work well for many couples. Others want concentrated time to break through a stuck pattern, prepare for a big decision or reset after a hard season. An intensive offers that focused space.",
+        "Intensives are part of The Partnership Lab. We’ll talk through length, format and goals with you in a relationship consultation, so the experience fits what you need."
+      ],
+      "helpsWith": [
+        "Breaking through recurring conflict",
+        "Repair after a rupture or loss of trust",
+        "Reconnecting after a hard season",
+        "Preparing for a major transition",
+        "Couples with limited time for weekly sessions"
+      ],
+      "approaches": [
+        "Focused, extended sessions",
+        "Family systems and relational therapy",
+        "Experiential exercises",
+        "Practical relationship skills"
+      ],
+      "clinicians": ["virginia-corbett"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "The Partnership Lab",
+          "path": "/relationship-lab/partnership/"
+        },
+        {
+          "label": "Couples Therapy",
+          "path": "/therapy/couples-counseling/"
+        },
+        {
+          "label": "Marriage Counseling",
+          "path": "/therapy/marriage-counseling/"
+        },
+        {
+          "label": "The Family Lab",
+          "path": "/relationship-lab/family/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "family-therapy",
+      "ref": "TherapyFamily",
+      "label": "Family Therapy",
+      "area": "Relationships & Family",
+      "heading": "Every family has a story.",
+      "subheading": "Family therapy in Sewickley, Pennsylvania",
+      "intro": "Family and extended family therapy to explore family dynamics, navigate transitions and find healthier ways of moving forward.",
+      "tagline": "Understand. Repair. Grow.",
+      "paragraphs": [
+        "Families are shaped by generations of experiences, traditions and relationship patterns. Family therapy brings those patterns into the open so everyone can be heard.",
+        "Family therapy at SoZo is part of The Family Lab, with options for therapy, intensives and programs such as The Communication Reset."
+      ],
+      "helpsWith": [
+        "Family conflict and communication",
+        "Patterns passed down through generations",
+        "Adjusting to difficult transitions",
+        "Blended and extended family dynamics",
+        "Parents and adult children reconnecting"
+      ],
+      "approaches": [
+        "Family systems and relational therapy",
+        "Family intensives",
+        "Signature program: The Communication Reset",
+        "Practical relationship skills"
+      ],
+      "clinicians": ["virginia-corbett"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "The Family Lab",
+          "path": "/relationship-lab/family/"
+        },
+        {
+          "label": "The Parenting Lab",
+          "path": "/relationship-lab/parenting/"
+        },
+        {
+          "label": "Couples Therapy",
+          "path": "/therapy/couples-counseling/"
+        },
+        {
+          "label": "The SoZo Relationship Lab®",
+          "path": "/relationship-lab/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "grief",
+      "ref": "TherapyGrief",
+      "label": "Grief Counseling",
+      "area": "Personal Growth & Life Transitions",
+      "heading": "Room for what you’ve lost.",
+      "subheading": "Grief counseling in Sewickley, Pennsylvania",
+      "topic": "grief",
+      "clinicians": ["lindsay-deiley"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "Depression Counseling",
+          "path": "/therapy/depression/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "Women’s Mental Health",
+          "path": "/therapy/womens-mental-health/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "womens-mental-health",
+      "ref": "TherapyWomen",
+      "label": "Women’s Mental Health",
+      "area": "Personal Growth & Life Transitions",
+      "heading": "Care for every season of your life.",
+      "subheading": "Women’s mental health therapy near Pittsburgh, in Sewickley, Pennsylvania",
+      "intro": "Therapy for women navigating motherhood, health changes, identity and the many roles they hold.",
+      "tagline": "Seen. Supported. Whole.",
+      "paragraphs": [
+        "Women often carry a great deal, frequently while caring for everyone else first. Our clinicians make space for your own experience, including the parts that are hard to say out loud.",
+        "We support women across the lifespan, from pregnancy and postpartum to midlife transitions, with care that includes the body as well as the mind."
+      ],
+      "helpsWith": [
+        "Pregnancy, postpartum and transitions to motherhood",
+        "Childbirth trauma and pelvic floor injuries",
+        "Chronic illness and medical conditions",
+        "Anxiety and complex trauma",
+        "Identity, burnout and life transitions",
+        "Religious and spiritual trauma"
+      ],
+      "approaches": [
+        "Internal Family Systems (IFS)",
+        "Psychodynamic psychotherapy",
+        "Somatic integration",
+        "Integrative psychotherapy",
+        "Mind-body approaches"
+      ],
+      "clinicians": ["lindsay-deiley", "virginia-corbett"],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Grief Counseling",
+          "path": "/therapy/grief/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "somatic-therapy",
+      "ref": "TherapySomatic",
+      "label": "Somatic Therapy",
+      "area": "Integrative Mind-Body Therapy",
+      "heading": "Listen to what your body knows.",
+      "subheading": "Somatic therapy near Pittsburgh, in Sewickley, Pennsylvania",
+      "intro": "Mind-body care that helps you notice, understand and regulate how stress and life experiences show up in your body.",
+      "tagline": "Regulate the body. Free the mind.",
+      "paragraphs": [
+        "Stress and difficult experiences don’t only live in our thoughts. They show up as tension, fatigue, shutdown or a body that won’t settle. Somatic approaches bring that awareness into therapy.",
+        "At SoZo, somatic work can happen in therapy sessions, alongside acupuncture and reflexology, and in our Reset Suites, sensory environments designed to support nervous system regulation."
+      ],
+      "helpsWith": [
+        "Chronic stress and nervous system dysregulation",
+        "Trauma held in the body",
+        "Feeling disconnected from your body",
+        "Burnout and exhaustion",
+        "Mind-body symptoms of anxiety"
+      ],
+      "approaches": [
+        "Somatic integration",
+        "Sensorimotor-informed approaches",
+        "Nervous system regulation strategies",
+        "Integrative mind-body approaches",
+        "Acupuncture and reflexology",
+        "The SoZo Reset Suites"
+      ],
+      "clinicians": ["lindsay-deiley", "anna-edwards", "virginia-corbett", "jamie-schlier"],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "Acupuncture with Jamie Schlier",
+          "path": "/team/jamie-schlier/"
+        },
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Internal Family Systems (IFS)",
+          "path": "/therapy/ifs-therapy/"
+        },
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "ifs-therapy",
+      "ref": "TherapyIFS",
+      "label": "Internal Family Systems (IFS)",
+      "area": "Trauma & Healing",
+      "heading": "Meet every part of you with curiosity.",
+      "subheading": "Internal Family Systems (IFS) therapy near Pittsburgh, in Sewickley, Pennsylvania",
+      "intro": "IFS therapy helps you understand the different parts of yourself, including the protective ones, with compassion instead of judgment.",
+      "tagline": "Compassionate curiosity toward yourself.",
+      "paragraphs": [
+        "Internal Family Systems sees the mind as made up of parts: the inner critic, the people-pleaser, the one that shuts down. Each developed for a reason, often to protect you.",
+        "In IFS therapy, you get to know these parts and what they need, which can soften old patterns and help you respond to life with more calm, clarity and choice."
+      ],
+      "helpsWith": [
+        "Complex trauma",
+        "Anxiety and inner conflict",
+        "Harsh self-criticism",
+        "Protective patterns that no longer serve you",
+        "Grief and unmet expectations"
+      ],
+      "approaches": [
+        "Internal Family Systems (IFS)",
+        "Somatic integration",
+        "Trauma-informed psychotherapy",
+        "Relational psychotherapy"
+      ],
+      "clinicians": ["lindsay-deiley"],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Women’s Mental Health",
+          "path": "/therapy/womens-mental-health/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "christian-counseling",
+      "ref": "TherapyChristian",
+      "label": "Christian Counseling",
+      "area": "Personal Growth & Life Transitions",
+      "heading": "Where faith and healing meet.",
+      "subheading": "Christian counseling in Sewickley, Pennsylvania",
+      "intro": "Christ-centered, spiritually integrated counseling for those who want their faith to be part of their care.",
+      "tagline": "Grounded in love, grace and truth.",
+      "paragraphs": [
+        "For many people, faith is central to how they understand themselves and their struggles. Christian counseling at SoZo thoughtfully brings that faith into the therapy room, alongside evidence-based care.",
+        "Spiritual integration is always your choice. You decide how much, or how little, faith is part of your sessions."
+      ],
+      "helpsWith": [
+        "Anxiety, stress and overwhelm",
+        "Self-esteem and identity",
+        "Life transitions and personal growth",
+        "Marriage and premarital preparation",
+        "Healing from difficult past experiences",
+        "Spiritual exploration and questions"
+      ],
+      "approaches": [
+        "Christ-centered counseling, when desired",
+        "Spiritually integrated counseling, when desired",
+        "Cognitive Behavioral Therapy (CBT)",
+        "Person-centered therapy"
+      ],
+      "clinicians": ["ginneene-barone", "virginia-corbett"],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Premarital Counseling",
+          "path": "/therapy/premarital-counseling/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Grief Counseling",
+          "path": "/therapy/grief/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "name": "Anxiety, Stress & Emotional Wellness",
+      "keywords": "Anxiety, depression, panic, stress, burnout",
+      "links": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Depression Counseling",
+          "path": "/therapy/depression/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "Psychiatric care & medication management",
+          "path": "/team/victoria-kunselman/"
+        }
+      ]
+    },
+    {
+      "name": "Trauma & Healing",
+      "keywords": "PTSD, childhood trauma, attachment, trauma therapy",
+      "links": [
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Internal Family Systems (IFS)",
+          "path": "/therapy/ifs-therapy/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        }
+      ]
+    },
+    {
+      "name": "Relationships & Family",
+      "keywords": "Marriage counseling, couples therapy, parenting, family therapy",
+      "links": [
+        {
+          "label": "Couples Therapy",
+          "path": "/therapy/couples-counseling/"
+        },
+        {
+          "label": "Marriage Counseling",
+          "path": "/therapy/marriage-counseling/"
+        },
+        {
+          "label": "Premarital Counseling",
+          "path": "/therapy/premarital-counseling/"
+        },
+        {
+          "label": "Couples Intensives",
+          "path": "/therapy/couples-intensives/"
+        },
+        {
+          "label": "Family Therapy",
+          "path": "/therapy/family-therapy/"
+        },
+        {
+          "label": "The SoZo Relationship Lab®",
+          "path": "/relationship-lab/"
+        }
+      ]
+    },
+    {
+      "name": "Personal Growth & Life Transitions",
+      "keywords": "Grief, loss, divorce, self-esteem, identity",
+      "links": [
+        {
+          "label": "Grief Counseling",
+          "path": "/therapy/grief/"
+        },
+        {
+          "label": "Women’s Mental Health",
+          "path": "/therapy/womens-mental-health/"
+        },
+        {
+          "label": "Christian Counseling",
+          "path": "/therapy/christian-counseling/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        }
+      ]
+    },
+    {
+      "name": "ADHD & Executive Functioning",
+      "keywords": "Adult ADHD, emotional overwhelm, organization",
+      "links": [
+        {
+          "label": "ADHD Counseling",
+          "path": "/therapy/adhd/"
+        },
+        {
+          "label": "Psychiatric care & medication management",
+          "path": "/team/victoria-kunselman/"
+        }
+      ]
+    },
+    {
+      "name": "Integrative Mind-Body Therapy",
+      "keywords": "Somatic therapy, nervous system regulation, women’s emotional wellness",
+      "links": [
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Women’s Mental Health",
+          "path": "/therapy/womens-mental-health/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "Acupuncture with Jamie Schlier",
+          "path": "/team/jamie-schlier/"
+        }
+      ]
+    }
+  ],
+  "clinicianCards": {
+    "virginia-corbett": {
+      "cardCredentials": "LPC, BCC · Co-founder"
+    },
+    "anna-edwards": {
+      "cardCredentials": "LPC · Co-founder"
+    },
+    "ginneene-barone": {
+      "cardCredentials": "MA, LPC"
+    },
+    "lindsay-deiley": {
+      "cardCredentials": "MA, LPC, LMHC"
+    },
+    "victoria-kunselman": {
+      "cardCredentials": "DNP, CRNP, PMHNP-BC"
+    },
+    "jamie-schlier": {
+      "cardCredentials": "LAc, Licensed Acupuncturist"
+    }
+  },
+  "bioLinks": {
+    "Anxiety and stress management": "/therapy/anxiety/",
+    "Trauma and nervous system regulation": "/therapy/trauma/",
+    "Mind-body integration": "/therapy/somatic-therapy/",
+    "Stress and overwhelm": "/therapy/anxiety/",
+    "Healing from difficult past experiences": "/therapy/trauma/",
+    "Christian faith and spiritual integration": "/therapy/christian-counseling/",
+    "Christ-centered counseling, when desired": "/therapy/christian-counseling/",
+    "Trauma-informed acupuncture": "/therapy/trauma/",
+    "Women's mental health": "/therapy/womens-mental-health/",
+    "Anxiety and complex trauma": "/therapy/trauma/",
+    "Grief, identity, and unmet expectations": "/therapy/grief/",
+    "Mind-body awareness and integration": "/therapy/somatic-therapy/",
+    "Internal Family Systems (IFS)": "/therapy/ifs-therapy/",
+    "Somatic integration": "/therapy/somatic-therapy/",
+    "Women's emotional wellness across the lifespan": "/therapy/womens-mental-health/",
+    "Marriage, couples, and family relationships": "/therapy/couples-counseling/",
+    "Stress, burnout, and emotional resilience": "/therapy/anxiety/",
+    "Spiritually integrated counseling, when desired": "/therapy/christian-counseling/"
+  }
+}

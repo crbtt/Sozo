@@ -9,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import { config } from '../config';
 import { canonicalUrl, url } from '../lib/url';
 import site from '../data/site.json';
+import seo from '../data/seo.json';
 import ogImage from '../assets/images/hero-stones-candles.jpg';
 import { getImage } from 'astro:assets';
 
@@ -37,7 +38,11 @@ const {
   structuredData = false,
 } = Astro.props;
 
-const fullTitle = isHome ? `${config.name} | Therapy and wellness in Sewickley, PA` : `${title} | ${config.name}`;
+// A page listed in src/data/seo.json uses that search title and description as written.
+const pageSeo = (seo.pages as Record<string, { title: string; description: string } | undefined>)[path];
+const fullTitle =
+  pageSeo?.title ?? (isHome ? `${config.name} | Therapy and wellness in Sewickley, PA` : `${title} | ${config.name}`);
+const metaDescription = pageSeo?.description ?? description;
 const canonical = canonicalUrl(path, config.canonicalDomain);
 const robots = config.preLaunch || noindex ? 'noindex, nofollow' : 'index, follow';
 const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
@@ -78,7 +83,7 @@ const jsonLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={url('favicon.png')} />
@@ -87,14 +92,14 @@ const jsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={config.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:alt" content="Three smooth stones stacked between two lit candles, beside a white lotus" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogUrl} />
 
     <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />

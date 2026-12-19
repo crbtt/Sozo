@@ -1,6 +1,6 @@
 {
   "nav": [
-    { "label": "Therapy", "home": "#therapy", "page": "/#therapy" },
+    { "label": "Therapy", "home": "/therapy/", "page": "/therapy/" },
     { "label": "Wellness", "home": "#reset", "page": "/reset-suites/" },
     { "label": "Relationships", "home": "#relationships", "page": "/relationship-lab/" },
     { "label": "Our Approach", "home": "#approach", "page": "/#approach" },

@@ -1,5 +1,5 @@
 {
-  "_comment": "Therapy topic pages at /therapy/<slug>/. 'body' is the practice's own copy, taken word for word from the current site page named in 'source'; edit it only with the owner's approval. 'approaches' are the methods that copy names, listed under 'What we can work on together'. 'image' and 'alt' reuse a homepage photo and its approved alt text.",
+  "_comment": "The practice's own text for five therapy pages at /therapy/<slug>/ (see 'topic' in specialties.json). 'body' is the practice's own copy, taken word for word from the current site page named in 'source'; edit it only with the owner's approval. 'approaches' are the methods that copy names, listed under 'What we can work on together'. 'image' and 'alt' reuse a homepage photo and its approved alt text.",
   "topics": [
     {
       "slug": "anxiety",

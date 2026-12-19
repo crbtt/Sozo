@@ -21,6 +21,7 @@
   --color-lavender-tint: #e9e6f0;
   --color-aqua-tint: #dfeef0;
   --color-ember-tint: #f7e8e0;
+  --color-stone-tint: #f2f0ee; /* therapy hub "Areas of care" band */
 
   /* ---- Color: lines ---- */
   --color-line: #c9cfcb; /* list and section rules */
@@ -128,6 +129,7 @@
   --section-home: clamp(72px, 8.4vw, 118px); /* vertical padding, homepage */
   --section: clamp(64px, 7.6vw, 108px); /* vertical padding, other pages */
   --hero-pad: clamp(48px, 5.4vw, 80px);
+  --hero-pad-therapy: clamp(56px, 6.4vw, 96px); /* therapy hub and specialty page heroes */
   --target: 44px; /* minimum touch target */
   --button-height: 54px;
   --pad-pricing-card: clamp(26px, 3vw, 40px); /* Sound Bowl and Wellness Pass cards */
@@ -175,6 +177,8 @@
   --leaf-founder: 130px;
   --leaf-mini: 80px; /* "Explore the other suites" */
   --leaf-team: 64px;
+  --leaf-clinician: 72px; /* clinician cards on the therapy pages */
+  --leaf-psych: 110px; /* therapy hub psychiatric care photo */
   --leaf-lab-mini: 56px; /* "Explore the other labs" */
   --leaf-hours: clamp(60px, 7vw, 100px); /* Wellness Center Hours panel */
 

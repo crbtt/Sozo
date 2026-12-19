@@ -15,7 +15,7 @@ They were exported from a design canvas. They are reference material, not produc
 | `LabFamily.dc.html` | The Family Lab | `/relationship-lab/family/` |
 | `LabParenting.dc.html` | The Parenting Lab | `/relationship-lab/parenting/` |
 | `LabLeadership.dc.html` | The Leadership Lab | `/relationship-lab/leadership/` |
-| `LabConnection.dc.html` | The Connection Lab | `/relationship-lab/connection/` |
+| `LabConnection.dc.html` | SoZo Relationship Academy (formerly The Connection Lab) | `/relationship-lab/connection/` |
 | `ResetSuites.dc.html` | The SoZo Reset Suites (hub) | `/reset-suites/` |
 | `SuiteEnergy.dc.html` | The Energy Reset (The Fire Room) | `/reset-suites/energy/` |
 | `SuiteGrounding.dc.html` | The Grounding Reset (The Earth Room) | `/reset-suites/grounding/` |
@@ -40,6 +40,9 @@ Every image and video path in the pages has been rewritten to point here.
 - `video/lavender.mp4` (poster `images/lavender-sunset.jpg`): homepage "SoZo Difference" section.
 - `images/reception.jpg`, `reset-suite-recliners.jpg`, `treatment-room-singing-bowl.jpg`: homepage service cards and Reset Suites.
 - `images/suite-*.jpg`, `singing-bowl-ripples.jpg`: Reset Suite artwork.
+- `images/therapy-session.jpg`, `wellness-four-rooms.jpg`, `reset-suites-four-rooms-grid.jpg`: homepage cards and the Reset Suites section.
+- `images/suite-*-room.jpg`, `sound-bath-bowls.jpg`: photos of the four Reset Suite rooms and the sound bowls.
+- `images/lab-*.jpg`, `relationship-lab-collage.jpg`: Relationship Lab photos (one per lab, plus the five-lab collage on the hub page).
 - `team/*.jpg`: team headshots. Each file is named after the person shown.
 
 Fonts are loaded from Google Fonts: **Libre Bodoni** (headings, including italic) and **Figtree** (body, weights 400, 500 and 600).

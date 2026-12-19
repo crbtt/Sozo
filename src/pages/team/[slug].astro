@@ -54,7 +54,7 @@ const personSchema = {
   path={`/team/${person.slug}/`}
   schema={[personSchema]}
 >
-  <section class="hero">
+  <section class="hero on-dark">
     <div class="wrap hero-inner">
       <div class="hero-text">
         <a href={url('/#team')} class="crumb">Our team</a>
@@ -70,7 +70,7 @@ const personSchema = {
           loading="eager"
           fetchpriority="high"
           class="portrait"
-          style={`aspect-ratio: ${wide ? '5 / 4' : '1 / 1'}; background: var(--color-portrait-${person.background})`}
+          style={`aspect-ratio: ${wide ? '5 / 4' : '1 / 1'}; background: var(--color-stone-tint)`}
         />
       </div>
     </div>
@@ -110,7 +110,8 @@ const personSchema = {
 
 <style>
   .hero {
-    background: var(--color-lavender-tint);
+    background: var(--color-ink);
+    color: var(--color-white);
   }
   .hero-inner {
     padding-block: clamp(48px, 6vw, 88px);
@@ -130,6 +131,7 @@ const personSchema = {
     margin-bottom: var(--space-8);
     font-size: var(--text-17);
     font-weight: var(--weight-semibold);
+    color: var(--color-aqua);
   }
   h1 {
     font-family: var(--font-display);
@@ -145,7 +147,7 @@ const personSchema = {
     line-height: var(--leading-label);
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-eyebrow);
-    color: var(--color-primary);
+    color: var(--color-aqua);
   }
   .hero-photo {
     flex: 1 1 320px;

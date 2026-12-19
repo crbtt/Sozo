@@ -12,7 +12,7 @@ interface Props {
   id?: string;
   /** Space above the buttons (design: 32px on Lab pages, 30px on Suites). */
   gap?: string;
-  /** Space above the paragraph (design: 18px on Therapy pages, 16px on the Reset Suites hub). */
+  /** Space above the paragraph (design: 18px; 16px on the Reset Suites hub). */
   textGap?: string;
 }
 const { title, titleAccent, text, note, tint, id, gap = 'var(--space-32)', textGap = 'var(--space-18)' } = Astro.props;

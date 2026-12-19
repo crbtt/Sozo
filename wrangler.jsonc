@@ -1,0 +1,15 @@
+// Cloudflare Workers settings for the live site: static files only, no Worker code.
+// Build settings (command, Node version, SITE_URL/SITE_BASE/PRE_LAUNCH) live in the
+// Cloudflare dashboard; see docs/DEPLOY.md. _redirects and _headers in dist/ are
+// written by integrations/host-files.mjs.
+{
+  "name": "sozo-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /reset-suites -> /reset-suites/, like the site's own links.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses get dist/404.html with status 404.
+    "not_found_handling": "404-page",
+  },
+}

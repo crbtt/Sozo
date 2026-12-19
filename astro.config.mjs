@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, envField, fontProviders } from 'astro/config';
+import hostFiles from './integrations/host-files.mjs';
 
 // Host-specific values come from the environment, so the same code builds for
 // the GitHub Pages preview (SITE_BASE=/Sozo) and for the final host (SITE_BASE=/).
@@ -10,6 +11,8 @@ export default defineConfig({
   site,
   base,
   output: 'static',
+  // Writes dist/_redirects and dist/_headers for the host (see docs/DEPLOY.md).
+  integrations: [hostFiles()],
   trailingSlash: 'always',
   build: { format: 'directory' },
   env: {

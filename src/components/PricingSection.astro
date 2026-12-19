@@ -11,7 +11,9 @@ const { individual, bioStacking, soundBowls, passes, hours } = pricing;
 <section id="pricing" class="pricing">
   <div class="wrap section">
     <p class="eyebrow">Pricing</p>
-    <h2 class="h2">Your Body. Your Needs. <em class="accent">Your Reset.</em></h2>
+    <h2 class="h2">
+      Your Body. Your Needs. <em class="accent">Your Reset.</em>
+    </h2>
     <p class="intro">
       Discover our somatic wellness experiences. Choose an individual Reset Suite or combine experiences for a
       personalized approach to mind-body well-being.
@@ -26,7 +28,9 @@ const { individual, bioStacking, soundBowls, passes, hours } = pricing;
           <li>
             <div class="bar" aria-hidden="true" style={`background: var(--color-${s.bar})`}></div>
             <div class="suite-body">
-              <p class="room" style={`color: var(--color-${s.roomColor})`}>{s.room}</p>
+              <p class="room" style={`color: var(--color-${s.roomColor})`}>
+                {s.room}
+              </p>
               <h4 class="display suite-name">{s.name}</h4>
               <div class="suite-foot">
                 <p class="muted">{individual.length}</p>
@@ -57,7 +61,9 @@ const { individual, bioStacking, soundBowls, passes, hours } = pricing;
           </li>
         ))}
       </ul>
-      <p class="note">Each BioStacking experience can be coordinated around your preferences and the available suites.</p>
+      <p class="note">
+        Each BioStacking experience can be coordinated around your preferences and the available suites.
+      </p>
       <div class="action">
         <Button href={bookHref}>Customize Your BioStacking Experience</Button>
       </div>

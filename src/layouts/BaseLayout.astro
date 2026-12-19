@@ -31,15 +31,7 @@ interface Props {
   schema?: SchemaNode[];
 }
 
-const {
-  title,
-  description,
-  path,
-  headerCta = 'therapist',
-  isHome = false,
-  noindex = false,
-  schema = [],
-} = Astro.props;
+const { title, description, path, headerCta = 'therapist', isHome = false, noindex = false, schema = [] } = Astro.props;
 
 // A page listed in src/data/seo.json uses that search title and description as written.
 const pageSeo = (seo.pages as Record<string, { title: string; description: string } | undefined>)[path];

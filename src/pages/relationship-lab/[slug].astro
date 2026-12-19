@@ -46,7 +46,9 @@ const { lab } = Astro.props;
     <p class="focus">{lab.focusArea}</p>
     <p class="lede">{lab.intro}</p>
     <div class="actions">
-      <Button href={config.intakeFormUrl} variant="light">{lab.consultationLabel}</Button>
+      <Button href={config.intakeFormUrl} variant="light">
+        {lab.consultationLabel}
+      </Button>
     </div>
     <Image
       slot="media"

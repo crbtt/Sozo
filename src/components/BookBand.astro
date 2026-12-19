@@ -1,6 +1,6 @@
 ---
 // Reset Suite booking band: heading, Book button, phone note and the safety notes.
-// The hub adds a paragraph and a gift button, and its heading has an accent (slot "title").
+// The hub adds a paragraph, a gift button and an accent at the end of its heading.
 import CtaBand from './CtaBand.astro';
 import Button from './Button.astro';
 import BookingNote from './BookingNote.astro';
@@ -8,6 +8,7 @@ import { bookHref } from '../config';
 
 interface Props {
   title: string;
+  titleAccent?: string;
   tint: string;
   text?: string;
   /** Book button label (design: "Book a Reset Suite"; hub: "Book Your First Reset"). */
@@ -15,15 +16,10 @@ interface Props {
   /** Adds a secondary "Give the Gift of Wellness" button. */
   gift?: boolean;
 }
-const { title, tint, text, bookLabel = 'Book a Reset Suite', gift = false } = Astro.props;
+const { title, titleAccent, tint, text, bookLabel = 'Book a Reset Suite', gift = false } = Astro.props;
 ---
 
-<CtaBand id="book" title={title} text={text} tint={tint} gap="var(--space-30)">
-  {Astro.slots.has('title') && (
-    <Fragment slot="title">
-      <slot name="title" />
-    </Fragment>
-  )}
+<CtaBand id="book" title={title} titleAccent={titleAccent} text={text} tint={tint} gap="var(--space-30)">
   <Button href={bookHref}>{bookLabel}</Button>
   {gift && (
     <Button href={bookHref} variant="secondary">

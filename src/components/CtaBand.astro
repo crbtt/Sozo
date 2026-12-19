@@ -1,20 +1,30 @@
 ---
 // Closing call-to-action band: heading, optional paragraph, then buttons (default slot)
-// and any notes (slot "notes"). A "title" slot replaces the title text when the heading needs markup.
+// and any notes (slot "notes"). 'titleAccent' adds words in the accent italic after the title.
 interface Props {
   title: string;
+  /** Words after the title in the accent italic (Reset Suites hub: "living well."). */
+  titleAccent?: string;
   text?: string;
   tint: string;
   id?: string;
   /** Space above the buttons (design: 32px on Lab pages, 30px on Suites). */
   gap?: string;
 }
-const { title, text, tint, id, gap = 'var(--space-32)' } = Astro.props;
+const { title, titleAccent, text, tint, id, gap = 'var(--space-32)' } = Astro.props;
 ---
 
 <section id={id} style={`background: var(--color-${tint}-tint)`}>
   <div class="wrap section">
-    <h2 class="h2">{Astro.slots.has('title') ? <slot name="title" /> : title}</h2>
+    <h2 class="h2">
+      {titleAccent ? (
+        <>
+          {title} <em class="accent">{titleAccent}</em>
+        </>
+      ) : (
+        title
+      )}
+    </h2>
     {text && <p class="text">{text}</p>}
     <div class="actions" style={`margin-top: ${gap}`}>
       <slot />

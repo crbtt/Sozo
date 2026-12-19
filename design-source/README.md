@@ -45,6 +45,12 @@ They were exported from a design canvas. They are reference material, not produc
 | `TherapyChristian.dc.html` | Christian Counseling | `/therapy/christian-counseling/` |
 | `TherapyOverwhelm.dc.html` | Emotional Overwhelm | `/therapy/emotional-overwhelm/` |
 | `TherapyTransitions.dc.html` | Life Transitions | `/therapy/life-transitions/` |
+| `TherapyPsychiatric.dc.html` | Psychiatric Care & Medication Management | `/therapy/psychiatric-care/` |
+| `TherapyAcupuncture.dc.html` | Acupuncture | `/therapy/acupuncture/` |
+| `TherapyReflexology.dc.html` | Reflexology | `/therapy/reflexology/` |
+| `TherapyCBT.dc.html` | Cognitive Behavioral Therapy (CBT) | `/therapy/cognitive-behavioral-therapy/` |
+| `TherapyEFT.dc.html` | Emotionally Focused Therapy (EFT) | `/therapy/emotionally-focused-therapy/` |
+| `TherapySoundBath.dc.html` | Sound Bath Therapy | `/therapy/sound-bath-therapy/` |
 
 Each page's `<title>` and `<meta name="description">` are its search title and description; `src/data/seo.json` holds the same values for the site.
 

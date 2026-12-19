@@ -1,10 +1,37 @@
 {
   "_comment": "Old-site paths and where they now live. Data for the final host's 301 rules; nothing is generated from this file. See docs/DEPLOY.md.",
   "redirects": [
-    { "from": "/anxiety", "to": "/therapy/anxiety/" },
-    { "from": "/depression-therapy", "to": "/therapy/depression/" },
-    { "from": "/trauma-therapy", "to": "/therapy/trauma/" },
-    { "from": "/grief-therapy", "to": "/therapy/grief/" },
-    { "from": "/adhd-treatment", "to": "/therapy/adhd/" }
+    {
+      "from": "/anxiety",
+      "to": "/therapy/anxiety/"
+    },
+    {
+      "from": "/depression-therapy",
+      "to": "/therapy/depression/"
+    },
+    {
+      "from": "/trauma-therapy",
+      "to": "/therapy/trauma/"
+    },
+    {
+      "from": "/grief-therapy",
+      "to": "/therapy/grief/"
+    },
+    {
+      "from": "/adhd-treatment",
+      "to": "/therapy/adhd/"
+    },
+    {
+      "from": "/cognitive-behavioral-therapy",
+      "to": "/therapy/cognitive-behavioral-therapy/"
+    },
+    {
+      "from": "/emotionally-focused-therapy",
+      "to": "/therapy/emotionally-focused-therapy/"
+    },
+    {
+      "from": "/sound-bath-therapy",
+      "to": "/therapy/sound-bath-therapy/"
+    }
   ]
 }

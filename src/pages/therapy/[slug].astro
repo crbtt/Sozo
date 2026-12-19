@@ -24,12 +24,30 @@ type Page = (typeof pages)[number] & {
   paragraphs?: string[];
   helpsWith?: string[];
   approaches?: string[];
+  /** Optional overrides for pages that aren't psychotherapy (psychiatric care, acupuncture, sound baths…). */
+  crumbPath?: string;
+  heroCta?: { label: string; href: 'intake' | 'phone' };
+  helpsTitle?: string;
+  howEyebrow?: string;
+  howTitle?: string;
+  howAccent?: string;
+  cta?: { text: string; note: string; label: string; href: 'intake' | 'phone' };
+  /** Self-pay price for search engines; null = none published; absent = the psychotherapy rate. */
+  price?: string | null;
+  priceNote?: string;
+  /** Not offered by telehealth (acupuncture, reflexology, sound baths). */
+  inPersonOnly?: boolean;
 };
 const page = Astro.props.page as Page;
 const topic = page.topic ? topics.find((t) => t.slug === page.topic) : undefined;
 if (page.topic && !topic) throw new Error(`No topic "${page.topic}" in topic-pages.json`);
 // Fallback only: the search description normally comes from src/data/seo.json.
 const description = topic ? topic.body[0].slice(0, 150) : (page.intro ?? page.subheading);
+const link = (href: 'intake' | 'phone') => (href === 'phone' ? config.phone.href : config.intakeFormUrl);
+const heroCta = page.heroCta ?? { label: 'Find your therapist', href: 'intake' as const };
+const cta = page.cta;
+const price = page.price === undefined ? config.selfPayRate : page.price;
+const priceNote = page.priceNote ?? 'Self-pay rate per psychotherapy session. Most major health insurance plans accepted.';
 const coverageNote =
   `We accept ${config.insurancePlans}. Self-pay is ${config.selfPayRate} per psychotherapy session and ` +
   `${config.psychiatricSelfPayRate} per psychiatric session. ` +
@@ -44,20 +62,19 @@ const coverageNote =
     service({
       name: page.label,
       path: `/therapy/${page.slug}/`,
-      description: `${page.subheading}. In person in Sewickley or by telehealth.`,
-      price: config.selfPayRate,
-      priceNote: 'Self-pay rate per psychotherapy session. Most major health insurance plans accepted.',
+      description: `${page.subheading}.${page.inPersonOnly ? '' : ' In person in Sewickley or by telehealth.'}`,
+      ...(price ? { price, priceNote } : {}),
     }),
   ]}
 >
   <section class="hero on-dark">
     <div class="wrap hero-inner">
-      <a href={url('/therapy/')} class="crumb">{page.crumb ?? page.area}</a>
+      <a href={url(page.crumbPath ?? '/therapy/')} class="crumb">{page.crumb ?? page.area}</a>
       <h1>{page.heading}</h1>
       <p class="sub">{page.subheading}</p>
       {page.intro && !topic && <p class="intro">{page.intro}</p>}
       <div class="actions">
-        <Button href={config.intakeFormUrl} variant="light">Find your therapist</Button>
+        <Button href={link(heroCta.href)} variant="light">{heroCta.label}</Button>
         <Button href={config.phone.href} variant="ghost">Call {config.phone.display}</Button>
       </div>
     </div>
@@ -90,7 +107,7 @@ const coverageNote =
             ))}
           </div>
           <div class="about-list">
-            <h2 class="title">What we can help with</h2>
+            <h2 class="title">{page.helpsTitle ?? 'What we can help with'}</h2>
             <ul class="rules">
               {page.helpsWith?.map((item) => (
                 <li>{item}</li>
@@ -101,9 +118,10 @@ const coverageNote =
         <section class="how">
           <div class="wrap section how-inner">
             <div class="how-head">
-              <p class="eyebrow">How we work</p>
+              <p class="eyebrow">{page.howEyebrow ?? 'How we work'}</p>
               <h2 class="h2">
-                Evidence-based care for the <em>whole person.</em>
+                {page.howTitle ?? 'Evidence-based care for the '}
+                <em>{page.howAccent ?? 'whole person.'}</em>
               </h2>
             </div>
             <ul class="rules how-list">
@@ -117,23 +135,27 @@ const coverageNote =
     )
   }
 
-  <section class="wrap section">
-    <p class="eyebrow">Your care team</p>
-    <h2 class="h2">
-      {page.clinicians.length === 1 ? 'Meet your clinician' : 'Meet the clinicians who offer this care'}
-    </h2>
-    {
-      page.matchNote && (
-        <p class="match">
-          Not sure who to see? Tell us a little about what you’re looking for, and we’ll help match you with the
-          right clinician.
-        </p>
-      )
-    }
-    <ClinicianCards slugs={page.clinicians} layout="page" />
-  </section>
+  {
+    page.clinicians.length > 0 && (
+        <section class="wrap section">
+          <p class="eyebrow">Your care team</p>
+          <h2 class="h2">
+            {page.clinicians.length === 1 ? 'Meet your clinician' : 'Meet the clinicians who offer this care'}
+          </h2>
+          {
+            page.matchNote && (
+              <p class="match">
+                Not sure who to see? Tell us a little about what you’re looking for, and we’ll help match you with the
+                right clinician.
+              </p>
+            )
+          }
+          <ClinicianCards slugs={page.clinicians} layout="page" />
+        </section>
+    )
+  }
 
-  <section class="wrap related">
+  <section class:list={['wrap related', { 'no-team': page.clinicians.length === 0 }]}>
     <div class="related-head">
       <h2 class="h2">Related care</h2>
     </div>
@@ -150,11 +172,14 @@ const coverageNote =
 
   <CtaBand
     title="What if feeling better begins today?"
-    text="Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances."
-    note={coverageNote}
+    text={
+      cta?.text ??
+      'Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances.'
+    }
+    note={cta?.note ?? coverageNote}
     tint="lavender"
   >
-    <Button href={config.intakeFormUrl}>Begin your journey</Button>
+    <Button href={link(cta?.href ?? 'intake')}>{cta?.label ?? 'Begin your journey'}</Button>
     <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
   </CtaBand>
 </BaseLayout>
@@ -286,6 +311,9 @@ const coverageNote =
 
   .related {
     padding-bottom: var(--section);
+  }
+  .related.no-team {
+    padding-top: var(--section);
   }
   .related-head {
     flex: 1 1 360px;

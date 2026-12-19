@@ -37,6 +37,12 @@ export const designedPages = [
   { path: 'therapy/christian-counseling/', ref: 'TherapyChristian' },
   { path: 'therapy/emotional-overwhelm/', ref: 'TherapyOverwhelm' },
   { path: 'therapy/life-transitions/', ref: 'TherapyTransitions' },
+  { path: 'therapy/psychiatric-care/', ref: 'TherapyPsychiatric' },
+  { path: 'therapy/acupuncture/', ref: 'TherapyAcupuncture' },
+  { path: 'therapy/reflexology/', ref: 'TherapyReflexology' },
+  { path: 'therapy/cognitive-behavioral-therapy/', ref: 'TherapyCBT' },
+  { path: 'therapy/emotionally-focused-therapy/', ref: 'TherapyEFT' },
+  { path: 'therapy/sound-bath-therapy/', ref: 'TherapySoundBath' },
 ];
 
 export const otherPages: string[] = ['styleguide/', '404.html'];

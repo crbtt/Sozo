@@ -1,5 +1,5 @@
 {
-  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links.",
+  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links. Optional per page: 'crumbPath', 'heroCta' and 'cta' ({label, href: 'intake' or 'phone'}, cta also text and note), 'helpsTitle', 'howEyebrow', 'howTitle' + 'howAccent', 'price' (null = none published) + 'priceNote', 'inPersonOnly'. An empty 'clinicians' list hides the care team. A team member with no bio page (Kelly) is listed by name slug, e.g. 'kelly-penz'.",
   "pages": [
     {
       "slug": "individual-therapy",
@@ -30,7 +30,12 @@
         "Psychodynamic psychotherapy",
         "Trauma-informed care"
       ],
-      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley"],
+      "clinicians": [
+        "virginia-corbett",
+        "anna-edwards",
+        "ginneene-barone",
+        "lindsay-deiley"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -47,7 +52,7 @@
         },
         {
           "label": "Psychiatric care & medication management",
-          "path": "/team/victoria-kunselman/"
+          "path": "/therapy/psychiatric-care/"
         },
         {
           "label": "The Reset Suites",
@@ -67,7 +72,13 @@
       "heading": "From overwhelm to inner calm.",
       "subheading": "Anxiety and stress therapy in Sewickley, Pennsylvania",
       "topic": "anxiety",
-      "clinicians": ["anna-edwards", "lindsay-deiley", "ginneene-barone", "virginia-corbett", "victoria-kunselman"],
+      "clinicians": [
+        "anna-edwards",
+        "lindsay-deiley",
+        "ginneene-barone",
+        "virginia-corbett",
+        "victoria-kunselman"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -80,7 +91,7 @@
         },
         {
           "label": "Psychiatric care & medication management",
-          "path": "/team/victoria-kunselman/"
+          "path": "/therapy/psychiatric-care/"
         },
         {
           "label": "The Reset Suites",
@@ -105,7 +116,13 @@
       "heading": "When everything feels heavy.",
       "subheading": "Depression counseling in Sewickley, Pennsylvania",
       "topic": "depression",
-      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley", "victoria-kunselman"],
+      "clinicians": [
+        "virginia-corbett",
+        "anna-edwards",
+        "ginneene-barone",
+        "lindsay-deiley",
+        "victoria-kunselman"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -122,7 +139,7 @@
         },
         {
           "label": "Psychiatric care & medication management",
-          "path": "/team/victoria-kunselman/"
+          "path": "/therapy/psychiatric-care/"
         },
         {
           "label": "The Reset Suites",
@@ -163,7 +180,11 @@
         "Mind-body approaches",
         "The SoZo Reset Suites"
       ],
-      "clinicians": ["anna-edwards", "ginneene-barone", "virginia-corbett"],
+      "clinicians": [
+        "anna-edwards",
+        "ginneene-barone",
+        "virginia-corbett"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -196,7 +217,13 @@
       "heading": "Healing at your own pace.",
       "subheading": "Trauma therapy near Pittsburgh, in Sewickley, Pennsylvania",
       "topic": "trauma",
-      "clinicians": ["lindsay-deiley", "anna-edwards", "ginneene-barone", "virginia-corbett", "jamie-schlier"],
+      "clinicians": [
+        "lindsay-deiley",
+        "anna-edwards",
+        "ginneene-barone",
+        "virginia-corbett",
+        "jamie-schlier"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -233,7 +260,10 @@
       "heading": "Work with your brain, not against it.",
       "subheading": "Adult ADHD support near Pittsburgh, in Sewickley, Pennsylvania",
       "topic": "adhd",
-      "clinicians": ["victoria-kunselman", "anna-edwards"],
+      "clinicians": [
+        "victoria-kunselman",
+        "anna-edwards"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -246,7 +276,7 @@
         },
         {
           "label": "Psychiatric care & medication management",
-          "path": "/team/victoria-kunselman/"
+          "path": "/therapy/psychiatric-care/"
         },
         {
           "label": "The Reset Suites",
@@ -257,6 +287,143 @@
           "path": "/therapy/"
         }
       ]
+    },
+    {
+      "slug": "psychiatric-care",
+      "ref": "TherapyPsychiatric",
+      "label": "Psychiatric Care & Medication Management",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "Psychiatric care that sees the whole person.",
+      "subheading": "Psychiatric care and medication management in Sewickley, Pennsylvania",
+      "intro": "Psychiatric evaluation, medication management and collaborative treatment planning with a board-certified Psychiatric Mental Health Nurse Practitioner.",
+      "tagline": "More than a diagnosis.",
+      "paragraphs": [
+        "Our psychiatric care takes a holistic, person-centered approach that recognizes each individual as more than a diagnosis. Appointments are active and conversational, in a supportive, nonjudgmental space where you can share your concerns and take part in decisions about your care.",
+        "Through psychiatric evaluation, medication management and collaborative treatment planning, we consider your needs, circumstances and goals, with an appreciation for how mental, emotional and physical well-being connect.",
+        "Psychiatric care can stand on its own or work alongside therapy with one of our clinicians."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Psychiatric assessment and evaluation",
+        "Medication management",
+        "Anxiety and depression",
+        "ADHD",
+        "Continuity of psychiatric care"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Shared decisions, ",
+      "howAccent": "thoughtful care.",
+      "approaches": [
+        "Holistic, person-centered psychiatric care",
+        "Evidence-based medication management",
+        "Collaborative treatment planning",
+        "Patient education and shared decision-making",
+        "Mind-body integration"
+      ],
+      "clinicians": [
+        "victoria-kunselman"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Depression Counseling",
+          "path": "/therapy/depression/"
+        },
+        {
+          "label": "ADHD Counseling",
+          "path": "/therapy/adhd/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Whether you are beginning treatment or continuing an established mental health journey, we are here to help.",
+        "note": "Self-pay is $300 per psychiatric session. Call us to check your insurance coverage. Appointments are available in person in Sewickley or by telehealth.",
+        "label": "Request an appointment",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Request an appointment",
+        "href": "intake"
+      },
+      "price": "$300",
+      "priceNote": "Self-pay rate per psychiatric session."
+    },
+    {
+      "slug": "cognitive-behavioral-therapy",
+      "ref": "TherapyCBT",
+      "label": "Cognitive Behavioral Therapy (CBT)",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "Change the patterns that keep you stuck.",
+      "subheading": "Cognitive Behavioral Therapy (CBT) in Sewickley, Pennsylvania",
+      "intro": "CBT helps you understand how your thoughts, emotions and behaviors connect, and build more balanced ways of responding.",
+      "tagline": "New thoughts, new choices.",
+      "paragraphs": [
+        "Cognitive Behavioral Therapy is grounded in neuroscience and evidence-based practice. It looks at how thoughts, emotions and behaviors affect one another, and helps you replace unhelpful thinking patterns with more balanced ones.",
+        "CBT is structured but individualized: collaborative, goal-oriented and tailored to you. You learn practical skills you can use between sessions and long after therapy ends."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Anxiety and worry",
+        "Depression and low mood",
+        "Stress",
+        "Life transitions"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Practical skills, ",
+      "howAccent": "lasting change.",
+      "approaches": [
+        "Cognitive restructuring",
+        "Mindfulness",
+        "Behavioral activation",
+        "Goal-setting and practice between sessions"
+      ],
+      "clinicians": [
+        "ginneene-barone"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Depression Counseling",
+          "path": "/therapy/depression/"
+        },
+        {
+          "label": "Life Transitions",
+          "path": "/therapy/life-transitions/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances.",
+        "note": "We accept Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Self-pay is $200 per psychotherapy session. Sessions are available in person in Sewickley or by telehealth.",
+        "label": "Begin your journey",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Find your therapist",
+        "href": "intake"
+      }
     },
     {
       "slug": "couples-counseling",
@@ -285,7 +452,9 @@
         "Practical relationship skills",
         "Experiential exercises"
       ],
-      "clinicians": ["virginia-corbett"],
+      "clinicians": [
+        "virginia-corbett"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -341,7 +510,9 @@
         "Practical relationship skills",
         "Signature program: Rediscovering Us"
       ],
-      "clinicians": ["virginia-corbett"],
+      "clinicians": [
+        "virginia-corbett"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -393,7 +564,9 @@
         "Practical relationship skills",
         "Spiritually integrated counseling, when desired"
       ],
-      "clinicians": ["virginia-corbett"],
+      "clinicians": [
+        "virginia-corbett"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -444,7 +617,9 @@
         "Experiential exercises",
         "Practical relationship skills"
       ],
-      "clinicians": ["virginia-corbett"],
+      "clinicians": [
+        "virginia-corbett"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -468,6 +643,70 @@
           "path": "/therapy/"
         }
       ]
+    },
+    {
+      "slug": "emotionally-focused-therapy",
+      "ref": "TherapyEFT",
+      "label": "Emotionally Focused Therapy (EFT)",
+      "area": "Relationships & Family",
+      "heading": "Feel close and secure again.",
+      "subheading": "Emotionally Focused Therapy (EFT) in Sewickley, Pennsylvania",
+      "intro": "EFT helps couples and individuals build more secure emotional connections, grounded in attachment theory.",
+      "tagline": "Beneath every conflict is a need for connection.",
+      "paragraphs": [
+        "Emotionally Focused Therapy looks beneath surface conflict to the deeper needs, fears and attachment wounds that drive disconnection.",
+        "In a safe, nonjudgmental space, you learn to recognize your emotional patterns, express your needs more clearly and respond to each other with more empathy."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Recurring conflict and disconnection",
+        "Repairing trust",
+        "Relationship distress",
+        "Past attachment injuries",
+        "Strengthening your bond"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Grounded in ",
+      "howAccent": "attachment.",
+      "approaches": [
+        "Emotionally Focused Therapy (EFT)",
+        "Attachment-based therapy",
+        "Couples and individual sessions"
+      ],
+      "clinicians": [],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Couples Therapy",
+          "path": "/therapy/couples-counseling/"
+        },
+        {
+          "label": "Marriage Counseling",
+          "path": "/therapy/marriage-counseling/"
+        },
+        {
+          "label": "Couples Intensives",
+          "path": "/therapy/couples-intensives/"
+        },
+        {
+          "label": "The Partnership Lab",
+          "path": "/relationship-lab/partnership/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances.",
+        "note": "We accept Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Self-pay is $200 per psychotherapy session. Sessions are available in person in Sewickley or by telehealth.",
+        "label": "Begin your journey",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Find your therapist",
+        "href": "intake"
+      }
     },
     {
       "slug": "family-therapy",
@@ -495,7 +734,9 @@
         "Signature program: The Communication Reset",
         "Practical relationship skills"
       ],
-      "clinicians": ["virginia-corbett"],
+      "clinicians": [
+        "virginia-corbett"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -529,7 +770,11 @@
       "heading": "Room for what you’ve lost.",
       "subheading": "Grief counseling in Sewickley, Pennsylvania",
       "topic": "grief",
-      "clinicians": ["lindsay-deiley", "virginia-corbett", "anna-edwards"],
+      "clinicians": [
+        "lindsay-deiley",
+        "virginia-corbett",
+        "anna-edwards"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -583,7 +828,11 @@
         "Strengths-based counseling",
         "Personal development and professional coaching"
       ],
-      "clinicians": ["virginia-corbett", "ginneene-barone", "lindsay-deiley"],
+      "clinicians": [
+        "virginia-corbett",
+        "ginneene-barone",
+        "lindsay-deiley"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -636,7 +885,10 @@
         "Integrative psychotherapy",
         "Mind-body approaches"
       ],
-      "clinicians": ["lindsay-deiley", "virginia-corbett"],
+      "clinicians": [
+        "lindsay-deiley",
+        "virginia-corbett"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -689,7 +941,12 @@
         "Acupuncture and reflexology",
         "The SoZo Reset Suites"
       ],
-      "clinicians": ["lindsay-deiley", "anna-edwards", "virginia-corbett", "jamie-schlier"],
+      "clinicians": [
+        "lindsay-deiley",
+        "anna-edwards",
+        "virginia-corbett",
+        "jamie-schlier"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -698,7 +955,7 @@
         },
         {
           "label": "Acupuncture with Jamie Schlier",
-          "path": "/team/jamie-schlier/"
+          "path": "/therapy/acupuncture/"
         },
         {
           "label": "Trauma Therapy",
@@ -744,7 +1001,9 @@
         "Trauma-informed psychotherapy",
         "Relational psychotherapy"
       ],
-      "clinicians": ["lindsay-deiley"],
+      "clinicians": [
+        "lindsay-deiley"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -796,7 +1055,10 @@
         "Cognitive Behavioral Therapy (CBT)",
         "Person-centered therapy"
       ],
-      "clinicians": ["ginneene-barone", "virginia-corbett"],
+      "clinicians": [
+        "ginneene-barone",
+        "virginia-corbett"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -820,6 +1082,210 @@
           "path": "/therapy/"
         }
       ]
+    },
+    {
+      "slug": "acupuncture",
+      "ref": "TherapyAcupuncture",
+      "label": "Acupuncture",
+      "area": "Integrative Mind-Body Therapy",
+      "heading": "Acupuncture for body and mind.",
+      "subheading": "Licensed acupuncture in Sewickley, Pennsylvania",
+      "intro": "Trauma-informed acupuncture rooted in mind-body medicine, on its own or alongside psychotherapy.",
+      "tagline": "How you feel lives in the body, too.",
+      "paragraphs": [
+        "Our acupuncture explores the relationship between emotional experiences, physical symptoms and nervous system regulation. Care integrates Constitutional Five-Element Acupuncture, Kiiko Matsumoto Style acupuncture and somatic approaches, tailored to each person.",
+        "Training in the Tao of Trauma informs a gentle understanding of how stress, trauma and life experiences can shape the body.",
+        "Sessions offer a supportive space to understand your symptoms, connect more deeply with your body and cultivate a greater sense of balance and well-being."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Stress and nervous system regulation",
+        "Effects of trauma held in the body",
+        "Somatic awareness and embodiment",
+        "Emotional and physical well-being",
+        "Support alongside psychotherapy"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Whole-person care, ",
+      "howAccent": "one point at a time.",
+      "approaches": [
+        "Constitutional Five-Element Acupuncture",
+        "Kiiko Matsumoto Style Acupuncture",
+        "Somatic approaches",
+        "Tao of Trauma-informed care"
+      ],
+      "clinicians": [
+        "jamie-schlier"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Reflexology",
+          "path": "/therapy/reflexology/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you decide whether acupuncture is right for you.",
+        "note": "Call us to ask about rates and insurance coverage for acupuncture.",
+        "label": "Ask about acupuncture",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Ask about acupuncture",
+        "href": "intake"
+      },
+      "price": null,
+      "inPersonOnly": true
+    },
+    {
+      "slug": "reflexology",
+      "ref": "TherapyReflexology",
+      "label": "Reflexology",
+      "area": "Integrative Mind-Body Therapy",
+      "heading": "Rest, restore and reconnect.",
+      "subheading": "Reflexology in Sewickley, Pennsylvania",
+      "intro": "A gentle, hands-on practice that supports relaxation and helps you reconnect with your body.",
+      "tagline": "Gentle pressure, deep rest.",
+      "paragraphs": [
+        "Reflexology applies gentle pressure to specific points on the feet, hands and ears. Many people find it deeply relaxing.",
+        "At SoZo, reflexology is part of our Mind-Body Care, which addresses the ways stress and life experiences show up in the body and supports nervous system regulation, resilience and restoration.",
+        "You can book reflexology on its own or alongside therapy and our other wellness experiences."
+      ],
+      "helpsTitle": "Who it’s for",
+      "helpsWith": [
+        "Stress and tension",
+        "Feeling overwhelmed or depleted",
+        "Making time to rest",
+        "Support alongside psychotherapy"
+      ],
+      "howEyebrow": "What to expect",
+      "howTitle": "A quiet space ",
+      "howAccent": "to unwind.",
+      "approaches": [
+        "Book on its own or alongside therapy",
+        "A calm, private room",
+        "Questions before your visit? Just call us"
+      ],
+      "clinicians": [
+        "kelly-penz"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Acupuncture",
+          "path": "/therapy/acupuncture/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "Sound Baths",
+          "path": "/therapy/sound-bath-therapy/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find the experience that’s right for you.",
+        "note": "Call us to ask about session length and rates.",
+        "label": "Ask about reflexology",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Ask about reflexology",
+        "href": "intake"
+      },
+      "price": null,
+      "inPersonOnly": true
+    },
+    {
+      "slug": "sound-bath-therapy",
+      "ref": "TherapySoundBath",
+      "label": "Sound Bath Therapy",
+      "area": "The SoZo Reset Suites",
+      "heading": "Listen. Let go. Be present.",
+      "subheading": "Guided sound bath sessions in Sewickley, Pennsylvania",
+      "intro": "Experience the soothing tones and gentle vibrations of sound bowls in a guided, trauma-informed setting.",
+      "tagline": "An invitation to slow down.",
+      "paragraphs": [
+        "Experience the restorative qualities of sound through a gentle, guided somatic wellness session. This is an invitation to slow down, practice mindfulness and allow space for reflection and awareness.",
+        "Sessions are designed to encourage relaxation and a sense of calm. You don’t need to be in therapy with us to book."
+      ],
+      "helpsTitle": "Who it’s for",
+      "helpsWith": [
+        "Those seeking meditative rest",
+        "Present-moment awareness",
+        "Relaxation and a sense of calm",
+        "Anyone new to mindfulness"
+      ],
+      "howEyebrow": "Sessions and pricing",
+      "howTitle": "Tuesdays, ",
+      "howAccent": "private or in a group.",
+      "approaches": [
+        "Individual session: 30 minutes, private, Tuesdays at 10 a.m., $65",
+        "Group session: 30 minutes, Tuesdays at 4 p.m., $30 per person"
+      ],
+      "clinicians": [],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "The Somatic Sound Reset",
+          "path": "/reset-suites/sound/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Reflexology",
+          "path": "/therapy/reflexology/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Call to reserve your spot in a private or group sound bowl session.",
+        "note": "Online booking is coming soon. Pregnant, or living with a pacemaker, another implanted device or a seizure condition? Please call before you book.",
+        "label": "Schedule a Sound Bowl Session",
+        "href": "phone"
+      },
+      "heroCta": {
+        "label": "Schedule a Sound Bowl Session",
+        "href": "phone"
+      },
+      "crumbPath": "/reset-suites/",
+      "price": "$65",
+      "priceNote": "Individual 30-minute session; group sessions $30 per person.",
+      "inPersonOnly": true
     }
   ],
   "areas": [
@@ -844,8 +1310,12 @@
           "path": "/therapy/individual-therapy/"
         },
         {
+          "label": "Cognitive Behavioral Therapy (CBT)",
+          "path": "/therapy/cognitive-behavioral-therapy/"
+        },
+        {
           "label": "Psychiatric care & medication management",
-          "path": "/team/victoria-kunselman/"
+          "path": "/therapy/psychiatric-care/"
         }
       ]
     },
@@ -886,6 +1356,10 @@
         {
           "label": "Couples Intensives",
           "path": "/therapy/couples-intensives/"
+        },
+        {
+          "label": "Emotionally Focused Therapy (EFT)",
+          "path": "/therapy/emotionally-focused-therapy/"
         },
         {
           "label": "Family Therapy",
@@ -933,7 +1407,7 @@
         },
         {
           "label": "Psychiatric care & medication management",
-          "path": "/team/victoria-kunselman/"
+          "path": "/therapy/psychiatric-care/"
         }
       ]
     },
@@ -955,7 +1429,15 @@
         },
         {
           "label": "Acupuncture with Jamie Schlier",
-          "path": "/team/jamie-schlier/"
+          "path": "/therapy/acupuncture/"
+        },
+        {
+          "label": "Reflexology",
+          "path": "/therapy/reflexology/"
+        },
+        {
+          "label": "Sound Bath Therapy",
+          "path": "/therapy/sound-bath-therapy/"
         }
       ]
     }
@@ -978,6 +1460,9 @@
     },
     "jamie-schlier": {
       "cardCredentials": "LAc, Licensed Acupuncturist"
+    },
+    "kelly-penz": {
+      "cardCredentials": "Reflexology & Practice Manager"
     }
   },
   "bioLinks": {

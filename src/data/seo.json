@@ -148,6 +148,30 @@
     "/therapy/life-transitions/": {
       "title": "Life Transitions Counseling in Sewickley, PA | SoZo Wellness",
       "description": "Counseling for life transitions at SoZo Wellness Institute in Sewickley, PA: career changes, relationships, identity, parenthood and new seasons of life."
+    },
+    "/therapy/psychiatric-care/": {
+      "title": "Psychiatric Care & Medication Management, Sewickley PA | SoZo Wellness",
+      "description": "Psychiatric evaluation and medication management with a board-certified psychiatric nurse practitioner at SoZo Wellness Institute in Sewickley, PA."
+    },
+    "/therapy/acupuncture/": {
+      "title": "Acupuncture for Stress & Trauma in Sewickley, PA | SoZo Wellness",
+      "description": "Trauma-informed, mind-body acupuncture with a licensed acupuncturist at SoZo Wellness Institute in Sewickley, PA, on its own or alongside therapy."
+    },
+    "/therapy/reflexology/": {
+      "title": "Reflexology in Sewickley, PA | SoZo Wellness",
+      "description": "Reflexology at SoZo Wellness Institute in Sewickley, PA: gentle, hands-on mind-body care to support relaxation and nervous system regulation."
+    },
+    "/therapy/cognitive-behavioral-therapy/": {
+      "title": "Cognitive Behavioral Therapy (CBT) in Sewickley, PA | SoZo Wellness",
+      "description": "Cognitive Behavioral Therapy (CBT) at SoZo Wellness Institute in Sewickley, PA: practical, evidence-based skills for anxiety, depression, stress and life transitions."
+    },
+    "/therapy/emotionally-focused-therapy/": {
+      "title": "Emotionally Focused Therapy (EFT) in Sewickley, PA | SoZo Wellness",
+      "description": "Emotionally Focused Therapy (EFT) for couples and individuals at SoZo Wellness Institute in Sewickley, PA: rebuild trust and secure emotional connection."
+    },
+    "/therapy/sound-bath-therapy/": {
+      "title": "Sound Bath Therapy in Sewickley, PA | SoZo Wellness",
+      "description": "Guided, trauma-informed sound bowl sessions at SoZo Wellness Institute in Sewickley, PA. Private and group sessions on Tuesdays."
     }
   }
 }

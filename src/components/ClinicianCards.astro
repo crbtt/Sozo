@@ -18,10 +18,13 @@ const { slugs, layout } = Astro.props;
 
 const people = [...founders, ...team];
 const cards = slugs.map((slug) => {
-  const person = people.find((p) => 'slug' in p && p.slug === slug);
+  // A team member without a bio page (no 'slug' in team.json) is matched by name, e.g. "kelly-penz".
+  const nameSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const person = people.find((p) => ('slug' in p ? p.slug === slug : nameSlug(p.name) === slug));
   if (!person) throw new Error(`No team.json entry with slug "${slug}"`);
   const credentials = (clinicianCards as Record<string, { cardCredentials: string }>)[slug]?.cardCredentials;
-  return { slug, name: person.name, photo: person.photo, credentials };
+  const hasPage = 'slug' in person && 'bio' in person;
+  return { slug, name: person.name, photo: person.photo, credentials, hasPage };
 });
 // Specialty pages, as designed: up to four cards keep a capped row (three cards use a
 // narrower minimum so they stay in one row on tablets); five or more fill the width.
@@ -47,7 +50,7 @@ const gridStyle =
         />
         <div class="text">
           <h3 class="title">
-            <a href={url(`/team/${card.slug}/`)}>{card.name}</a>
+            {card.hasPage ? <a href={url(`/team/${card.slug}/`)}>{card.name}</a> : card.name}
           </h3>
           <p>{card.credentials}</p>
         </div>

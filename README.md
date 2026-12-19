@@ -49,6 +49,12 @@ SITE_BASE=/Sozo npm run test:links
 SITE_BASE=/Sozo npx playwright test
 ```
 
+Before the first visual run, and whenever a file in `design-source/` changes, render the design references on your own machine. Only some references are committed, and text anti-aliasing differs between machines, so without this step the visual tests fail with `ENOENT` or with differences that aren't real:
+
+```bash
+npm run refs
+```
+
 ## Project map
 
 ```

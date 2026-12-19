@@ -4,17 +4,19 @@
 //   secondary  teal outline (light backgrounds)
 //   light      aqua fill, ink text (dark backgrounds)
 //   ghost      white outline (dark backgrounds)
+// `narrow` uses 26px side padding instead of 28px (Reset Suites hub pricing and booking band).
 import { url } from '../lib/url';
 
 interface Props {
   href: string;
   variant?: 'primary' | 'secondary' | 'light' | 'ghost';
+  narrow?: boolean;
   class?: string;
 }
-const { href, variant = 'primary', class: className } = Astro.props;
+const { href, variant = 'primary', narrow = false, class: className } = Astro.props;
 ---
 
-<a href={url(href)} class:list={['button', variant, className]}>
+<a href={url(href)} class:list={['button', variant, { narrow }, className]}>
   <slot />
 </a>
 
@@ -31,6 +33,9 @@ const { href, variant = 'primary', class: className } = Astro.props;
     text-decoration: none;
     font-size: var(--text-17);
     font-weight: var(--weight-semibold);
+  }
+  .narrow {
+    padding-inline: var(--space-26);
   }
   .secondary {
     background: transparent;

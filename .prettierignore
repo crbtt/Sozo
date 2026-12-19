@@ -6,3 +6,4 @@ tests/design-refs
 package-lock.json
 docs/claude-code-prompt.md
 docs/GITHUB-PAGES-PLAN.md
+.wrangler

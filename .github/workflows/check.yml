@@ -31,6 +31,12 @@ jobs:
         run: npm run build && npm run test:links
         env:
           SITE_BASE: /
+      # Redirects only apply at /, where the live site runs.
+      - name: Redirects, security headers and CSP at /
+        run: npx playwright test --trace off tests/hosting.spec.ts
+        env:
+          CI: 'true'
+          SITE_BASE: /
 
       - name: Build at /Sozo/
         run: npm run build

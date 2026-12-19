@@ -31,7 +31,7 @@ Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 - **Preview server:** `astro preview` detaches itself in the cloud build environment, so tests use `scripts/serve.mjs`, a tiny dependency-free static server that mimics a static host (base path, trailing-slash redirects, `404.html`).
 - **Sitemap** is a 20-line endpoint (`src/pages/sitemap.xml.ts`) rather than `@astrojs/sitemap`, so it can always use the canonical domain and leave out the style guide and 404 without another dependency.
 - **robots.txt** only takes effect at a domain root, so on the `/Sozo/` preview `noindex` is what hides the pages.
-- **Client portal link** (`clientPortalUrl` in `src/config.ts`) is a placeholder until the provider's login URL is known.
+- **Client portal link** (`clientPortalUrl` in `src/config.ts`) is the practice's TherapyNotes portal; the old `/client-login` address redirects there.
 
 ## Lighthouse (mobile, `/Sozo` preview build, served locally)
 
@@ -43,7 +43,11 @@ Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 
 SEO is 66 only because of the deliberate pre-launch `noindex`. Built with `PRE_LAUNCH=false`, SEO is 100 on all three.
 
-## Ideas noted, not built
+## Hosting decisions (December 2026)
 
-- Hash-based CSP: Astro inlines the menu and video scripts; a host that supports hashes could drop `'unsafe-inline'` from `script-src` (see `docs/DEPLOY.md`).
-- Generating the final host's redirect file from `src/data/redirects.json` once the host is chosen.
+- **Host: Cloudflare, Workers with static assets** (free plan), which Cloudflare now recommends over Pages for new static sites. The domain stays registered at Squarespace; only its nameservers move. See `docs/DEPLOY.md`.
+- **Canonical address is `https://www.sozowellness.institute`**, matching the old Squarespace site and what search engines already have; the bare domain 301s to www (a Cloudflare Redirect Rule, not code).
+- **Redirects cover the whole old site:** all 35 pages in the Squarespace sitemap map to their closest new page. Pages with no new equivalent go to the matching hub or section (`/therapy/`, `/#team`, `/reset-suites/#menu`). The mapping awaits the owner's review.
+- **`_redirects` and `_headers` are generated** by `integrations/host-files.mjs` after each build (Astro skips `_` files in `src/pages/`, and the CSP hashes need the built HTML). The build fails on a redirect to a missing page or anchor.
+- **Hash-based CSP:** `script-src` lists the SHA-256 of each inline script (two, site-wide) instead of `'unsafe-inline'`. `style-src` keeps `'unsafe-inline'` for `style` attributes and Astro's inline `<style>`.
+- **Verified against Cloudflare's runtime** with `wrangler dev` (redirects, trailing slashes, 404, headers, menu and videos under the CSP). The test server mimics the same rules so CI covers them.

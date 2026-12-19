@@ -2,7 +2,8 @@
 
 Static site for soZo Wellness Institute (Sewickley, PA), built with [Astro](https://astro.build) from the approved designs in `design-source/`. Plain CSS, no client-side framework, and almost no JavaScript (the mobile menu and the homepage videos only).
 
-- **Preview:** <https://crbtt.github.io/Sozo/> (GitHub Pages, temporary). See [docs/DEPLOY.md](docs/DEPLOY.md).
+- **Preview:** <https://crbtt.github.io/Sozo/> (GitHub Pages, temporary).
+- **Live site:** <https://www.sozowellness.institute> on Cloudflare, from launch day. See [docs/DEPLOY.md](docs/DEPLOY.md).
 - **Style guide:** `/styleguide/` on any build (not linked from the site, not indexed).
 
 ## Setup
@@ -53,6 +54,8 @@ SITE_BASE=/Sozo npx playwright test
 
 ```
 astro.config.mjs        site/base from SITE_URL/SITE_BASE, PRE_LAUNCH, self-hosted fonts
+integrations/host-files.mjs   writes dist/_redirects (from src/data/redirects.json) and dist/_headers (security headers, CSP hashes)
+wrangler.jsonc          Cloudflare hosting settings (serve dist/, trailing slashes, 404 page)
 src/config.ts           phone, email, address, booking URL, form and portal links, canonical domain
 src/data/*.json         all changing content (team, labs, programs, suites, journeys, FAQs, topics, redirects)
 src/styles/tokens.css   design tokens (colors, type, spacing, shapes)
@@ -62,7 +65,7 @@ src/layouts/BaseLayout.astro   <head>, SEO tags, skip link, header, footer
 src/pages/              one file per page; [slug].astro files generate Lab, Suite and topic pages
 src/assets/             photos (optimized by astro:assets at build time)
 public/                 files served as-is (videos, favicon)
-scripts/                design-reference renderer, link checker, test server
+scripts/                design-reference renderer, link checker, test server (applies _redirects and _headers like Cloudflare)
 tests/                  Playwright tests and the design references
 design-source/          the approved designs (source of truth, not part of the build)
 ```

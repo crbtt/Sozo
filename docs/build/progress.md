@@ -12,7 +12,7 @@ Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 - `npm run format:check`: clean
 - `npm run test:links`: no broken links, anchors or assets, nothing outside the base path
 - `npx playwright test`: axe (390px and 1360px, every page), keyboard, mobile menu, video and reduced motion, privacy (no third-party requests), `noindex` and crisis notice on every page, no horizontal overflow at 390/768/1024/1140/1141/1440
-- `npm run test:visual`, 1360px against `tests/design-refs/`: all 13 designed pages at most 0.11% pixel difference with identical heights. The homepage's 0.11% is the added video pause button; Reset Suites hub 0.01%; every other page 0.00%.
+- `npm run test:visual`, 1360px against `tests/design-refs/`: all 13 designed pages at most 0.11% pixel difference with identical heights. The homepage's 0.11% was the video pause button, since removed; Reset Suites hub 0.01%; every other page 0.00%.
 
 ## Decisions
 
@@ -25,7 +25,7 @@ Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 - **Per-page variation kept as data:** the Grounding Suite's closing band is lavender (`#E9E6F0`) where other suites use sage (`#E6EDE8`); Lab pages say "Signature program" (one) vs "Signature programs" (several); the Sound Suite has the Sound Bath instead of "Make it a journey". All kept as designed.
 - **Topic pages** (`/therapy/*/`, not designed): built from the Lab/Suite components. The h1 is the homepage's label for the topic; the hero line under it is the live page's heading. The "What we can work on together" list holds only the approaches each page's own copy names, word for word. "Ways to begin" reuses the homepage's three service descriptions; the closing band reuses "What if feeling better begins today?". Hero photos reuse homepage photos. No `[CONTENT NEEDED]` placeholders were needed.
 - **Live-copy wording kept as written** (owner to decide): "disregulated" (depression page), "Sozo" and "both/either" (trauma page). The trauma page also says clients "often experience a reduction in anxiety…", an outcome claim worth a second look.
-- **Video pause buttons** (not in the design) are added to each background video, as WCAG 2.2.2 requires for motion over five seconds. Videos don't play under reduced motion.
+- **No video pause buttons:** the owner asked for no buttons on the background videos (WCAG 2.2.2 suggests one for motion over five seconds). Videos don't play under reduced motion.
 - **Fonts are committed** (`src/assets/fonts/`, with their OFL licenses) and served through Astro's local font provider. Astro's Google provider downloads files without the `prep` table that Google's browser-served files have; on machines that hint fonts (the GitHub runner, many Linux and Android setups) that made all text draw about 3–5% wider than the design, which failed every visual comparison in CI. The committed files are byte-identical to what Google serves browsers.
 - **Visual tests in CI:** even with identical fonts, the GitHub runner anti-aliases text slightly differently from the build container (about 1% of pixels), and on the Sound suite page one line wraps differently in both the design and the build. `check.yml` therefore redraws the design references on the runner (`npm run refs`) before comparing, so both sides come from the same machine. The committed references are for local runs.
 - **Preview server:** `astro preview` detaches itself in the cloud build environment, so tests use `scripts/serve.mjs`, a tiny dependency-free static server that mimics a static host (base path, trailing-slash redirects, `404.html`).

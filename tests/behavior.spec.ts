@@ -1,4 +1,4 @@
-// Behavior: mobile menu, hero video pause control, reduced motion, privacy and layout at key widths.
+// Behavior: mobile menu, hero video, reduced motion, privacy and layout at key widths.
 import { test, expect } from '@playwright/test';
 import { allPages } from './pages';
 
@@ -44,16 +44,11 @@ test.describe('mobile menu', () => {
 });
 
 test.describe('hero video', () => {
-  test('plays muted and can be paused and resumed', async ({ page }) => {
+  test('plays muted, with no buttons over the videos', async ({ page }) => {
     await page.goto('');
     const video = page.locator('[data-bg-video] video').first();
-    const button = page.getByRole('button', { name: /(pause|play) video \(stacking stones\)/i });
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.muted)).toBe(true);
-    await button.click();
-    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-    await expect(button).toHaveAccessibleName(/^play/i);
-    await button.click();
-    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
+    await expect(page.locator('[data-bg-video] button')).toHaveCount(0);
   });
 
   test('does not autoplay with reduced motion', async ({ page }) => {
@@ -119,17 +114,6 @@ test.describe('keyboard', () => {
       await expect(page.locator('main')).toBeFocused();
     });
   }
-
-  test('hero video pause button is reachable by Tab and works with Enter', async ({ page }) => {
-    await page.goto('');
-    const button = page.getByRole('button', { name: /video \(stacking stones\)/i });
-    for (let i = 0; i < 20 && !(await button.evaluate((b) => b === document.activeElement)); i++) {
-      await page.keyboard.press('Tab');
-    }
-    await expect(button).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(button).toHaveAccessibleName(/^play/i);
-  });
 
   test('every focusable element shows a visible outline', async ({ page }) => {
     await page.goto('relationship-lab/partnership/');

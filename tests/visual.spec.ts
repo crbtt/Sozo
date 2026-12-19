@@ -6,8 +6,7 @@
 //   absorbs sub-pixel text rendering differences.
 // - Up to MAX_DIFF_RATIO (1%) of pixels may differ. Photos are re-encoded to
 //   AVIF/WebP by the build and fonts are self-hosted rather than loaded from Google,
-//   so image noise and glyph edges can differ slightly; the homepage also has a
-//   pause button the design doesn't show (~0.1%). When this was written every page
+//   so image noise and glyph edges can differ slightly. When this was written every page
 //   was at or below 0.11%. A real layout change (a missing line, a wrong size, a
 //   moved section) shifts everything below it and goes far past 1%.
 // - Page height may differ by up to MAX_HEIGHT_DELTA px (all pages matched exactly).

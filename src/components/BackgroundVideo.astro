@@ -2,7 +2,7 @@
 // A decorative looping video over its poster photo, filling its parent.
 // - Plays muted and inline, without controls (as designed), once the script allows it.
 // - prefers-reduced-motion: reduce -> poster only, no autoplay; reacts if the setting changes.
-// - A visible Pause/Play button (WCAG 2.2.2). It appears only when JavaScript runs.
+// - No buttons or controls: the owner asked for none.
 // - preload="none": nothing downloads until the video is allowed to play and is near the viewport.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -16,10 +16,8 @@ interface Props {
   position?: string;
   /** The page's first visible image: load the poster eagerly with high priority. */
   priority?: boolean;
-  /** Names the video in the button's accessible name: "Pause video (stacking stones)". */
-  label: string;
 }
-const { video, poster, alt, position = '50% 50%', priority = false, label } = Astro.props;
+const { video, poster, alt, position = '50% 50%', priority = false } = Astro.props;
 ---
 
 <div class="bg-video" data-bg-video style={`--position: ${position}`}>
@@ -34,9 +32,6 @@ const { video, poster, alt, position = '50% 50%', priority = false, label } = As
     class="media"
   />
   <video class="media" src={url(video)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-  <button type="button" class="toggle" hidden data-label={label}>
-    Pause video
-  </button>
 </div>
 
 <script>
@@ -44,38 +39,19 @@ const { video, poster, alt, position = '50% 50%', priority = false, label } = As
 
   for (const wrapper of document.querySelectorAll<HTMLElement>('[data-bg-video]')) {
     const video = wrapper.querySelector('video')!;
-    const button = wrapper.querySelector('button')!;
-    const name = button.dataset.label ?? 'video';
-    let userPaused = false;
     let inView = false;
 
     const render = () => {
-      const playing = !video.paused;
-      button.textContent = playing ? 'Pause video' : 'Play video';
-      button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} video (${name})`);
-      wrapper.toggleAttribute('data-playing', playing);
+      wrapper.toggleAttribute('data-playing', !video.paused);
     };
     const sync = () => {
-      if (!motion.matches && !userPaused && inView) video.play().catch(() => {});
+      if (!motion.matches && inView) video.play().catch(() => {});
       else video.pause();
     };
 
     video.addEventListener('play', render);
     video.addEventListener('pause', render);
-    button.addEventListener('click', () => {
-      if (video.paused) {
-        userPaused = false;
-        inView = true;
-        video.play().catch(() => {});
-      } else {
-        userPaused = true;
-        video.pause();
-      }
-    });
-    motion.addEventListener('change', () => {
-      userPaused = false;
-      sync();
-    });
+    motion.addEventListener('change', sync);
     new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
@@ -84,7 +60,6 @@ const { video, poster, alt, position = '50% 50%', priority = false, label } = As
       { rootMargin: '200px' },
     ).observe(wrapper);
 
-    button.hidden = false;
     render();
   }
 </script>
@@ -108,22 +83,5 @@ const { video, poster, alt, position = '50% 50%', priority = false, label } = As
   }
   [data-playing] video {
     opacity: 1;
-  }
-  .toggle {
-    position: absolute;
-    right: var(--space-16);
-    bottom: var(--space-16);
-    min-height: var(--target);
-    padding: var(--space-8) var(--space-16);
-    border: 1.5px solid var(--color-white);
-    background: var(--color-ink);
-    color: var(--color-white);
-    font: inherit;
-    font-size: var(--text-16);
-    font-weight: var(--weight-semibold);
-    cursor: pointer;
-  }
-  .toggle:focus-visible {
-    outline-color: var(--color-aqua);
   }
 </style>

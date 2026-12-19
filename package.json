@@ -15,7 +15,8 @@
     "test": "playwright test --trace off --grep-invert \"matches its design\"",
     "test:visual": "playwright test --trace off tests/visual.spec.ts",
     "test:links": "node scripts/test-links.mjs",
-    "refs": "node scripts/render-design-refs.mjs"
+    "refs": "node scripts/render-design-refs.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

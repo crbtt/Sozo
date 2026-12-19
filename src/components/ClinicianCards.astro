@@ -38,25 +38,21 @@ const gridStyle =
 ---
 
 <ul class:list={['cards', layout]} style={gridStyle}>
-  {
-    cards.map((card) => (
-      <li>
-        <Image
-          src={portrait(card.photo)}
-          alt={`Portrait of ${card.name}`}
-          widths={[240, 360, 600]}
-          sizes="(max-width: 560px) 50vw, 300px"
-          class="photo"
-        />
-        <div class="text">
-          <h3 class="title">
-            {card.hasPage ? <a href={url(`/team/${card.slug}/`)}>{card.name}</a> : card.name}
-          </h3>
-          <p>{card.credentials}</p>
-        </div>
-      </li>
-    ))
-  }
+  {cards.map((card) => (
+    <li>
+      <Image
+        src={portrait(card.photo)}
+        alt={`Portrait of ${card.name}`}
+        widths={[240, 360, 600]}
+        sizes="(max-width: 560px) 50vw, 300px"
+        class="photo"
+      />
+      <div class="text">
+        <h3 class="title">{card.hasPage ? <a href={url(`/team/${card.slug}/`)}>{card.name}</a> : card.name}</h3>
+        <p>{card.credentials}</p>
+      </div>
+    </li>
+  ))}
 </ul>
 
 <style>

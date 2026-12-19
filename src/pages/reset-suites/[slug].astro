@@ -3,6 +3,8 @@
 // Designs: design-source/pages/Suite*.dc.html
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { service } from '../../lib/schema';
+import pricing from '../../data/pricing.json';
 import SplitHero from '../../components/SplitHero.astro';
 import Button from '../../components/Button.astro';
 import BookingNote from '../../components/BookingNote.astro';
@@ -29,6 +31,16 @@ const whole = suite.heroFit === 'whole';
   description={`${suite.name} (${suite.room}) at the SoZo Reset Suites in Sewickley, PA. ${suite.description}`}
   path={`/reset-suites/${suite.slug}/`}
   headerCta="book"
+  schema={[
+    service({
+      name: suite.name,
+      serviceType: 'Somatic wellness experience',
+      path: `/reset-suites/${suite.slug}/`,
+      description: suite.description,
+      price: pricing.individual.price,
+      priceNote: pricing.individual.length,
+    }),
+  ]}
 >
   <SplitHero tone="dark" media={whole ? 'whole' : 'photo'} mediaHeight="clamp(340px, 42vw, 600px)">
     <a href={url('/reset-suites/')} class="crumb hub-link">

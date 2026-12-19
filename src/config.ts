@@ -16,6 +16,11 @@ export const config = {
     'https://docs.google.com/forms/d/e/1FAIpQLSeEMS2ufzmc4rc9c2h3apFbCn2vX39_0n_FJlcvLdI_xYJkag/viewform?usp=header',
   /** Placeholder: /client-login lives on the current site only. Replace with the portal provider's URL. */
   clientPortalUrl: 'https://sozowellness.institute/client-login',
+  /** Insurance plans named on the Therapy pages and in the FAQ. */
+  insurancePlans:
+    'Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan',
+  /** Self-pay rate for a therapy session. */
+  selfPayRate: '$200',
   instagramUrl: 'https://instagram.com/sozowellnessinstitute/',
   phone: { display: '(412) 213-8195', href: 'tel:+14122138195', e164: '+14122138195' },
   email: 'sozowellnessinstitute@gmail.com',

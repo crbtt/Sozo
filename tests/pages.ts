@@ -7,7 +7,7 @@ export const designedPages = [
   { path: 'relationship-lab/family/', ref: 'LabFamily' },
   { path: 'relationship-lab/parenting/', ref: 'LabParenting' },
   { path: 'relationship-lab/leadership/', ref: 'LabLeadership' },
-  { path: 'relationship-lab/connection/', ref: 'LabConnection' },
+  { path: 'relationship-lab/academy/', ref: 'LabConnection' },
   { path: 'reset-suites/', ref: 'ResetSuites' },
   { path: 'reset-suites/energy/', ref: 'SuiteEnergy' },
   { path: 'reset-suites/grounding/', ref: 'SuiteGrounding' },

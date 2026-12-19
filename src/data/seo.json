@@ -2,79 +2,79 @@
   "_comment": "Search titles and descriptions, by page path. Copied from each design file's <title> and <meta name=\"description\"> in design-source/pages/. BaseLayout uses the title as-is (no site name added) when a page's path is listed here.",
   "pages": {
     "/": {
-      "title": "Psychotherapy & Integrative Wellness in Sewickley, PA | SoZo",
+      "title": "Psychotherapy & Integrative Wellness in Sewickley, PA | SoZo Wellness",
       "description": "SoZo Wellness Institute offers therapy, psychiatric care, couples and family counseling, and mind-body wellness in Sewickley, PA, serving Wexford and Cranberry."
     },
     "/relationship-lab/": {
-      "title": "Couples, Family & Relationship Therapy, Sewickley PA | SoZo",
+      "title": "Couples, Family & Relationship Therapy, Sewickley PA | SoZo Wellness",
       "description": "The SoZo Relationship Lab® in Sewickley, PA: couples, premarital, family and parenting therapy, signature programs, intensives and workshops."
     },
     "/relationship-lab/partnership/": {
-      "title": "Couples & Premarital Counseling in Sewickley, PA | SoZo",
+      "title": "Couples & Premarital Counseling in Sewickley, PA | SoZo Wellness",
       "description": "Couples and premarital counseling and intensives in Sewickley, PA. The Partnership Lab helps couples communicate, reconnect and build a strong foundation."
     },
     "/relationship-lab/reconnection/": {
-      "title": "Parent & Adult Child Counseling in Sewickley, PA | SoZo",
+      "title": "Parent & Adult Child Counseling in Sewickley, PA | SoZo Wellness",
       "description": "The Reconnection Lab at SoZo in Sewickley, PA, helps parents and adult children rediscover one another beyond the patterns of the past."
     },
     "/relationship-lab/family/": {
-      "title": "Family Therapy & Intensives in Sewickley, PA | SoZo",
+      "title": "Family Therapy & Intensives in Sewickley, PA | SoZo Wellness",
       "description": "Family and extended family therapy and intensives at SoZo Wellness Institute in Sewickley, PA. Explore your family’s story and move forward together."
     },
     "/relationship-lab/parenting/": {
-      "title": "Parenting & Co-Parenting Support in Sewickley, PA | SoZo",
+      "title": "Parenting & Co-Parenting Support in Sewickley, PA | SoZo Wellness",
       "description": "Parenting and co-parenting support at SoZo in Sewickley, PA: practical tools for raising emotionally resilient children, together or apart."
     },
     "/relationship-lab/leadership/": {
-      "title": "Leadership & Family Business Consulting, Sewickley PA | SoZo",
+      "title": "Leadership & Family Business Consulting, Sewickley PA | SoZo Wellness",
       "description": "Leadership development, workplace wellness and family business consulting from The Leadership Lab at SoZo Wellness Institute in Sewickley, PA."
     },
-    "/relationship-lab/connection/": {
-      "title": "Relationship Workshops & Intensives, Sewickley PA | SoZo",
+    "/relationship-lab/academy/": {
+      "title": "Relationship Workshops & Intensives, Sewickley PA | SoZo Wellness",
       "description": "SoZo Relationship Academy in Sewickley, PA: relationship skills, workshops and intensives to help you build meaningful connection."
     },
     "/reset-suites/": {
-      "title": "Reset Suites: Somatic Wellness in Sewickley, PA | SoZo",
+      "title": "Reset Suites: Somatic Wellness in Sewickley, PA | SoZo Wellness",
       "description": "Book a Reset Suite at SoZo in Sewickley, PA: immersive sensory rooms with red light, salt, PEMF, sound and rest to support nervous system balance."
     },
     "/reset-suites/energy/": {
-      "title": "Energy Reset: Red Light & Salt Room, Sewickley PA | SoZo",
+      "title": "Energy Reset: Red Light & Salt Room, Sewickley PA | SoZo Wellness",
       "description": "The Energy Reset at SoZo in Sewickley, PA: red light, a calming salt environment and an optional aromatic sensory experience."
     },
     "/reset-suites/grounding/": {
-      "title": "Grounding Reset: PEMF & Zero-Gravity Rest, Sewickley | SoZo",
+      "title": "Grounding Reset: PEMF & Zero-Gravity Rest, Sewickley | SoZo Wellness",
       "description": "The Grounding Reset at SoZo in Sewickley, PA: PEMF mats, zero-gravity lounges and restorative stillness."
     },
     "/reset-suites/vagus/": {
-      "title": "Vagus Reset: Zero-Gravity Massage Chair, Sewickley | SoZo",
+      "title": "Vagus Reset: Zero-Gravity Massage Chair, Sewickley | SoZo Wellness",
       "description": "The Vagus Reset at SoZo in Sewickley, PA: a zero-gravity massage chair with optional supplemental oxygen for restorative rest."
     },
     "/reset-suites/sound/": {
-      "title": "Somatic Sound Reset & Sound Baths, Sewickley PA | SoZo",
+      "title": "Somatic Sound Reset & Sound Baths, Sewickley PA | SoZo Wellness",
       "description": "The Somatic Sound Reset and guided sound bowl sessions at SoZo in Sewickley, PA: soothing audio, gentle vibration and low, ambient light."
     },
     "/team/virginia-corbett/": {
-      "title": "Virginia Corbett, LPC | Couples & Family Therapist, Sewickley PA",
+      "title": "Virginia Corbett, LPC | Couples & Family Therapist, Sewickley PA | SoZo Wellness",
       "description": "Virginia Corbett, LPC, BCC, co-founder of SoZo, offers couples, marriage, family and women’s therapy in Sewickley, PA."
     },
     "/team/anna-edwards/": {
-      "title": "Anna Edwards, LPC | Anxiety & Trauma Therapist, Sewickley PA",
+      "title": "Anna Edwards, LPC | Anxiety & Trauma Therapist, Sewickley PA | SoZo Wellness",
       "description": "Anna Edwards, LPC, co-founder of SoZo, offers neuroscience-informed therapy for anxiety, stress and trauma in Sewickley, PA."
     },
     "/team/ginneene-barone/": {
-      "title": "Ginneene Barone, LPC | Christian Counselor in Sewickley, PA",
+      "title": "Ginneene Barone, LPC | Christian Counselor in Sewickley, PA | SoZo Wellness",
       "description": "Ginneene Barone, MA, LPC, offers personal growth, faith-informed and Christ-centered counseling at SoZo Wellness Institute in Sewickley, PA."
     },
     "/team/lindsay-deiley/": {
-      "title": "Lindsay Deiley, LPC | Trauma & Somatic Therapist, Sewickley PA",
+      "title": "Lindsay Deiley, LPC | Trauma & Somatic Therapist, Sewickley PA | SoZo Wellness",
       "description": "Lindsay Deiley, MA, LPC, LMHC, offers women’s mental health, trauma, IFS and somatic therapy at SoZo Wellness Institute in Sewickley, PA."
     },
     "/team/victoria-kunselman/": {
-      "title": "Victoria Kunselman, PMHNP | Psychiatric Care in Sewickley, PA",
+      "title": "Victoria Kunselman, PMHNP | Psychiatric Care in Sewickley, PA | SoZo Wellness",
       "description": "Victoria Kunselman, DNP, CRNP, PMHNP-BC, offers psychiatric evaluation and medication management at SoZo Wellness Institute in Sewickley, PA."
     },
     "/team/jamie-schlier/": {
-      "title": "Jamie Schlier, LAc | Acupuncturist in Sewickley, PA",
+      "title": "Jamie Schlier, LAc | Acupuncturist in Sewickley, PA | SoZo Wellness",
       "description": "Jamie Schlier, LAc, offers trauma-informed, mind-body acupuncture at SoZo Wellness Institute in Sewickley, PA."
     },
     "/therapy/": {
@@ -94,11 +94,11 @@
       "description": "Depression counseling and psychiatric care at SoZo Wellness Institute in Sewickley, PA. Therapy and medication management under one roof."
     },
     "/therapy/trauma/": {
-      "title": "Trauma Therapy in Sewickley & Pittsburgh, PA | SoZo",
+      "title": "Trauma Therapy in Sewickley & Pittsburgh, PA | SoZo Wellness",
       "description": "Trauma-informed therapy at SoZo Wellness Institute in Sewickley, near Pittsburgh: complex trauma, childhood trauma, IFS and somatic approaches."
     },
     "/therapy/adhd/": {
-      "title": "Adult ADHD Care in Sewickley & Pittsburgh, PA | SoZo",
+      "title": "Adult ADHD Care in Sewickley & Pittsburgh, PA | SoZo Wellness",
       "description": "Adult ADHD support at SoZo Wellness Institute in Sewickley, near Pittsburgh: psychiatric evaluation, medication management and skills for overwhelm."
     },
     "/therapy/couples-counseling/": {
@@ -110,11 +110,11 @@
       "description": "Marriage counseling at SoZo Wellness Institute in Sewickley, PA. Strengthen your marriage, repair connection and navigate change together."
     },
     "/therapy/premarital-counseling/": {
-      "title": "Premarital Counseling in Sewickley & Pittsburgh | SoZo",
+      "title": "Premarital Counseling in Sewickley & Pittsburgh | SoZo Wellness",
       "description": "Premarital counseling near Pittsburgh, in Sewickley, PA. Build a thoughtful foundation with SoZo’s Before We Say I Do program."
     },
     "/therapy/couples-intensives/": {
-      "title": "Marriage & Couples Intensives near Pittsburgh | SoZo",
+      "title": "Marriage & Couples Intensives near Pittsburgh | SoZo Wellness",
       "description": "Couples and marriage counseling intensives at SoZo Wellness Institute in Sewickley, near Pittsburgh. Dedicated time to focus deeply on your relationship."
     },
     "/therapy/family-therapy/": {
@@ -126,15 +126,15 @@
       "description": "Grief and loss counseling at SoZo Wellness Institute in Sewickley, PA: support after a death, a life change or the loss of a future you imagined."
     },
     "/therapy/womens-mental-health/": {
-      "title": "Women’s Therapist in Sewickley & Pittsburgh, PA | SoZo",
+      "title": "Women’s Therapist in Sewickley & Pittsburgh, PA | SoZo Wellness",
       "description": "Women’s mental health therapy near Pittsburgh: motherhood transitions, postpartum, trauma and emotional wellness across the lifespan at SoZo, Sewickley."
     },
     "/therapy/somatic-therapy/": {
-      "title": "Somatic Therapy in Sewickley & Pittsburgh, PA | SoZo",
+      "title": "Somatic Therapy in Sewickley & Pittsburgh, PA | SoZo Wellness",
       "description": "Somatic therapy and nervous system regulation near Pittsburgh at SoZo Wellness Institute, Sewickley: therapy, acupuncture and the Reset Suites."
     },
     "/therapy/ifs-therapy/": {
-      "title": "IFS Therapist in Sewickley & Pittsburgh, PA | SoZo",
+      "title": "IFS Therapist in Sewickley & Pittsburgh, PA | SoZo Wellness",
       "description": "Internal Family Systems (IFS) therapy near Pittsburgh at SoZo Wellness Institute in Sewickley, PA, for trauma, anxiety and self-understanding."
     },
     "/therapy/christian-counseling/": {
@@ -142,11 +142,11 @@
       "description": "Christian counseling at SoZo Wellness Institute in Sewickley, PA. Christ-centered and spiritually integrated therapy, offered when you want it."
     },
     "/therapy/emotional-overwhelm/": {
-      "title": "Emotional Overwhelm Therapy in Sewickley, PA | SoZo",
+      "title": "Emotional Overwhelm Therapy in Sewickley, PA | SoZo Wellness",
       "description": "Support for emotional overwhelm, stress and burnout at SoZo Wellness Institute in Sewickley, PA, with therapy and mind-body care."
     },
     "/therapy/life-transitions/": {
-      "title": "Life Transitions Counseling in Sewickley, PA | SoZo",
+      "title": "Life Transitions Counseling in Sewickley, PA | SoZo Wellness",
       "description": "Counseling for life transitions at SoZo Wellness Institute in Sewickley, PA: career changes, relationships, identity, parenthood and new seasons of life."
     }
   }

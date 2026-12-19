@@ -2,6 +2,7 @@
 // One Relationship Lab page per entry in src/data/labs.json.
 // Designs: design-source/pages/Lab*.dc.html (all six share this layout).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { service } from '../../lib/schema';
 import SplitHero from '../../components/SplitHero.astro';
 import { Image } from 'astro:assets';
 import Button from '../../components/Button.astro';
@@ -28,6 +29,14 @@ const { lab } = Astro.props;
   description={`${lab.focusArea} at the SoZo Relationship Lab® in Sewickley, PA. ${lab.intro}`}
   path={`/relationship-lab/${lab.slug}/`}
   headerCta="consultation"
+  schema={[
+    service({
+      name: lab.name,
+      serviceType: lab.focusArea,
+      path: `/relationship-lab/${lab.slug}/`,
+      description: lab.intro,
+    }),
+  ]}
 >
   <SplitHero tone="dark" media={lab.heroFit === 'whole' ? 'whole' : 'photo'}>
     <a href={url('/relationship-lab/')} class="crumb">

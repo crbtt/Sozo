@@ -10,6 +10,7 @@ import { pages } from '../../data/specialties.json';
 import { topics } from '../../data/topic-pages.json';
 import { config } from '../../config';
 import { url } from '../../lib/url';
+import { service } from '../../lib/schema';
 
 export function getStaticPaths() {
   return pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
@@ -29,9 +30,25 @@ const topic = page.topic ? topics.find((t) => t.slug === page.topic) : undefined
 if (page.topic && !topic) throw new Error(`No topic "${page.topic}" in topic-pages.json`);
 // Fallback only: the search description normally comes from src/data/seo.json.
 const description = topic ? topic.body[0].slice(0, 150) : (page.intro ?? page.subheading);
+const coverageNote =
+  `We accept ${config.insurancePlans}. Self-pay is ${config.selfPayRate} per session. ` +
+  'Sessions are available in person in Sewickley or by telehealth.';
 ---
 
-<BaseLayout title={page.label} description={description} path={`/therapy/${page.slug}/`}>
+<BaseLayout
+  title={page.label}
+  description={description}
+  path={`/therapy/${page.slug}/`}
+  schema={[
+    service({
+      name: page.label,
+      path: `/therapy/${page.slug}/`,
+      description: `${page.subheading}. In person in Sewickley or by telehealth.`,
+      price: config.selfPayRate,
+      priceNote: 'Self-pay rate per session. Most major health insurance plans accepted.',
+    }),
+  ]}
+>
   <section class="hero on-dark">
     <div class="wrap hero-inner">
       <a href={url('/therapy/')} class="crumb">{page.crumb ?? page.area}</a>
@@ -133,6 +150,7 @@ const description = topic ? topic.body[0].slice(0, 150) : (page.intro ?? page.su
   <CtaBand
     title="What if feeling better begins today?"
     text="Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances."
+    note={coverageNote}
     tint="lavender"
   >
     <Button href={config.intakeFormUrl}>Begin your journey</Button>

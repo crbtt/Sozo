@@ -14,6 +14,7 @@ import { portrait } from '../../lib/images';
 import { url } from '../../lib/url';
 
 const bars = ['sage', 'lavender', 'aqua'];
+const { insurancePlans, selfPayRate } = config;
 ---
 
 <BaseLayout
@@ -29,6 +30,10 @@ const bars = ['sage', 'lavender', 'aqua'];
       <p class="intro">
         Explore our areas of care and discover the support that’s right for you. We serve Sewickley, Wexford and
         Cranberry, and take most major health insurances.
+      </p>
+      <p class="coverage">
+        Insurance plans we accept include {insurancePlans}. Self-pay is {selfPayRate} per session. Sessions are
+        available in person or by telehealth.
       </p>
       <div class="actions">
         <Button href={config.intakeFormUrl} variant="light">Find your therapist</Button>
@@ -156,6 +161,13 @@ const bars = ['sage', 'lavender', 'aqua'];
     font-size: var(--text-21);
     line-height: var(--leading-small);
     font-weight: var(--weight-semibold);
+  }
+  .coverage {
+    margin-top: var(--space-12);
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    color: var(--color-on-dark);
+    max-width: 38em;
   }
   .intro {
     margin-top: var(--space-14);

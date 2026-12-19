@@ -12,6 +12,7 @@ import site from '../data/site.json';
 import seo from '../data/seo.json';
 import ogImage from '../assets/images/hero-stones-candles.jpg';
 import { getImage } from 'astro:assets';
+import { breadcrumbs, orgId, areaServed, type SchemaNode } from '../lib/schema';
 
 interface Props {
   /** Unique page title, without the site name. */
@@ -24,8 +25,10 @@ interface Props {
   isHome?: boolean;
   /** Keep this page out of search even after launch (style guide, 404). */
   noindex?: boolean;
-  /** Emit MedicalBusiness structured data (homepage). */
+  /** Kept for the homepage; the practice's structured data is now on every page. */
   structuredData?: boolean;
+  /** This page's own structured data (a clinician, a service, the FAQ). */
+  schema?: SchemaNode[];
 }
 
 const {
@@ -35,7 +38,7 @@ const {
   headerCta = 'therapist',
   isHome = false,
   noindex = false,
-  structuredData = false,
+  schema = [],
 } = Astro.props;
 
 // A page listed in src/data/seo.json uses that search title and description as written.
@@ -49,9 +52,10 @@ const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
 const ogUrl = canonicalUrl(og.src.replace(import.meta.env.BASE_URL, '/'), config.canonicalDomain);
 
 const jsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'MedicalBusiness',
+  '@id': orgId,
   name: config.name,
+  alternateName: 'SoZo Wellness',
   url: config.canonicalDomain + '/',
   telephone: config.phone.e164,
   email: config.email,
@@ -64,7 +68,15 @@ const jsonLd = {
     postalCode: config.address.postalCode,
     addressCountry: config.address.country,
   },
-  areaServed: ['Sewickley, PA', 'Wexford, PA', 'Cranberry, PA'],
+  areaServed,
+  currenciesAccepted: 'USD',
+  paymentAccepted: `Health insurance (${config.insurancePlans}), self-pay`,
+  availableService: [
+    { '@type': 'MedicalTherapy', name: 'Psychotherapy (in person and telehealth)' },
+    { '@type': 'MedicalTherapy', name: 'Psychiatric care and medication management' },
+    { '@type': 'MedicalTherapy', name: 'Acupuncture' },
+    { '@type': 'MedicalTherapy', name: 'Reflexology' },
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -74,6 +86,11 @@ const jsonLd = {
     },
   ],
   sameAs: [config.instagramUrl],
+};
+const crumbs = breadcrumbs(path, title);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [jsonLd, ...(crumbs ? [crumbs] : []), ...schema],
 };
 ---
 
@@ -105,7 +122,7 @@ const jsonLd = {
     <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
     <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal' }]} />
 
-    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
     <a class="skip-link" href="#main">

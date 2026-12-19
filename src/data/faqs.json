@@ -11,7 +11,11 @@
     },
     {
       "question": "How do I find out about insurance and fees?",
-      "answer": "We accept most major health insurance plans, including Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Call us to confirm your coverage and payment options before you schedule."
+      "answer": "We accept most major health insurance plans, including Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Self-pay is $200 per session. Call us to confirm your coverage and payment options before you schedule."
+    },
+    {
+      "question": "Do you offer telehealth?",
+      "answer": "Yes. Therapy sessions are available in person in Sewickley or by telehealth. Let us know which you prefer when you reach out."
     },
     {
       "question": "Do I need to be in therapy to use the Reset Suites?",

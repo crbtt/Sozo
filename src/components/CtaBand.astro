@@ -6,12 +6,14 @@ interface Props {
   /** Words after the title in the accent italic (Reset Suites hub: "living well."). */
   titleAccent?: string;
   text?: string;
+  /** Smaller line under the paragraph (Therapy pages: insurance, self-pay and telehealth). */
+  note?: string;
   tint: string;
   id?: string;
   /** Space above the buttons (design: 32px on Lab pages, 30px on Suites). */
   gap?: string;
 }
-const { title, titleAccent, text, tint, id, gap = 'var(--space-32)' } = Astro.props;
+const { title, titleAccent, text, note, tint, id, gap = 'var(--space-32)' } = Astro.props;
 ---
 
 <section id={id} style={`background: var(--color-${tint}-tint)`}>
@@ -26,6 +28,7 @@ const { title, titleAccent, text, tint, id, gap = 'var(--space-32)' } = Astro.pr
       )}
     </h2>
     {text && <p class="text">{text}</p>}
+    {note && <p class="note">{note}</p>}
     <div class="actions" style={`margin-top: ${gap}`}>
       <slot />
     </div>
@@ -42,6 +45,13 @@ const { title, titleAccent, text, tint, id, gap = 'var(--space-32)' } = Astro.pr
     line-height: var(--leading-body);
     margin-top: var(--space-18);
     max-width: 36em;
+  }
+  .note {
+    margin-top: var(--space-12);
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+    max-width: 40em;
   }
   .actions {
     display: flex;

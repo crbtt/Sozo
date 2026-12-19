@@ -8,7 +8,8 @@
     { "label": "Get Started", "home": "#start", "page": "/#start" }
   ],
   "hours": {
-    "display": "Monday to Friday, 9 am to 8 pm",
+    "display": "Office: Monday to Friday, 9 am to 8 pm",
+    "resetSuitesDisplay": "Reset Suites: Tuesday to Thursday, 9 am to 3 pm",
     "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     "opens": "09:00",
     "closes": "20:00"

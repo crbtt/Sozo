@@ -13,6 +13,8 @@ import Faq from '../components/Faq.astro';
 import { Image } from 'astro:assets';
 import { bookHref, config } from '../config';
 import { url } from '../lib/url';
+import { faqPage } from '../lib/schema';
+import { faqs } from '../data/faqs.json';
 import { photo } from '../lib/images';
 import { concerns } from '../data/topics.json';
 import { suites } from '../data/suites.json';
@@ -54,6 +56,7 @@ const beginSteps = [
   path="/"
   isHome
   structuredData
+  schema={[faqPage(faqs)]}
 >
   <section class="hero on-dark">
     <div class="hero-text">
@@ -105,7 +108,7 @@ const beginSteps = [
         alt="A therapist smiling and listening during a session in a bright, calm office"
         bar="sage"
         title="Clinical Psychotherapy, Psychiatric Care & Medication Management"
-        text="Individual, couples, and family psychotherapy with psychiatric medication management, bringing clinical expertise, compassionate care, and a whole-person perspective to the complexities of emotional wellness."
+        text="Individual, couples, and family psychotherapy with psychiatric medication management, bringing clinical expertise, compassionate care, and a whole-person perspective to the complexities of emotional wellness. Available in person or by telehealth."
         linkLabel="Explore therapy"
         href="/therapy/"
       />

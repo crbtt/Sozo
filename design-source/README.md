@@ -15,7 +15,7 @@ They were exported from a design canvas. They are reference material, not produc
 | `LabFamily.dc.html` | The Family Lab | `/relationship-lab/family/` |
 | `LabParenting.dc.html` | The Parenting Lab | `/relationship-lab/parenting/` |
 | `LabLeadership.dc.html` | The Leadership Lab | `/relationship-lab/leadership/` |
-| `LabConnection.dc.html` | SoZo Relationship Academy (formerly The Connection Lab) | `/relationship-lab/connection/` |
+| `LabConnection.dc.html` | SoZo Relationship Academy (formerly The Connection Lab) | `/relationship-lab/academy/` |
 | `ResetSuites.dc.html` | The SoZo Reset Suites (hub) | `/reset-suites/` |
 | `SuiteEnergy.dc.html` | The Energy Reset (The Fire Room) | `/reset-suites/energy/` |
 | `SuiteGrounding.dc.html` | The Grounding Reset (The Earth Room) | `/reset-suites/grounding/` |

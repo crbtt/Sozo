@@ -1,7 +1,8 @@
 ---
 // One bio page per team member with a bio in src/data/team.json.
 // Designs: design-source/pages/Team*.dc.html
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import { absolute, org } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import { founders, team } from '../../data/team.json';
@@ -32,9 +33,27 @@ const description =
   bio.paragraphs[0].length > 155
     ? bio.paragraphs[0].slice(0, bio.paragraphs[0].lastIndexOf(' ', 152)) + '…'
     : bio.paragraphs[0];
+const photoFile = await getImage({ src: portrait(person.photo), width: 480, format: 'jpg' });
+const personSchema = {
+  '@type': 'Person',
+  name: person.name,
+  honorificSuffix: bio.heading.split(', ').slice(1).join(', '),
+  jobTitle: bio.role,
+  description,
+  url: absolute(`/team/${person.slug}/`),
+  image: absolute(photoFile.src.replace(import.meta.env.BASE_URL, '/')),
+  worksFor: org,
+  workLocation: org,
+  knowsAbout: bio.lists.flatMap((list) => list.items),
+};
 ---
 
-<BaseLayout title={bio.heading} description={description} path={`/team/${person.slug}/`}>
+<BaseLayout
+  title={bio.heading}
+  description={description}
+  path={`/team/${person.slug}/`}
+  schema={[personSchema]}
+>
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-text">

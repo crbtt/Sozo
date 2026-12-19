@@ -21,6 +21,12 @@ They were exported from a design canvas. They are reference material, not produc
 | `SuiteGrounding.dc.html` | The Grounding Reset (The Earth Room) | `/reset-suites/grounding/` |
 | `SuiteVagus.dc.html` | The Vagus Reset (The Beach Room) | `/reset-suites/vagus/` |
 | `SuiteSound.dc.html` | The Somatic Sound Reset (The Sound Room) | `/reset-suites/sound/` |
+| `TeamVirginiaCorbett.dc.html` | Virginia Corbett bio | `/team/virginia-corbett/` |
+| `TeamAnnaEdwards.dc.html` | Anna Edwards bio | `/team/anna-edwards/` |
+| `TeamGinneeneBarone.dc.html` | Ginneene Barone bio | `/team/ginneene-barone/` |
+| `TeamLindsayDeiley.dc.html` | Lindsay Deiley bio | `/team/lindsay-deiley/` |
+| `TeamVictoriaKunselman.dc.html` | Victoria Kunselman bio | `/team/victoria-kunselman/` |
+| `TeamJamieSchlier.dc.html` | Jamie Schlier bio | `/team/jamie-schlier/` |
 
 ## How to read a design file
 
@@ -38,7 +44,7 @@ Every image and video path in the pages has been rewritten to point here.
 - `images/sozo-logo.png`: the official logo. Use it as-is; don't redraw it.
 - `video/hero-stones.mp4` (poster `images/hero-stones-candles.jpg`): homepage hero video.
 - `video/lavender.mp4` (poster `images/lavender-sunset.jpg`): homepage "SoZo Difference" section.
-- `images/reception.jpg`, `reset-suite-recliners.jpg`, `treatment-room-singing-bowl.jpg`: homepage service cards and Reset Suites.
+- `images/reception.jpg`, `reset-suite-recliners.jpg`, `treatment-room-crystal-bowl.jpg`: homepage service cards and Reset Suites.
 - `images/suite-*.jpg`, `singing-bowl-ripples.jpg`: Reset Suite artwork.
 - `images/therapy-session.jpg`, `wellness-four-rooms.jpg`, `reset-suites-four-rooms-grid.jpg`: homepage cards and the Reset Suites section.
 - `images/suite-*-room.jpg`, `sound-bath-bowls.jpg`: photos of the four Reset Suite rooms and the sound bowls.

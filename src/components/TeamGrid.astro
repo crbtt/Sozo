@@ -1,22 +1,28 @@
 ---
-// Homepage team: founders large, everyone else in a four-column grid. Data: src/data/team.json.
+// Homepage team: the top row large, everyone else in a four-column grid. Data: src/data/team.json.
+// Anyone with a bio gets a link from their photo and name to /team/<slug>/.
 import { Image } from 'astro:assets';
 import { founders, team } from '../data/team.json';
 import { portrait } from '../lib/images';
+import { url } from '../lib/url';
+
+const bioHref = (person: object) => ('slug' in person ? url(`/team/${person.slug}/`) : undefined);
 ---
 
 <div class="founders">
   {founders.map((person) => (
     <div>
-      <Image
-        src={portrait(person.photo)}
-        alt={`Portrait of ${person.name}`}
-        widths={[400, 640, 900]}
-        sizes="(max-width: 700px) 100vw, 620px"
-        class="photo founder-photo"
-        style={`background: var(--color-portrait-${person.background})`}
-      />
-      <h3 class="title founder-name">{person.name}</h3>
+      <a href={bioHref(person)} class="person">
+        <Image
+          src={portrait(person.photo)}
+          alt={bioHref(person) ? '' : `Portrait of ${person.name}`}
+          widths={[400, 640, 900]}
+          sizes="(max-width: 700px) 100vw, 620px"
+          class="photo founder-photo"
+          style={`background: var(--color-portrait-${person.background})`}
+        />
+        <h3 class="title founder-name">{person.name}</h3>
+      </a>
       <p class="credentials">{person.credentials}</p>
     </div>
   ))}
@@ -24,15 +30,17 @@ import { portrait } from '../lib/images';
 <div class="team">
   {team.map((person) => (
     <div>
-      <Image
-        src={portrait(person.photo)}
-        alt={`Portrait of ${person.name}`}
-        widths={[200, 320, 600]}
-        sizes="(max-width: 700px) 50vw, 300px"
-        class="photo team-photo"
-        style={`background: var(--color-portrait-${person.background})`}
-      />
-      <h3 class="title team-name">{person.name}</h3>
+      <a href={bioHref(person)} class="person">
+        <Image
+          src={portrait(person.photo)}
+          alt={bioHref(person) ? '' : `Portrait of ${person.name}`}
+          widths={[200, 320, 600]}
+          sizes="(max-width: 700px) 50vw, 300px"
+          class="photo team-photo"
+          style={`background: var(--color-portrait-${person.background})`}
+        />
+        <h3 class="title team-name">{person.name}</h3>
+      </a>
       <p class="credentials">{person.credentials}</p>
     </div>
   ))}
@@ -50,6 +58,20 @@ import { portrait } from '../lib/images';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(max(140px, 20%), 1fr));
     gap: var(--space-36) clamp(18px, 2vw, 28px);
+  }
+  .person {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  a[href] .title {
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  a[href]:hover .title {
+    text-decoration-thickness: 2px;
   }
   .photo {
     width: 100%;

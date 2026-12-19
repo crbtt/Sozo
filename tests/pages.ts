@@ -13,6 +13,12 @@ export const designedPages = [
   { path: 'reset-suites/grounding/', ref: 'SuiteGrounding' },
   { path: 'reset-suites/vagus/', ref: 'SuiteVagus' },
   { path: 'reset-suites/sound/', ref: 'SuiteSound' },
+  { path: 'team/virginia-corbett/', ref: 'TeamVirginiaCorbett' },
+  { path: 'team/anna-edwards/', ref: 'TeamAnnaEdwards' },
+  { path: 'team/ginneene-barone/', ref: 'TeamGinneeneBarone' },
+  { path: 'team/lindsay-deiley/', ref: 'TeamLindsayDeiley' },
+  { path: 'team/victoria-kunselman/', ref: 'TeamVictoriaKunselman' },
+  { path: 'team/jamie-schlier/', ref: 'TeamJamieSchlier' },
 ];
 
 export const otherPages: string[] = [

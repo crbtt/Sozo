@@ -1,28 +1,275 @@
 {
-  "_comment": "To add someone: put their photo in src/assets/team/ (named after them, e.g. jane-doe.jpg), then add an entry. 'founders' show large; 'team' show in the grid below. 'background' is the tint shown while the photo loads: sage, lavender or aqua.",
+  "_comment": "To add someone: put their photo in src/assets/team/ (named after them, e.g. jane-doe.jpg), then add an entry. 'founders' show large in the top row; 'team' show in the grid below. 'background' is the tint shown while the photo loads: sage, lavender or aqua. Anyone with a 'slug' and 'bio' gets a page at /team/<slug>/, and their photo and name on the homepage link to it.",
   "founders": [
     {
       "name": "Virginia Corbett",
       "credentials": "LPC, BCC, co-founder",
       "photo": "virginia-corbett.jpg",
-      "background": "sage"
+      "background": "sage",
+      "slug": "virginia-corbett",
+      "bio": {
+        "heading": "Virginia Corbett, LPC, BCC",
+        "role": "Licensed Professional Counselor | Board-Certified Coach | Co-Founder & Clinical Director",
+        "paragraphs": [
+          "Virginia Corbett is a Licensed Professional Counselor, Board-Certified Coach, and co-founder of SoZo Wellness Institute. With a background in psychotherapy, coaching, and entrepreneurship, she brings a unique perspective to her work with individuals, couples, and families navigating life transitions, complex relational dynamics, and deeply rooted patterns that interfere with emotional well-being.",
+          "At the heart of Virginia's clinical philosophy is the belief that emotional healing extends beyond symptom relief toward restoration; reclaiming one's identity, cultivating meaningful relationships, and developing the internal capacity to live with clarity, intention, and wholeness. She considers it a privilege to walk alongside her clients as they explore generational patterns, repair relational dynamics, rediscover their voice, and create a more fulfilling vision for their lives.",
+          "In a culture characterized by chronic stress, disconnection, and emotional overload, Virginia is a passionate advocate for accessible, integrative mental health care. Her therapeutic approach recognizes the interconnected nature of emotional, physical, relational, and spiritual well-being. By combining psychotherapy with mind-body awareness, practical skill development, and intentional self-discovery, she helps clients cultivate resilience, restore connection, and pursue meaningful, sustainable change.",
+          "Virginia earned her master's degree in Marriage and Family Counseling from Geneva College and her bachelor's degree in Business Administration from Fort Lewis College. She is currently pursuing a PhD in Mind-Body Medicine with a specialization in Integrative Mental Health. Her academic interests include the relationship between nervous system regulation, sensory-based experiences, and the therapeutic process.",
+          "Her clinical experience, entrepreneurial background, and ongoing academic pursuits inform the vision behind SoZo Wellness Institute: bringing skilled professionals, evidence-based practices, and complementary wellness modalities together to offer a more complete approach to emotional wellness; caring for the whole person, mind, body, and soul."
+        ],
+        "lists": [
+          {
+            "title": "Areas of Focus",
+            "items": [
+              "Women's emotional wellness across the lifespan",
+              "Marriage, couples, and family relationships",
+              "Life transitions, identity, and personal growth",
+              "Generational and relational patterns",
+              "Stress, burnout, and emotional resilience",
+              "Leadership and entrepreneurial wellness",
+              "Mind-body integration",
+              "Spiritual exploration and integration"
+            ]
+          },
+          {
+            "title": "Therapeutic Approaches",
+            "items": [
+              "Integrative psychotherapy",
+              "Family systems and relational therapy",
+              "Mind-body approaches",
+              "Somatic awareness and nervous system regulation",
+              "Strengths-based therapy",
+              "Personal development and professional coaching",
+              "Spiritually integrated counseling, when desired"
+            ]
+          }
+        ],
+        "bookText": "to schedule a session."
+      }
     },
-    { "name": "Anna Edwards", "credentials": "LPC, co-founder", "photo": "anna-edwards.jpg", "background": "lavender" }
+    {
+      "name": "Anna Edwards",
+      "credentials": "LPC, co-founder",
+      "photo": "anna-edwards.jpg",
+      "background": "lavender",
+      "slug": "anna-edwards",
+      "bio": {
+        "heading": "Anna Edwards, BS, MS, LPC",
+        "role": "Licensed Professional Counselor | Co-Founder & Operations Director",
+        "paragraphs": [
+          "Anna Edwards is a Licensed Professional Counselor and co-founder of SoZo Wellness Institute. With a Bachelor of Science in Neuroscience and a Master of Science in Marriage and Family Therapy, Anna brings a distinctive scientific perspective to psychotherapy, integrating neuroscience-informed mental health care with evidence-based therapeutic practices and a whole-person approach to emotional wellness.",
+          "At the heart of Anna's clinical philosophy is the belief that understanding how the brain and body work can be a powerful catalyst for change. Her work helps clients explore the biological and psychological foundations of their thoughts, emotions, and behaviors, gaining insight into how stress, trauma, and life experiences influence the nervous system and shape patterns of response. Drawing on principles of neuroplasticity, stress physiology, and nervous system regulation, she helps clients develop healthier patterns of thinking, responding, and relating.",
+          "Anna's therapeutic approach emphasizes empowerment through education. By translating complex neuroscience into accessible, practical strategies, she equips clients with tools to recognize physiological cues, navigate emotional challenges, develop supportive habits, and strengthen their capacity for self-regulation. Her sessions integrate mind-body awareness with intentional skill development, helping clients carry what they learn in therapy into their everyday lives.",
+          "Anna provides a supportive, collaborative environment where curiosity replaces self-judgment and understanding creates opportunities for growth. She believes that knowledge of the brain and body is not simply informative but can be transformative, helping individuals approach life's challenges with greater confidence, self-awareness, and resilience.",
+          "As co-founder of SoZo Wellness Institute, Anna brings her interdisciplinary background and passion for neuroscience to the development of an integrative model of mental health care — one that bridges scientific understanding, therapeutic expertise, and whole-person wellness."
+        ],
+        "lists": [
+          {
+            "title": "Areas of Focus",
+            "items": [
+              "Anxiety and stress management",
+              "Trauma and nervous system regulation",
+              "Emotional regulation and resilience",
+              "Behavioral patterns and habit development",
+              "Mind-body integration",
+              "Neuroplasticity and adaptive coping",
+              "Personal growth and self-awareness",
+              "Lifestyle practices that support emotional wellness"
+            ]
+          },
+          {
+            "title": "Therapeutic Approaches",
+            "items": [
+              "Neuroscience-informed psychotherapy",
+              "Psychoeducation and practical skill development",
+              "Integrative mind-body approaches",
+              "Nervous system regulation strategies",
+              "Trauma-informed care",
+              "Behavioral change and habit development",
+              "Collaborative, strengths-based therapy"
+            ]
+          }
+        ],
+        "bookText": "to schedule a session."
+      }
+    },
+    {
+      "name": "Kelly Penz",
+      "credentials": "Reflexology & Practice Manager",
+      "photo": "kelly-penz.jpg",
+      "background": "aqua"
+    }
   ],
   "team": [
-    { "name": "Kelly Penz", "credentials": "Practice Manager", "photo": "kelly-penz.jpg", "background": "aqua" },
+    {
+      "name": "Ginneene Barone",
+      "credentials": "M.A., LPC",
+      "photo": "ginneene-barone.jpg",
+      "background": "sage",
+      "slug": "ginneene-barone",
+      "bio": {
+        "heading": "Ginneene Barone, MA, LAPC",
+        "role": "Licensed Associate Professional Counselor | Personal Growth & Faith-Informed Counseling",
+        "paragraphs": [
+          "Ginneene Barone is a Licensed Associate Professional Counselor in Pennsylvania with a master's degree in Counseling Psychology from Waynesburg University, where her studies emphasized a biblical approach to counseling. She earned her undergraduate degree from West Virginia University, majoring in Spanish and Psychology. Ginneene has experience working with children, adolescents, young adults, and individuals across the lifespan as they navigate emotional challenges, life transitions, and personal growth.",
+          "At the heart of Ginneene's therapeutic philosophy is the belief that every individual has inherent value, purpose, and the capacity for meaningful change. Her approach is grounded in love, grace, empathy, and truth, creating a supportive environment where clients feel seen and understood while being encouraged to explore the challenges and patterns that may be holding them back.",
+          "Ginneene integrates Cognitive Behavioral Therapy (CBT), psychodynamic therapy, and trauma-informed practices to help clients recognize unhelpful thought patterns, explore the influence of past experiences, and develop healthier ways of relating to themselves and others. Her person-centered approach balances compassionate exploration with practical strategies, empowering clients to build confidence, establish meaningful goals, and take intentional steps toward lasting change.",
+          "For individuals who desire spiritual integration, Ginneene also offers Christ-centered counseling, thoughtfully incorporating Christian faith into the therapeutic process. This approach provides opportunities to explore identity, worth, relationships, and purpose through the lens of faith while honoring each client's individual beliefs and preferences.",
+          "Ginneene believes that feeling stuck does not have to mean staying stuck. Through warmth, encouragement, and collaborative goal-setting, she helps clients gain clarity, rediscover their strengths, and move forward with a renewed sense of confidence, direction, and hope."
+        ],
+        "lists": [
+          {
+            "title": "Areas of Focus",
+            "items": [
+              "Children, adolescents, and young adults",
+              "Self-esteem, confidence, and identity development",
+              "Stress and overwhelm",
+              "Life transitions and personal growth",
+              "Relationship challenges",
+              "Emotional awareness and resilience",
+              "Healing from difficult past experiences",
+              "Christian faith and spiritual integration"
+            ]
+          },
+          {
+            "title": "Therapeutic Approaches",
+            "items": [
+              "Cognitive Behavioral Therapy (CBT)",
+              "Psychodynamic psychotherapy",
+              "Person-centered therapy",
+              "Trauma-informed approaches",
+              "Strengths-based counseling",
+              "Goal-oriented skill development",
+              "Christ-centered counseling, when desired"
+            ]
+          }
+        ],
+        "bookText": "to schedule a session."
+      }
+    },
+    {
+      "name": "Lindsay Deiley",
+      "credentials": "MA, LPC, LMHC",
+      "photo": "lindsay-deiley.jpg",
+      "background": "lavender",
+      "slug": "lindsay-deiley",
+      "bio": {
+        "heading": "Lindsay Deiley, MA, LPC, LMHC",
+        "role": "Licensed Professional Counselor | Women's Mental Health & Trauma",
+        "paragraphs": [
+          "Lindsay Deiley is a Licensed Professional Counselor in Pennsylvania and a Licensed Mental Health Counselor in Washington State. She holds a Master of Arts in Clinical Mental Health Counseling from Northwest University and a Bachelor of Science in Business Administration from Washington University in St. Louis. Lindsay specializes in working with women navigating anxiety, complex trauma, chronic medical conditions, and the emotional complexities of transitioning to motherhood.",
+          "Her clinical approach is rooted in Internal Family Systems (IFS) and psychodynamic psychotherapy, integrating somatic awareness and trauma-informed practices to help clients better understand themselves, explore protective patterns, and cultivate a renewed sense of agency. Lindsay has completed specialized postgraduate training in trauma and somatic integration with respected leaders in the field, including Frank Anderson, Pat Ogden, Janina Fisher, and Dan Allender.",
+          "As a former collegiate athlete, Lindsay brings a personal understanding of the quiet grief that can accompany unmet expectations, particularly when physical limitations, emotional challenges, or life circumstances interrupt the future we imagined for ourselves.",
+          "Lindsay brings authenticity, humility, directness, and a refreshing sense of playfulness to the therapeutic relationship. She believes that one of the greatest gifts of therapy is developing compassionate curiosity toward oneself. Her goal is to help clients move beyond survival and obligation toward a more vibrant, intentional, and fulfilling life."
+        ],
+        "lists": [
+          {
+            "title": "Areas of Focus",
+            "items": [
+              "Women's mental health",
+              "Anxiety and complex trauma",
+              "Chronic illness and medical conditions",
+              "Pregnancy, postpartum, and transitions to motherhood",
+              "Childbirth trauma and the emotional impact of pelvic floor injuries",
+              "Religious and spiritual trauma, particularly within Evangelical traditions",
+              "Grief, identity, and unmet expectations",
+              "Mind-body awareness and integration"
+            ]
+          },
+          {
+            "title": "Therapeutic Approaches",
+            "items": [
+              "Internal Family Systems (IFS)",
+              "Psychodynamic psychotherapy",
+              "Trauma-informed psychotherapy",
+              "Somatic integration",
+              "Sensorimotor-informed approaches",
+              "Relational psychotherapy"
+            ]
+          }
+        ],
+        "bookText": "to schedule a session."
+      }
+    },
     {
       "name": "Victoria Kunselman",
       "credentials": "DNP, CRNP, PMHNP-BC",
       "photo": "victoria-kunselman.jpg",
-      "background": "sage"
+      "background": "aqua",
+      "slug": "victoria-kunselman",
+      "bio": {
+        "heading": "Victoria Kunselman, DNP, CRNP, PMHNP-BC",
+        "role": "Board-Certified Psychiatric Mental Health Nurse Practitioner",
+        "paragraphs": [
+          "Victoria Kunselman is a board-certified Psychiatric Mental Health Nurse Practitioner with a Doctor of Nursing Practice in Psychiatric Mental Health from Robert Morris University and a Bachelor of Science in Nursing from the University of Pittsburgh. Her passion for mental health grew from her nursing experience and her recognition of how often individuals experiencing mental health challenges feel misunderstood or underserved. This understanding continues to shape her commitment to compassionate, individualized psychiatric care.",
+          "Victoria's clinical philosophy is grounded in a holistic, person-centered approach that recognizes each individual as more than a diagnosis. She brings an active, conversational style to her appointments, creating a supportive and nonjudgmental environment where individuals feel comfortable expressing their concerns, exploring their experiences, and participating in decisions about their care.",
+          "Through psychiatric evaluation, medication management, and collaborative treatment planning, Victoria considers the unique needs, circumstances, and goals of each individual. Her approach emphasizes thoughtful clinical decision-making, open communication, and an appreciation for the interconnected nature of mental, emotional, and physical well-being.",
+          "Victoria recognizes the courage it takes to seek mental health care. Whether beginning treatment, navigating new challenges, or continuing an established mental health journey, she is committed to helping individuals develop greater self-understanding, feel empowered in their treatment decisions, and work toward meaningful improvements in their quality of life."
+        ],
+        "lists": [
+          {
+            "title": "Areas of Focus",
+            "items": [
+              "Mental and emotional wellness",
+              "Psychiatric assessment and evaluation",
+              "Medication management",
+              "Personalized mental health treatment",
+              "Self-awareness and emotional resilience",
+              "Continuity of psychiatric care"
+            ]
+          },
+          {
+            "title": "Clinical Approaches",
+            "items": [
+              "Holistic, person-centered psychiatric care",
+              "Evidence-based medication management",
+              "Collaborative treatment planning",
+              "Patient education and shared decision-making",
+              "Compassionate, nonjudgmental care",
+              "Mind-body integration"
+            ]
+          }
+        ],
+        "bookText": "to schedule an appointment."
+      }
     },
     {
-      "name": "Phoebe Schweers",
-      "credentials": "M.S.Ed., LAPC",
-      "photo": "phoebe-schweers.jpg",
-      "background": "lavender"
-    },
-    { "name": "Ginneene Barone", "credentials": "M.A., LPC", "photo": "ginneene-barone.jpg", "background": "aqua" }
+      "name": "Jamie Schlier",
+      "credentials": "LAc, Licensed Acupuncturist",
+      "photo": "jamie-schlier.jpg",
+      "background": "sage",
+      "slug": "jamie-schlier",
+      "bio": {
+        "heading": "Jamie Schlier, LAc",
+        "role": "Licensed Acupuncturist | Mind-Body Care",
+        "paragraphs": [
+          "Jamie Schlier is a licensed acupuncturist with a master's degree in acupuncture from the Won Institute of Graduate Studies. Rooted in mind-body medicine, her practice explores the intricate relationship between emotional experiences, physical symptoms, and nervous system regulation. She integrates Constitutional Five-Element Acupuncture, Kiiko Matsumoto Style acupuncture, and somatic approaches to provide individualized, whole-person care.",
+          "Jamie's specialized postgraduate training in the Tao of Trauma has deepened her understanding of how stress, trauma, and life experiences can shape the body. Her professional training, alongside her personal exploration of embodiment and resilience, informs her compassionate and intentional approach to care.",
+          "Jamie creates a supportive environment where patients can better understand their symptoms, develop a deeper connection with their bodies, and cultivate a greater sense of balance and well-being. Whether working with patients independently or alongside psychotherapy, her approach honors the unique experiences, needs, and healing journey of each individual."
+        ],
+        "lists": [
+          {
+            "title": "Areas of Focus",
+            "items": [
+              "Mind-body integration",
+              "Stress and nervous system regulation",
+              "Trauma-informed acupuncture",
+              "Somatic awareness and embodiment",
+              "Emotional and physical well-being"
+            ]
+          },
+          {
+            "title": "Therapeutic Approaches",
+            "items": [
+              "Constitutional Five-Element Acupuncture",
+              "Kiiko Matsumoto Style Acupuncture",
+              "Somatic approaches",
+              "Tao of Trauma-informed care"
+            ]
+          }
+        ],
+        "bookText": "to schedule acupuncture, on its own or alongside therapy."
+      }
+    }
   ]
 }

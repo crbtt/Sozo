@@ -23,15 +23,20 @@ const { topic } = Astro.props;
 // The homepage's approved service descriptions ("How we can help").
 const waysToBegin = [
   {
-    name: 'Therapy and psychiatric care',
+    name: 'Clinical Psychotherapy, Psychiatric Care & Medication Management',
     description:
-      'Individual, couples and family therapy tailored to you, with a psychiatric nurse practitioner on the team for medication questions.',
+      'Individual, couples, and family psychotherapy with psychiatric medication management, bringing clinical expertise, compassionate care, and a whole-person perspective to the complexities of emotional wellness.',
   },
   {
     name: 'Wellness experiences',
-    description: 'Four sensory experiences that make space for rest, grounding and reconnection.',
+    description:
+      'Experience somatic wellness. Our immersive Reset Suites bring together sensory-based modalities and intentionally designed environments to support nervous system regulation, restore a sense of balance, and deepen the connection between mind and body.',
   },
-  { name: 'Mind-body care', description: 'Acupuncture and reflexology, on their own or alongside therapy.' },
+  {
+    name: 'Mind-body care',
+    description:
+      'Our Mind-Body Care integrates acupuncture, reflexology, and somatic approaches to address the ways stress and life experiences manifest in the body, supporting nervous system regulation, resilience, and restoration.',
+  },
 ];
 const description =
   topic.body[0].length > 155 ? topic.body[0].slice(0, topic.body[0].lastIndexOf(' ', 152)) + '…' : topic.body[0];
@@ -40,7 +45,7 @@ const description =
 <BaseLayout title={topic.heading} description={description} path={`/therapy/${topic.slug}/`}>
   <SplitHero tone="sage" media="photo" mediaHeight="clamp(300px, 38vw, 540px)">
     <a href={url('/#therapy')} class="crumb">
-      Therapy and psychiatric care
+      Clinical Psychotherapy, Psychiatric Care & Medication Management
     </a>
     <h1>{topic.label}</h1>
     <p class="focus">{topic.heading}</p>

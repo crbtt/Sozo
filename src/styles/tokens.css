@@ -98,6 +98,7 @@
   --leading-h1: 1.08;
   --leading-cta: 1.1;
   --leading-h2: 1.14;
+  --leading-group: 1.16; /* Reset Suites pricing group headings */
   --leading-subhead: 1.18;
   --leading-tight: 1.2;
   --leading-title: 1.22;

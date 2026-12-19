@@ -67,7 +67,7 @@
       "heading": "From overwhelm to inner calm.",
       "subheading": "Anxiety and stress therapy in Sewickley, Pennsylvania",
       "topic": "anxiety",
-      "clinicians": ["anna-edwards", "lindsay-deiley", "ginneene-barone", "virginia-corbett"],
+      "clinicians": ["anna-edwards", "lindsay-deiley", "ginneene-barone", "virginia-corbett", "victoria-kunselman"],
       "matchNote": false,
       "related": [
         {
@@ -101,10 +101,11 @@
       "ref": "TherapyDepression",
       "label": "Depression Counseling",
       "area": "Anxiety, Stress & Emotional Wellness",
+      "crumb": "Depression",
       "heading": "When everything feels heavy.",
       "subheading": "Depression counseling in Sewickley, Pennsylvania",
       "topic": "depression",
-      "clinicians": ["victoria-kunselman"],
+      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley", "victoria-kunselman"],
       "matchNote": true,
       "related": [
         {
@@ -134,6 +135,60 @@
       ]
     },
     {
+      "slug": "emotional-overwhelm",
+      "ref": "TherapyOverwhelm",
+      "label": "Emotional Overwhelm",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "crumb": "Emotional Overwhelm",
+      "heading": "When it all feels like too much.",
+      "subheading": "Therapy for emotional overwhelm in Sewickley, Pennsylvania",
+      "intro": "Support for the moments when stress, responsibilities and feelings pile up faster than you can manage them.",
+      "tagline": "Pause. Regulate. Reset.",
+      "paragraphs": [
+        "Emotional overwhelm can show up as tears that come out of nowhere, a short fuse, shutting down or feeling like you can’t think straight. It’s often a sign that your nervous system has been carrying too much for too long.",
+        "Together, we slow things down, help you understand what your body and mind are signaling, and build practical skills for steadiness, so everyday demands feel more manageable."
+      ],
+      "helpsWith": [
+        "Feeling flooded by emotions",
+        "Stress and overwhelm",
+        "Burnout and exhaustion",
+        "Shutting down or feeling numb",
+        "Irritability and a short fuse",
+        "Juggling too many roles"
+      ],
+      "approaches": [
+        "Nervous system regulation strategies",
+        "Neuroscience-informed psychotherapy",
+        "Practical skill development",
+        "Mind-body approaches",
+        "The SoZo Reset Suites"
+      ],
+      "clinicians": ["anna-edwards", "ginneene-barone", "virginia-corbett"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Somatic Therapy",
+          "path": "/therapy/somatic-therapy/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
       "slug": "trauma",
       "ref": "TherapyTrauma",
       "label": "Trauma Therapy",
@@ -141,7 +196,7 @@
       "heading": "Healing at your own pace.",
       "subheading": "Trauma therapy near Pittsburgh, in Sewickley, Pennsylvania",
       "topic": "trauma",
-      "clinicians": ["lindsay-deiley", "anna-edwards", "ginneene-barone", "jamie-schlier"],
+      "clinicians": ["lindsay-deiley", "anna-edwards", "ginneene-barone", "virginia-corbett", "jamie-schlier"],
       "matchNote": false,
       "related": [
         {
@@ -178,7 +233,7 @@
       "heading": "Work with your brain, not against it.",
       "subheading": "Adult ADHD support near Pittsburgh, in Sewickley, Pennsylvania",
       "topic": "adhd",
-      "clinicians": ["victoria-kunselman"],
+      "clinicians": ["victoria-kunselman", "anna-edwards"],
       "matchNote": true,
       "related": [
         {
@@ -470,10 +525,11 @@
       "ref": "TherapyGrief",
       "label": "Grief Counseling",
       "area": "Personal Growth & Life Transitions",
+      "crumb": "Grief and Loss",
       "heading": "Room for what you’ve lost.",
       "subheading": "Grief counseling in Sewickley, Pennsylvania",
       "topic": "grief",
-      "clinicians": ["lindsay-deiley"],
+      "clinicians": ["lindsay-deiley", "virginia-corbett", "anna-edwards"],
       "matchNote": true,
       "related": [
         {
@@ -491,6 +547,60 @@
         {
           "label": "The Reset Suites",
           "path": "/reset-suites/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "life-transitions",
+      "ref": "TherapyTransitions",
+      "label": "Life Transitions",
+      "area": "Personal Growth & Life Transitions",
+      "crumb": "Life Transitions",
+      "heading": "Find your footing in a new season.",
+      "subheading": "Life transitions counseling in Sewickley, Pennsylvania",
+      "intro": "Support for the changes that reshape your life, whether you chose them or not.",
+      "tagline": "Change. Reflect. Grow.",
+      "paragraphs": [
+        "Even welcome changes can be unsettling. A move, a new job, a marriage or divorce, a child leaving home or a shift in health can upend routines, relationships and your sense of who you are.",
+        "Counseling gives you space to make sense of what’s changing, grieve what you’re leaving behind and step into what comes next with more clarity and confidence."
+      ],
+      "helpsWith": [
+        "Career changes and retirement",
+        "Marriage, divorce and relationship changes",
+        "Becoming a parent or an empty nester",
+        "Moves and new beginnings",
+        "Identity and self-esteem",
+        "Personal growth and purpose"
+      ],
+      "approaches": [
+        "Integrative psychotherapy",
+        "Cognitive Behavioral Therapy (CBT)",
+        "Person-centered therapy",
+        "Strengths-based counseling",
+        "Personal development and professional coaching"
+      ],
+      "clinicians": ["virginia-corbett", "ginneene-barone", "lindsay-deiley"],
+      "matchNote": true,
+      "related": [
+        {
+          "label": "Grief Counseling",
+          "path": "/therapy/grief/"
+        },
+        {
+          "label": "Women’s Mental Health",
+          "path": "/therapy/womens-mental-health/"
+        },
+        {
+          "label": "Christian Counseling",
+          "path": "/therapy/christian-counseling/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
         },
         {
           "label": "All areas of care",
@@ -726,6 +836,10 @@
           "path": "/therapy/depression/"
         },
         {
+          "label": "Emotional Overwhelm",
+          "path": "/therapy/emotional-overwhelm/"
+        },
+        {
           "label": "Individual Therapy",
           "path": "/therapy/individual-therapy/"
         },
@@ -790,6 +904,10 @@
         {
           "label": "Grief Counseling",
           "path": "/therapy/grief/"
+        },
+        {
+          "label": "Life Transitions",
+          "path": "/therapy/life-transitions/"
         },
         {
           "label": "Women’s Mental Health",

@@ -35,6 +35,8 @@ export const designedPages = [
   { path: 'therapy/somatic-therapy/', ref: 'TherapySomatic' },
   { path: 'therapy/ifs-therapy/', ref: 'TherapyIFS' },
   { path: 'therapy/christian-counseling/', ref: 'TherapyChristian' },
+  { path: 'therapy/emotional-overwhelm/', ref: 'TherapyOverwhelm' },
+  { path: 'therapy/life-transitions/', ref: 'TherapyTransitions' },
 ];
 
 export const otherPages: string[] = ['styleguide/', '404.html'];

@@ -140,6 +140,14 @@
     "/therapy/christian-counseling/": {
       "title": "Christian Counselor in Sewickley, PA | SoZo Wellness",
       "description": "Christian counseling at SoZo Wellness Institute in Sewickley, PA. Christ-centered and spiritually integrated therapy, offered when you want it."
+    },
+    "/therapy/emotional-overwhelm/": {
+      "title": "Emotional Overwhelm Therapy in Sewickley, PA | SoZo",
+      "description": "Support for emotional overwhelm, stress and burnout at SoZo Wellness Institute in Sewickley, PA, with therapy and mind-body care."
+    },
+    "/therapy/life-transitions/": {
+      "title": "Life Transitions Counseling in Sewickley, PA | SoZo",
+      "description": "Counseling for life transitions at SoZo Wellness Institute in Sewickley, PA: career changes, relationships, identity, parenthood and new seasons of life."
     }
   }
 }

@@ -16,6 +16,7 @@ export function getStaticPaths() {
 }
 
 type Page = (typeof pages)[number] & {
+  crumb?: string;
   topic?: string;
   intro?: string;
   tagline?: string;
@@ -33,7 +34,7 @@ const description = topic ? topic.body[0].slice(0, 150) : (page.intro ?? page.su
 <BaseLayout title={page.label} description={description} path={`/therapy/${page.slug}/`}>
   <section class="hero on-dark">
     <div class="wrap hero-inner">
-      <a href={url('/therapy/')} class="crumb">{page.area}</a>
+      <a href={url('/therapy/')} class="crumb">{page.crumb ?? page.area}</a>
       <h1>{page.heading}</h1>
       <p class="sub">{page.subheading}</p>
       {page.intro && !topic && <p class="intro">{page.intro}</p>}

@@ -7,7 +7,7 @@
     { "label": "Grief and loss", "topic": "grief" },
     { "label": "ADHD", "topic": "adhd" },
     { "label": "Relationships", "href": "#relationships" },
-    { "label": "Life transitions", "href": "intake" },
-    { "label": "Emotional overwhelm", "href": "intake" }
+    { "label": "Life transitions", "topic": "life-transitions" },
+    { "label": "Emotional overwhelm", "topic": "emotional-overwhelm" }
   ]
 }

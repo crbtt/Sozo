@@ -43,6 +43,8 @@ They were exported from a design canvas. They are reference material, not produc
 | `TherapySomatic.dc.html` | Somatic Therapy | `/therapy/somatic-therapy/` |
 | `TherapyIFS.dc.html` | Internal Family Systems (IFS) | `/therapy/ifs-therapy/` |
 | `TherapyChristian.dc.html` | Christian Counseling | `/therapy/christian-counseling/` |
+| `TherapyOverwhelm.dc.html` | Emotional Overwhelm | `/therapy/emotional-overwhelm/` |
+| `TherapyTransitions.dc.html` | Life Transitions | `/therapy/life-transitions/` |
 
 Each page's `<title>` and `<meta name="description">` are its search title and description; `src/data/seo.json` holds the same values for the site.
 

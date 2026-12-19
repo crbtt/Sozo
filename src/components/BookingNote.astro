@@ -4,16 +4,19 @@
 import { bookByPhone, config } from '../config';
 
 interface Props {
-  /** Phone link color: a Suite's accent on its hero, otherwise primary. */
+  /** Phone link color on light backgrounds: a Suite's accent on its hero, otherwise primary. */
   accent?: string;
+  /** 'dark' on an ink background: muted light text with a white link. */
+  tone?: 'light' | 'dark';
 }
-const { accent = 'primary' } = Astro.props;
+const { accent = 'primary', tone = 'light' } = Astro.props;
+const linkColor = tone === 'dark' ? 'var(--color-white)' : `var(--color-${accent})`;
 ---
 
 {bookByPhone && (
-  <p class="booking-note">
+  <p class:list={['booking-note', { dark: tone === 'dark' }]}>
     Call{' '}
-    <a href={config.phone.href} style={`color: var(--color-${accent})`}>
+    <a href={config.phone.href} style={`color: ${linkColor}`}>
       {config.phone.display}
     </a>{' '}
     to book. Online booking is coming soon.
@@ -26,6 +29,9 @@ const { accent = 'primary' } = Astro.props;
     font-size: var(--text-18);
     line-height: var(--leading-body);
     color: var(--color-ink);
+  }
+  .dark {
+    color: var(--color-on-dark);
   }
   a {
     font-weight: var(--weight-semibold);

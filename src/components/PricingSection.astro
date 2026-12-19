@@ -1,0 +1,385 @@
+---
+// Reset Suites hub pricing: individual suites, BioStacking, sound bowl sessions, wellness passes
+// and the Wellness Center hours. Data: src/data/pricing.json.
+import Button from './Button.astro';
+import pricing from '../data/pricing.json';
+import { bookHref } from '../config';
+
+const { individual, bioStacking, soundBowls, passes, hours } = pricing;
+---
+
+<section id="pricing" class="pricing">
+  <div class="wrap section">
+    <p class="eyebrow">Pricing</p>
+    <h2 class="h2">Your Body. Your Needs. <em class="accent">Your Reset.</em></h2>
+    <p class="intro">
+      Discover our somatic wellness experiences. Choose an individual Reset Suite or combine experiences for a
+      personalized approach to mind-body well-being.
+    </p>
+
+    <div class="group first">
+      <p class="number">01</p>
+      <h3 class="display group-title">Individual Reset Suites</h3>
+      <p class="group-text">Choose an experience that meets your body’s needs.</p>
+      <ul class="suites">
+        {individual.suites.map((s) => (
+          <li>
+            <div class="bar" aria-hidden="true" style={`background: var(--color-${s.bar})`}></div>
+            <div class="suite-body">
+              <p class="room" style={`color: var(--color-${s.roomColor})`}>{s.room}</p>
+              <h4 class="display suite-name">{s.name}</h4>
+              <div class="suite-foot">
+                <p class="muted">{individual.length}</p>
+                <p class="display price">{individual.price}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="note">{individual.note}</p>
+      <div class="action">
+        <Button href={bookHref}>Choose Your Reset Suite</Button>
+      </div>
+    </div>
+
+    <div class="group">
+      <p class="number">02</p>
+      <h3 class="display group-title">BioStacking Experiences</h3>
+      <p class="group-text narrow">
+        Combine complementary Reset Suites for a personalized, multisensory wellness experience.
+      </p>
+      <ul class="stacks">
+        {bioStacking.map((b) => (
+          <li>
+            <h4 class="display stack-name">{b.name}</h4>
+            <p class="display stack-price">{b.price}</p>
+            <p class="muted stack-detail">{b.detail}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="note">Each BioStacking experience can be coordinated around your preferences and the available suites.</p>
+      <div class="action">
+        <Button href={bookHref}>Customize Your BioStacking Experience</Button>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="card">
+        <p class="number">03</p>
+        <h3 class="display group-title">Guided Sound Bowl Sessions</h3>
+        <p class="card-text">
+          Experience the soothing tones and gentle vibrations of sound bowls in a guided, trauma-informed setting
+          designed to encourage relaxation and a sense of calm.
+        </p>
+        <ul class="rows">
+          {soundBowls.map((s) => (
+            <li>
+              <div>
+                <p class="row-name">{s.name}</p>
+                <p class="muted row-detail">{s.detail}</p>
+              </div>
+              <p class="display row-price">
+                {s.price}
+                {s.per && <span class="per"> {s.per}</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div class="card-action">
+          <Button href={bookHref}>Schedule a Sound Bowl Session</Button>
+        </div>
+      </div>
+      <div class="card">
+        <p class="number">04</p>
+        <h3 class="display group-title">Wellness Passes</h3>
+        <p class="card-text">Make time for wellness a regular part of your life.</p>
+        <ul class="rows">
+          {passes.map((p) => (
+            <li>
+              <div>
+                <p class="row-name">{p.name}</p>
+                <p class="muted row-detail">{p.detail}</p>
+              </div>
+              <p class="display row-price">{p.price}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="pass-note">Wellness passes may be used toward any of the four individual Reset Suites.</p>
+        <div class="card-action">
+          <Button href={bookHref}>Purchase a Wellness Pass</Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hours on-dark">
+      <div class="hours-head">
+        <p class="number light">PLAN YOUR VISIT</p>
+        <h3 class="display hours-title">Wellness Center Hours</h3>
+        <p class="hours-days">{hours.days}</p>
+        <p class="hours-label">Guided Sound Bowl Sessions</p>
+        <p class="hours-bowls">{hours.soundBowls}</p>
+      </div>
+      <ul class="schedule">
+        {hours.schedule.map((h) => (
+          <li>
+            <span class="time">{h.time}</span>
+            <span class="what">{h.what}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    background: var(--color-sage-tint);
+  }
+  .intro {
+    margin-top: var(--space-16);
+    font-size: var(--text-20);
+    line-height: var(--leading-body);
+    max-width: 38em;
+  }
+  .group {
+    margin-top: var(--space-64);
+  }
+  .group.first {
+    margin-top: var(--space-52);
+  }
+  .number {
+    font-size: var(--text-15);
+    line-height: var(--leading-small);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-number);
+    color: var(--color-primary);
+  }
+  .number.light {
+    color: var(--color-aqua);
+  }
+  .group-title {
+    margin-top: var(--space-6);
+    font-size: var(--text-pricing-h3);
+    line-height: var(--leading-subhead);
+    letter-spacing: var(--tracking-step);
+  }
+  .group-text {
+    margin-top: var(--space-10);
+    font-size: var(--text-19);
+    line-height: var(--leading-body);
+  }
+  .narrow {
+    max-width: 36em;
+  }
+  .muted {
+    color: var(--color-muted);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .suites {
+    margin-top: var(--space-28);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: var(--space-20);
+  }
+  .suites li {
+    background: var(--color-white);
+    display: flex;
+    flex-direction: column;
+  }
+  .bar {
+    height: var(--accent-bar);
+  }
+  .suite-body {
+    padding: var(--space-24) var(--space-26) var(--space-26);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .room {
+    font-size: var(--text-16);
+    line-height: var(--leading-small);
+    font-weight: var(--weight-semibold);
+  }
+  .suite-name {
+    margin-top: var(--space-4);
+    font-size: var(--text-26);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-title);
+  }
+  .suite-foot {
+    margin-top: auto;
+    padding-top: var(--space-18);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+  .suite-foot .muted {
+    font-size: var(--text-17);
+    line-height: var(--leading-small);
+  }
+  .price {
+    font-size: var(--text-32);
+    line-height: 1;
+    letter-spacing: var(--tracking-h2);
+  }
+  .note {
+    margin-top: var(--space-16);
+    font-size: var(--text-17);
+    line-height: var(--leading-body);
+    max-width: 46em;
+  }
+  .action {
+    margin-top: var(--space-24);
+  }
+  .stacks {
+    margin-top: var(--space-28);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-20);
+  }
+  .stacks li {
+    background: var(--color-white);
+    padding: var(--space-28) var(--space-28) var(--space-30);
+    border-top: 3px solid var(--color-primary);
+  }
+  .stack-name {
+    font-size: var(--text-28);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-title);
+  }
+  .stack-price {
+    margin-top: var(--space-18);
+    font-size: var(--text-44);
+    line-height: 1;
+    letter-spacing: var(--tracking-h2);
+  }
+  .stack-detail {
+    margin-top: var(--space-12);
+    font-size: var(--text-17);
+    line-height: var(--leading-small);
+  }
+  .pair {
+    margin-top: var(--space-64);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--space-20);
+  }
+  .card {
+    background: var(--color-white);
+    padding: var(--pad-pricing-card);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-text {
+    margin-top: var(--space-10);
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+  }
+  .rows {
+    margin-top: var(--space-18);
+    border-bottom: var(--rule);
+  }
+  .rows li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: var(--space-16) 0;
+    border-top: var(--rule);
+  }
+  .row-name {
+    font-size: var(--text-19);
+    line-height: var(--leading-label);
+    font-weight: var(--weight-semibold);
+  }
+  .row-detail {
+    margin-top: var(--space-2);
+    font-size: var(--text-17);
+    line-height: var(--leading-small);
+  }
+  .row-price {
+    font-size: var(--text-36);
+    line-height: 1;
+    letter-spacing: var(--tracking-h2);
+    white-space: nowrap;
+  }
+  .per {
+    font-family: var(--font-body);
+    font-size: var(--text-17);
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+  .pass-note {
+    margin-top: var(--space-14);
+    font-size: var(--text-16);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+  }
+  .card-action {
+    margin-top: auto;
+    padding-top: var(--space-26);
+  }
+  .hours {
+    margin-top: var(--space-64);
+    padding: var(--pad-hours);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-32) var(--space-72);
+    border-radius: 0 var(--leaf-hours) 0 0;
+  }
+  .hours-head {
+    flex: 1 1 300px;
+  }
+  .hours-title {
+    margin-top: var(--space-8);
+    font-size: var(--text-36);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-title);
+  }
+  .hours-days {
+    margin-top: var(--space-12);
+    font-size: var(--text-20);
+    line-height: var(--leading-small);
+    font-weight: var(--weight-semibold);
+  }
+  .hours-label {
+    margin-top: var(--space-18);
+    font-size: var(--text-17);
+    line-height: var(--leading-small);
+    font-weight: var(--weight-semibold);
+    color: var(--color-aqua);
+  }
+  .hours-bowls {
+    margin-top: var(--space-4);
+    font-size: var(--text-17);
+    line-height: var(--leading-small);
+    color: var(--color-on-dark);
+  }
+  .schedule {
+    flex: 1.2 1 380px;
+    font-size: var(--text-17);
+    line-height: var(--leading-small);
+    border-bottom: 1px solid var(--color-line-on-dark);
+  }
+  .schedule li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--color-line-on-dark);
+  }
+  .time {
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+  .what {
+    color: var(--color-on-dark);
+    text-align: right;
+  }
+</style>

@@ -21,7 +21,7 @@ export function getStaticPaths() {
 }
 
 const { suite } = Astro.props;
-type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
+const whole = suite.heroFit === 'whole';
 ---
 
 <BaseLayout
@@ -30,20 +30,20 @@ type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
   path={`/reset-suites/${suite.slug}/`}
   headerCta="book"
 >
-  <SplitHero tone={suite.tint as Tint} media="photo" mediaHeight="clamp(340px, 42vw, 600px)">
+  <SplitHero tone="dark" media={whole ? 'whole' : 'photo'} mediaHeight="clamp(340px, 42vw, 600px)">
     <a href={url('/reset-suites/')} class="crumb hub-link">
       The SoZo Reset Suites
     </a>
-    <p class="eyebrow" style={`color: var(--color-${suite.accent})`}>
+    <p class="eyebrow" style={`color: var(--color-${suite.heroAccent})`}>
       {suite.room}
     </p>
     <h1>{suite.name}</h1>
     <p class="tagline">{suite.tagline}</p>
     <p class="lede">{suite.intro}</p>
     <div class="book">
-      <Button href={bookHref}>Book a Reset Suite</Button>
+      <Button href={bookHref} variant="light">Book a Reset Suite</Button>
     </div>
-    <BookingNote accent={suite.accent} />
+    <BookingNote tone="dark" />
     <Image
       slot="media"
       src={photo(suite.image)}
@@ -52,7 +52,8 @@ type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
       sizes="(max-width: 940px) 100vw, 50vw"
       loading="eager"
       fetchpriority="high"
-      class="hero-photo"
+      class={whole ? undefined : 'hero-photo'}
+      style={whole ? 'aspect-ratio: 1672 / 941' : undefined}
     />
   </SplitHero>
 
@@ -82,7 +83,7 @@ type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
 
 <style>
   .hub-link {
-    color: var(--color-ink);
+    color: var(--color-white);
   }
   .tagline {
     font-size: var(--text-21);
@@ -95,6 +96,7 @@ type Tint = 'sage' | 'lavender' | 'aqua' | 'ember';
     line-height: var(--leading-body);
     margin-top: var(--space-14);
     max-width: 30em;
+    color: var(--color-on-dark);
   }
   .book {
     margin-top: var(--space-30);

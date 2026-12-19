@@ -26,12 +26,28 @@
   --color-line: #c9cfcb; /* list and section rules */
   --color-line-sage: #c0cbc3; /* footer rule on --color-sage-tint */
   --color-line-lavender: #cfcad9; /* rules on --color-lavender-tint */
+  --color-line-on-dark: rgba(255, 255, 255, 0.18); /* rules on --color-ink (Wellness Center Hours) */
 
   /* ---- Color: Reset Suite accents ---- */
   --color-fire: #94452a; /* The Fire Room (Energy) */
   --color-earth: #4a6352; /* The Earth Room (Grounding) */
   --color-sound: #5a4f8c; /* The Sound Room (Somatic Sound) */
   --color-ember: #d9825b; /* journey color bars only, never text */
+  --color-beach: #2a74a3; /* The Beach Room (Vagus) label; also "Vagus" and blue titles */
+
+  /* ---- Color: room names on dark heroes ---- */
+  --color-fire-light: #eba588; /* The Fire Room on --color-ink */
+  --color-earth-light: #9ecc8f; /* The Earth Room on --color-ink */
+  --color-beach-light: #b5ddf3; /* The Beach Room on --color-ink */
+  --color-sound-light: #b8a7e2; /* The Sound Room on --color-ink */
+
+  /* ---- Color: colored title words (on light backgrounds) ---- */
+  --color-word-orange: #b5561f; /* "Energy", ClaRity */
+  --color-word-green: #4a7a45; /* "Grounding", GrouNd, MomenTum, Relationship Intensives */
+  --color-word-purple: #7a5fb0; /* "&" and "+", Signature Programs */
+  --color-word-coral: #c86e45; /* BurnOut, Professional Consulting */
+  --color-word-aqua: #3a9ba6; /* ReSet, CaLm */
+  --color-word-rust: #a3502e; /* ReguLation */
 
   /* ---- Color: portrait backgrounds (shown while photos load) ---- */
   --color-portrait-sage: #cbd6ce;
@@ -56,7 +72,11 @@
   --text-32: 32px;
   --text-30: 30px;
   --text-29: 29px;
+  --text-pricing-h3: clamp(28px, 2.8vw, 38px); /* Reset Suites pricing groups */
+  --text-44: 44px; /* BioStacking prices */
+  --text-28: 28px;
   --text-27: 27px; /* card titles */
+  --text-26: 26px;
   --text-25: 25px;
   --text-24: 24px;
   --text-23: 23px;
@@ -96,6 +116,7 @@
   --tracking-title: -0.01em;
   --tracking-eyebrow: 0.01em;
   --tracking-caps: 0.08em;
+  --tracking-number: 0.1em; /* pricing group numbers and small caps labels */
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -109,6 +130,8 @@
   --hero-pad: clamp(48px, 5.4vw, 80px);
   --target: 44px; /* minimum touch target */
   --button-height: 54px;
+  --pad-pricing-card: clamp(26px, 3vw, 40px); /* Sound Bowl and Wellness Pass cards */
+  --pad-hours: clamp(28px, 3.4vw, 48px); /* Wellness Center Hours panel */
 
   /* ---- Spacing (gaps and margins used in the designs) ---- */
   --space-2: 2px;
@@ -136,12 +159,14 @@
   --space-52: 52px;
   --space-56: 56px;
   --space-60: 60px;
+  --space-64: 64px;
   --space-72: 72px;
   --space-80: 80px;
   --space-88: 88px;
 
   /* ---- Shapes: the "leaf" corners (one rounded corner) ---- */
   --leaf-hero: clamp(110px, 17vw, 240px); /* bottom-left of hero media */
+  --leaf-hero-photo: clamp(80px, 11vw, 160px); /* whole wide photo shown in a hero */
   --leaf-feature: clamp(110px, 15vw, 210px); /* homepage Reset Suites photo */
   --leaf-square: clamp(110px, 14vw, 200px); /* Sound Bath photo */
   --leaf-suite: clamp(90px, 10vw, 140px); /* Reset Suite cards */
@@ -151,6 +176,7 @@
   --leaf-mini: 80px; /* "Explore the other suites" */
   --leaf-team: 64px;
   --leaf-lab-mini: 56px; /* "Explore the other labs" */
+  --leaf-hours: clamp(60px, 7vw, 100px); /* Wellness Center Hours panel */
 
   --rule: 1px solid var(--color-line);
   --accent-bar: 8px;

@@ -1,30 +1,35 @@
 {
-  "_comment": "Ways to work with the Relationship Lab. The hub lists them all; each Lab page lists the ones named in labs.json 'waysToBegin'.",
+  "_comment": "Ways to work with the Relationship Lab. The hub lists them all; each Lab page lists the ones named in labs.json 'waysToBegin'. 'color' is the title color (a token name).",
   "offerings": [
     {
       "id": "relationship-therapy",
       "name": "Relationship Therapy",
-      "description": "Personalized therapeutic support for couples and families."
+      "description": "Personalized therapeutic support for couples and families.",
+      "color": "primary"
     },
     {
       "id": "signature-programs",
       "name": "Signature Programs",
-      "description": "Structured, goal-oriented programs addressing specific relationship challenges."
+      "description": "Structured, goal-oriented programs addressing specific relationship challenges.",
+      "color": "word-purple"
     },
     {
       "id": "relationship-intensives",
       "name": "Relationship Intensives",
-      "description": "Dedicated time and space to focus deeply on your relationship."
+      "description": "Dedicated time and space to focus deeply on your relationship.",
+      "color": "word-green"
     },
     {
       "id": "workshops-events",
       "name": "Workshops & Events",
-      "description": "Interactive learning experiences designed to build practical relationship skills."
+      "description": "Interactive learning experiences designed to build practical relationship skills.",
+      "color": "beach"
     },
     {
       "id": "professional-consulting",
       "name": "Professional Consulting",
-      "description": "Customized support for businesses, leaders and professional teams."
+      "description": "Customized support for businesses, leaders and professional teams.",
+      "color": "word-coral"
     }
   ]
 }

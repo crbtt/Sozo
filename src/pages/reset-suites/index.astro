@@ -9,6 +9,7 @@ import SuiteCard from '../../components/SuiteCard.astro';
 import ResetJourneys from '../../components/ResetJourneys.astro';
 import SoundBath from '../../components/SoundBath.astro';
 import BookBand from '../../components/BookBand.astro';
+import PricingSection from '../../components/PricingSection.astro';
 import { suites } from '../../data/suites.json';
 import { photo } from '../../lib/images';
 
@@ -66,7 +67,7 @@ const ways = [
   <section id="suites" class="wrap section">
     <SectionIntro
       textWidth={32}
-      text="Whether you are preparing for psychotherapy or simply making space for your own well-being, discover a restorative experience designed around your needs."
+      text="Whether you are preparing for psychotherapy or simply making space for your own well-being, discover a somatic experience designed around your needs."
     >
       Explore our signature Reset Suites
     </SectionIntro>
@@ -81,9 +82,12 @@ const ways = [
 
   <ResetJourneys
     title="What kind of reset do you need today?"
-    text="Choose an experience based on how you’re feeling."
+    subtitle="BioStacking: Your Wellness, Your Way"
+    text="Combine complementary sensory experiences to create a personalized reset that honors the unique needs of your mind and body."
     tint="lavender"
   />
+
+  <PricingSection />
 
   <SoundBath />
 
@@ -120,7 +124,15 @@ const ways = [
     </ul>
   </section>
 
-  <BookBand title="Make a moment for yourself." tint="sage" />
+  <BookBand
+    title="Make feeling well part of living well."
+    text="Whether you’re seeking a moment of calm, renewed energy or a deeper connection to your body, our Reset Suites offer a welcoming space to pause, reconnect and care for yourself."
+    bookLabel="Book Your First Reset"
+    gift
+    tint="sage"
+  >
+    <Fragment slot="title">Make feeling well part of <em class="accent">living well.</em></Fragment>
+  </BookBand>
 </BaseLayout>
 
 <style>

@@ -10,7 +10,7 @@ interface Props {
   /** Offering ids from offerings.json, in order. */
   ids?: string[];
   /** Or explicit items, for pages outside the Relationship Lab. */
-  items?: { name: string; description: string }[];
+  items?: { name: string; description: string; color?: string }[];
   id?: string;
 }
 const { title, text, ids, items, id } = Astro.props;
@@ -31,7 +31,9 @@ const list =
   <dl>
     {list.map((o) => (
       <div>
-        <dt class="display">{o.name}</dt>
+        <dt class="display" style={o.color ? `color: var(--color-${o.color})` : undefined}>
+          {o.name}
+        </dt>
         <dd>{o.description}</dd>
       </div>
     ))}

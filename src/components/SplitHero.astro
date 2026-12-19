@@ -2,11 +2,12 @@
 // Page hero: text on the left, a media or art panel on the right with the
 // leaf-shaped bottom-left corner. Wraps to one column on narrow screens.
 //   tone       hero background: 'dark' (ink) or a tint name (sage, lavender, aqua, ember)
-//   media      'art' = centered drawing on a colored panel; 'photo' = image fills the panel
+//   media      'art' = centered drawing on a colored panel; 'photo' = image fills the panel;
+//              'whole' = a wide photo shown whole, centered, with its own leaf corner
 //   panel      background of an 'art' panel (a tint name or 'page')
 interface Props {
   tone: 'dark' | 'sage' | 'lavender' | 'aqua' | 'ember';
-  media: 'art' | 'photo';
+  media: 'art' | 'photo' | 'whole';
   panel?: 'page' | 'sage' | 'lavender' | 'aqua' | 'ember';
   /** Media panel min-height (design value, differs by page type). */
   mediaHeight?: string;
@@ -22,7 +23,7 @@ const panelBackground = panel === 'page' ? 'var(--color-page)' : `var(--color-${
   </div>
   <div
     class:list={['media', media]}
-    style={`min-height: ${mediaHeight};${media === 'art' ? ` background: ${panelBackground};` : ''}`}
+    style={`${media === 'whole' ? '' : `min-height: ${mediaHeight};`}${media === 'art' ? ` background: ${panelBackground};` : ''}`}
   >
     <slot name="media" />
   </div>
@@ -59,6 +60,18 @@ const panelBackground = panel === 'page' ? 'var(--color-page)' : `var(--color-${
   .photo {
     position: relative;
     overflow: hidden;
+  }
+  .whole {
+    display: flex;
+    align-items: center;
+    border-radius: 0;
+  }
+  .whole :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0 0 0 var(--leaf-hero-photo);
   }
   .text :global(h1) {
     font-family: var(--font-display);

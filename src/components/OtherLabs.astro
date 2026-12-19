@@ -1,6 +1,7 @@
 ---
 // "Explore the other labs": small cards for every Lab except the current one.
-import LabArt from './LabArt.astro';
+import { Image } from 'astro:assets';
+import { photo } from '../lib/images';
 import { labs } from '../data/labs.json';
 import { url } from '../lib/url';
 
@@ -19,7 +20,15 @@ const { current } = Astro.props;
         <li>
           <a href={url(`/relationship-lab/${lab.slug}/`)}>
             <div class="art" style={`background: var(--color-${lab.tint}-tint)`}>
-              <LabArt art={lab.art} width="64%" />
+              <span class="spacer" aria-hidden="true"></span>
+              <Image
+                src={photo(lab.photo)}
+                alt=""
+                widths={[300, 450, 600]}
+                sizes="(max-width: 700px) 100vw, 230px"
+                class="photo"
+                style={`object-position: ${lab.cardPosition}`}
+              />
             </div>
             <span class="name">{lab.name}</span>
           </a>
@@ -43,8 +52,24 @@ const { current } = Astro.props;
     text-decoration: none;
   }
   .art {
+    position: relative;
+    overflow: hidden;
     border-radius: 0 var(--leaf-lab-mini) 0 0;
     padding: var(--space-12) 0;
+  }
+  /* Keeps the card the height the design's drawing gave it (64% wide, 4:3). */
+  .spacer {
+    display: block;
+    width: 64%;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto;
+  }
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .name {
     display: block;

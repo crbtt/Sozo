@@ -2,7 +2,7 @@
 // The SoZo Relationship Lab® hub. Design: design-source/pages/RelationshipLab.dc.html
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SplitHero from '../../components/SplitHero.astro';
-import LabArt from '../../components/LabArt.astro';
+import { Image } from 'astro:assets';
 import Button from '../../components/Button.astro';
 import SectionIntro from '../../components/SectionIntro.astro';
 import LabGrid from '../../components/LabGrid.astro';
@@ -11,15 +11,8 @@ import OfferingList from '../../components/OfferingList.astro';
 import ProgramCards from '../../components/ProgramCards.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { config } from '../../config';
+import { photo } from '../../lib/images';
 
-const heroArt = [
-  { cx: 190, cy: 190, r: 128, fill: 'sage' },
-  { cx: 318, cy: 168, r: 112, fill: 'lavender' },
-  { cx: 270, cy: 290, r: 96, fill: 'aqua' },
-  { cx: 412, cy: 280, r: 56, fill: 'sage' },
-  { cx: 110, cy: 310, r: 44, fill: 'lavender' },
-  { cx: 268, cy: 214, r: 34, ring: true },
-];
 ---
 
 <BaseLayout
@@ -28,7 +21,7 @@ const heroArt = [
   path="/relationship-lab/"
   headerCta="consultation"
 >
-  <SplitHero tone="dark" media="art" panel="lavender">
+  <SplitHero tone="dark" media="whole">
     <h1>The SoZo Relationship Lab®</h1>
     <p class="tagline">Better relationships. Healthier connections. More meaningful lives.</p>
     <p class="lede">
@@ -43,7 +36,16 @@ const heroArt = [
         Schedule a relationship consultation
       </Button>
     </div>
-    <LabArt slot="media" art={heroArt} viewBox="0 0 520 420" width="92%" maxWidth="560px" />
+    <Image
+      slot="media"
+      src={photo('relationship-lab-collage.jpg')}
+      alt="A collage of five photos: a couple on a rope bridge, a mother and adult daughter in the surf, a family around a campfire, a father baking with his children, and a family business team celebrating an award"
+      widths={[480, 768, 1024, 1360]}
+      sizes="(max-width: 940px) 100vw, 50vw"
+      loading="eager"
+      fetchpriority="high"
+      style="aspect-ratio: 1360 / 1180"
+    />
   </SplitHero>
 
   <section id="labs" class="wrap section">

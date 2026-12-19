@@ -5,11 +5,13 @@ import { journeys } from '../data/reset-journeys.json';
 
 interface Props {
   title: string;
+  /** Optional teal line under the heading (hub: "BioStacking: Your Wellness, Your Way"). */
+  subtitle?: string;
   text: string;
   tint: string;
   ids?: string[];
 }
-const { title, text, tint, ids } = Astro.props;
+const { title, subtitle, text, tint, ids } = Astro.props;
 const list = ids
   ? ids.map((id) => {
       const found = journeys.find((j) => j.id === id);
@@ -22,7 +24,8 @@ const list = ids
 <section id="menu" style={`background: var(--color-${tint}-tint)`}>
   <div class="wrap section">
     <h2 class="h2">{title}</h2>
-    <p class="intro">{text}</p>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    <p class:list={['intro', { 'after-subtitle': subtitle }]}>{text}</p>
     <ul>
       {list.map((j) => (
         <li>
@@ -33,9 +36,23 @@ const list = ids
           </div>
           <div class="body">
             <p class="display feeling">{j.feeling}</p>
-            <h3 class="title name">{j.name}</h3>
+            <h3 class="title name">
+              {j.name.map(([words, color], i) => (
+                <>
+                  {i > 0 && ' '}
+                  <span style={`color: var(--color-${color})`}>{words}</span>
+                </>
+              ))}
+            </h3>
             <p class="text">{j.description}</p>
-            <p class="suites">{j.suites}</p>
+            <p class="suites">
+              {j.suites.map(([words, color], i) => (
+                <>
+                  {i > 0 && ' '}
+                  <span style={`color: var(--color-${color})`}>{words}</span>
+                </>
+              ))}
+            </p>
           </div>
         </li>
       ))}
@@ -48,6 +65,17 @@ const list = ids
     font-size: var(--text-20);
     line-height: var(--leading-body);
     margin-top: var(--space-16);
+  }
+  .subtitle {
+    font-size: var(--text-21);
+    line-height: var(--leading-small);
+    color: var(--color-primary);
+    margin-top: var(--space-18);
+    font-weight: var(--weight-semibold);
+  }
+  .intro.after-subtitle {
+    margin-top: var(--space-8);
+    max-width: 36em;
   }
   ul {
     list-style: none;

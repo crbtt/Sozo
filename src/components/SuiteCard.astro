@@ -10,6 +10,7 @@ interface Props {
     name: string;
     room: string;
     accent: string;
+    cardAccent?: string;
     image: string;
     alt: string;
     tagline: string;
@@ -17,7 +18,7 @@ interface Props {
   };
 }
 const { suite } = Astro.props;
-const accent = `var(--color-${suite.accent})`;
+const accent = `var(--color-${suite.cardAccent ?? suite.accent})`;
 ---
 
 <a href={url(`/reset-suites/${suite.slug}/`)} class="suite-card" style={`--accent: ${accent}`}>

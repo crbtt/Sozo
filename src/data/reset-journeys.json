@@ -1,36 +1,69 @@
 {
-  "_comment": "Signature Reset Journeys: pairings of suites. 'bars' are the colored strips on each card (ember, aqua, sage).",
+  "_comment": "Signature Reset Journeys: pairings of suites. 'name' and 'suites' are lists of [words, color] parts, shown with a space between parts; colors are token names. 'bars' are the colored strips on each card (ember, aqua, sage).",
   "journeys": [
     {
       "id": "burnout",
       "feeling": "I feel depleted.",
-      "name": "Burnout Reset",
-      "description": "An invitation to replenish yourself, step away from life’s demands and make room for renewal.",
-      "suites": "Energy + Vagus Reset",
+      "name": [
+        ["BurnOut", "word-coral"],
+        ["ReSet", "word-aqua"]
+      ],
+      "description": "Give yourself permission to pause, replenish your energy and create space for renewed vitality.",
+      "suites": [
+        ["Energy", "word-orange"],
+        ["+", "word-purple"],
+        ["Vagus Reset", "beach"]
+      ],
       "bars": ["ember", "aqua"]
     },
     {
       "id": "calm",
       "feeling": "I need to unwind.",
-      "name": "Calm & Regulation",
-      "description": "A multisensory restorative experience for those seeking stillness, ease and a moment of calm.",
-      "suites": "Vagus + Grounding + Energy Reset",
+      "name": [
+        ["CaLm", "word-aqua"],
+        ["&", "word-purple"],
+        ["ReguLation", "word-rust"]
+      ],
+      "description": "Enjoy an immersive multi-sensory experience designed to promote inner calm, restorative rest and renewed vitality.",
+      "suites": [
+        ["Vagus", "beach"],
+        ["+", "word-purple"],
+        ["Grounding", "word-green"],
+        ["+", "word-purple"],
+        ["Energy Reset", "word-orange"]
+      ],
       "bars": ["aqua", "sage", "ember"]
     },
     {
       "id": "clarity",
       "feeling": "I feel stuck.",
-      "name": "Clarity & Momentum",
+      "name": [
+        ["ClaRity", "word-orange"],
+        ["&", "word-purple"],
+        ["MomenTum", "word-green"]
+      ],
       "description": "Create space to pause, reflect and reconnect with a sense of purpose and direction.",
-      "suites": "Energy + Grounding Reset",
+      "suites": [
+        ["Energy", "word-orange"],
+        ["+", "word-purple"],
+        ["Grounding Reset", "word-green"]
+      ],
       "bars": ["ember", "sage"]
     },
     {
       "id": "ground",
       "feeling": "I feel overwhelmed.",
-      "name": "Ground & Stabilize",
+      "name": [
+        ["GrouNd", "word-green"],
+        ["&", "word-purple"],
+        ["StabiLize", "beach"]
+      ],
       "description": "Step away from overstimulation and enjoy a supportive environment for rest and body awareness.",
-      "suites": "Grounding + Vagus Reset",
+      "suites": [
+        ["Grounding", "word-green"],
+        ["+", "word-purple"],
+        ["Vagus Reset", "beach"]
+      ],
       "bars": ["sage", "aqua"]
     }
   ]

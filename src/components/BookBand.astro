@@ -15,12 +15,14 @@ interface Props {
   bookLabel?: string;
   /** Adds a secondary "Give the Gift of Wellness" button. */
   gift?: boolean;
+  /** Book button link; defaults to the site-wide booking link. */
+  href?: string;
 }
-const { title, titleAccent, tint, text, bookLabel = 'Book a Reset Suite', gift = false } = Astro.props;
+const { title, titleAccent, tint, text, bookLabel = 'Book a Reset Suite', gift = false, href = bookHref } = Astro.props;
 ---
 
 <CtaBand id="book" title={title} titleAccent={titleAccent} text={text} tint={tint} gap="var(--space-30)">
-  <Button href={bookHref}>{bookLabel}</Button>
+  <Button href={href}>{bookLabel}</Button>
   {gift && (
     <Button href={bookHref} variant="secondary">
       Give the Gift of Wellness

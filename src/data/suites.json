@@ -1,8 +1,9 @@
 {
-  "_comment": "The four Reset Suites, in display order. 'accent' is the room's text color on light backgrounds (fire, earth, primary or sound); 'heroAccent' the room name's color on the dark hero; 'cardAccent' (optional) overrides 'accent' on the hub card. 'tint' is the suite's light band color (ember, sage, aqua or lavender). 'heroFit' is 'cover' (photo fills the hero panel) or 'whole' (the whole wide photo, centered). 'journeys' are ids from reset-journeys.json shown under 'Make it a journey'; leave empty to hide that section. 'closingTint' is the 'Ready for your reset?' band.",
+  "_comment": "The four Reset Suites, in display order. 'accent' is the room's text color on light backgrounds (fire, earth, primary or sound); 'heroAccent' the room name's color on the dark hero; 'cardAccent' (optional) overrides 'accent' on the hub card. 'tint' is the suite's light band color (ember, sage, aqua or lavender). 'heroFit' is 'cover' (photo fills the hero panel) or 'whole' (the whole wide photo, centered). 'journeys' are ids from reset-journeys.json shown under 'Make it a journey'; leave empty to hide that section. 'closingTint' is the 'Ready for your reset?' band. 'bookingUrl' is the suite's own online booking link, used on its page while config.bookingUrl is set.",
   "suites": [
     {
       "slug": "energy",
+      "bookingUrl": "https://sozowellnessinstitute.as.me/?appointmentType=101707109",
       "name": "The Energy Reset",
       "room": "The Fire Room",
       "accent": "fire",
@@ -22,6 +23,7 @@
     },
     {
       "slug": "grounding",
+      "bookingUrl": "https://sozowellnessinstitute.as.me/?appointmentType=101707128",
       "name": "The Grounding Reset",
       "room": "The Earth Room",
       "accent": "earth",
@@ -46,6 +48,7 @@
     },
     {
       "slug": "vagus",
+      "bookingUrl": "https://sozowellnessinstitute.as.me/?appointmentType=101707146",
       "name": "The Vagus Reset",
       "room": "The Beach Room",
       "accent": "primary",
@@ -71,6 +74,7 @@
     },
     {
       "slug": "sound",
+      "bookingUrl": "https://sozowellnessinstitute.as.me/?appointmentType=101707164",
       "name": "The Somatic Sound Reset",
       "room": "The Sound Room",
       "accent": "sound",

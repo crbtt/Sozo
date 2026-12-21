@@ -10,7 +10,7 @@ export const config = {
    * Only a link starting with https:// is used; then every "Book a Reset Suite"
    * button goes there and the "Online booking is coming soon" line disappears.
    */
-  bookingUrl: '',
+  bookingUrl: 'https://sozowellnessinstitute.as.me/',
   /** Intake form behind "Find your therapist" and "Schedule a … consultation". */
   intakeFormUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSeEMS2ufzmc4rc9c2h3apFbCn2vX39_0n_FJlcvLdI_xYJkag/viewform?usp=header',

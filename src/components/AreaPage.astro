@@ -28,13 +28,19 @@ const faqs = area.faqs.map((f) => ({
 <BaseLayout title={area.label} description={area.intro} path={`/therapy/${area.slug}/`} schema={[faqPage(faqs)]}>
   <section class="hero on-dark">
     <div class="wrap hero-inner">
-      <a href={url('/therapy/')} class="crumb">Therapy & areas of care</a>
+      <a href={url('/therapy/')} class="crumb">
+        Therapy & areas of care
+      </a>
       <h1>{area.heading}</h1>
       <p class="sub">{area.subheading}</p>
       <p class="intro">{area.intro}</p>
       <div class="actions">
-        <Button href={config.intakeFormUrl} variant="light">Request an appointment</Button>
-        <Button href={config.phone.href} variant="ghost">Call {config.phone.display}</Button>
+        <Button href={config.intakeFormUrl} variant="light">
+          Request an appointment
+        </Button>
+        <Button href={config.phone.href} variant="ghost">
+          Call {config.phone.display}
+        </Button>
       </div>
     </div>
   </section>
@@ -42,12 +48,16 @@ const faqs = area.faqs.map((f) => ({
   <section class="wrap section about">
     <div class="about-text">
       <p class="tagline">{area.tagline}</p>
-      {area.paragraphs.map((p) => <p class="para">{p}</p>)}
+      {area.paragraphs.map((p) => (
+        <p class="para">{p}</p>
+      ))}
     </div>
     <div class="about-list">
       <h2 class="title">{area.listTitle}</h2>
       <ul class="rules">
-        {area.list.map((item) => <li>{item}</li>)}
+        {area.list.map((item) => (
+          <li>{item}</li>
+        ))}
       </ul>
     </div>
   </section>
@@ -55,19 +65,20 @@ const faqs = area.faqs.map((f) => ({
   <section class="how">
     <div class="wrap section">
       <p class="eyebrow">{area.careEyebrow}</p>
-      <h2 class="h2">{area.careTitle}<em>{area.careAccent}</em></h2>
+      <h2 class="h2">
+        {area.careTitle}
+        <em>{area.careAccent}</em>
+      </h2>
       <ul class="path-cards">
-        {
-          area.cards.map((card) => (
-            <li style={`border-top-color: var(--color-${card.bar})`}>
-              <h3 class="title">{card.title}</h3>
-              <p>{card.text}</p>
-              <div class="path-link">
-                <TextLink href={card.path}>{card.linkLabel}</TextLink>
-              </div>
-            </li>
-          ))
-        }
+        {area.cards.map((card) => (
+          <li style={`border-top-color: var(--color-${card.bar})`}>
+            <h3 class="title">{card.title}</h3>
+            <p>{card.text}</p>
+            <div class="path-link">
+              <TextLink href={card.path}>{card.linkLabel}</TextLink>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -76,16 +87,16 @@ const faqs = area.faqs.map((f) => ({
     <p class="eyebrow">{area.waysEyebrow}</p>
     <h2 class="h2">{area.waysTitle}</h2>
     <div class="ways">
-      {
-        area.ways.map((way) => (
-          <div>
-            <h3 class="title">{way.title}</h3>
-            <p>{way.text}</p>
-          </div>
-        ))
-      }
+      {area.ways.map((way) => (
+        <div>
+          <h3 class="title">{way.title}</h3>
+          <p>{way.text}</p>
+        </div>
+      ))}
     </div>
-    <p class="team-link"><TextLink href="/#team">Meet our team</TextLink></p>
+    <p class="team-link">
+      <TextLink href="/#team">Meet our team</TextLink>
+    </p>
   </section>
 
   <section class="good-to-know">
@@ -94,14 +105,12 @@ const faqs = area.faqs.map((f) => ({
         <h2 class="h2">Good to know.</h2>
       </div>
       <div class="know-list">
-        {
-          faqs.map((f) => (
-            <div class="faq">
-              <h3>{f.question}</h3>
-              <p>{f.answer}</p>
-            </div>
-          ))
-        }
+        {faqs.map((f) => (
+          <div class="faq">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -111,13 +120,11 @@ const faqs = area.faqs.map((f) => ({
       <h2 class="h2">{area.relatedTitle}</h2>
     </div>
     <ul class="related-list">
-      {
-        area.related.map((link) => (
-          <li>
-            <a href={url(link.path)}>{link.label}</a>
-          </li>
-        ))
-      }
+      {area.related.map((link) => (
+        <li>
+          <a href={url(link.path)}>{link.label}</a>
+        </li>
+      ))}
     </ul>
   </section>
 
@@ -127,7 +134,9 @@ const faqs = area.faqs.map((f) => ({
     tint="lavender"
   >
     <Button href={config.intakeFormUrl}>Request an appointment</Button>
-    <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+    <Button href={config.phone.href} variant="secondary">
+      Call {config.phone.display}
+    </Button>
   </CtaBand>
 </BaseLayout>
 

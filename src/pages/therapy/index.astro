@@ -28,8 +28,9 @@ const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
       <h1>Find your path to <em>healing.</em></h1>
       <p class="sub">Psychotherapy and psychiatric care in Sewickley, Pennsylvania</p>
       <p class="intro">
-        Explore our areas of care and discover the support that’s right for you. We serve Sewickley, Wexford and
-        Cranberry, and take most major health insurances.
+        Explore our areas of care and discover the support that’s right for you. We serve Sewickley,{' '}
+        <a href={url('/therapy/wexford/')}>Wexford</a> and <a href={url('/therapy/cranberry-township/')}>Cranberry</a>,
+        and take most major health insurances.
       </p>
       <p class="coverage">
         Insurance plans we accept include {insurancePlans}. Self-pay is {selfPayRate} per psychotherapy session and
@@ -175,6 +176,9 @@ const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
     line-height: var(--leading-body);
     color: var(--color-on-dark);
     max-width: 34em;
+  }
+  .intro a {
+    color: inherit;
   }
   .actions {
     margin-top: var(--space-32);

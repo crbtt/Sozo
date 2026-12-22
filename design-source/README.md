@@ -47,6 +47,8 @@ They were exported from a design canvas. They are reference material, not produc
 | `TherapyTransitions.dc.html` | Life Transitions | `/therapy/life-transitions/` |
 | `TherapyPsychiatric.dc.html` | Psychiatric Care & Medication Management | `/therapy/psychiatric-care/` |
 | `TherapyMindBody.dc.html` | Mind-Body Care | `/therapy/mind-body-care/` |
+| `AreaWexford.dc.html` | Therapy near Wexford | `/therapy/wexford/` |
+| `AreaCranberry.dc.html` | Therapy near Cranberry Township | `/therapy/cranberry-township/` |
 | `TherapyAcupuncture.dc.html` | Acupuncture | `/therapy/acupuncture/` |
 | `TherapyReflexology.dc.html` | Reflexology | `/therapy/reflexology/` |
 | `TherapyCBT.dc.html` | Cognitive Behavioral Therapy (CBT) | `/therapy/cognitive-behavioral-therapy/` |

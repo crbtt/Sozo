@@ -46,6 +46,8 @@ export const designedPages = [
   { path: 'therapy/solution-focused-therapy/', ref: 'TherapySolutionFocused' },
   { path: 'therapy/emotionally-focused-therapy/', ref: 'TherapyEFT' },
   { path: 'therapy/sound-bath-therapy/', ref: 'TherapySoundBath' },
+  { path: 'therapy/wexford/', ref: 'AreaWexford' },
+  { path: 'therapy/cranberry-township/', ref: 'AreaCranberry' },
 ];
 
 export const otherPages: string[] = ['styleguide/', '404.html'];

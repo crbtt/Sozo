@@ -1,5 +1,5 @@
 {
-  "_comment": "Old-site paths and where they now live. Data for the final host's 301 rules; nothing is generated from this file. See docs/DEPLOY.md.",
+  "_comment": "Old-site paths and where they now live. Data for the final host's 301 rules; nothing is generated from this file. See docs/DEPLOY.md. The old site's grounding and energy addresses are swapped: each page shows the other suite.",
   "redirects": [
     {
       "from": "/anxiety",
@@ -32,6 +32,114 @@
     {
       "from": "/sound-bath-therapy",
       "to": "/therapy/sound-bath-therapy/"
+    },
+    {
+      "from": "/home",
+      "to": "/"
+    },
+    {
+      "from": "/new-page",
+      "to": "/#team"
+    },
+    {
+      "from": "/client-login",
+      "to": "https://www.therapyportal.com/p/sozowellness15143/"
+    },
+    {
+      "from": "/mental-health-services",
+      "to": "/therapy/"
+    },
+    {
+      "from": "/person-centered-therapy",
+      "to": "/therapy/individual-therapy/"
+    },
+    {
+      "from": "/solution-focused-therapy",
+      "to": "/therapy/individual-therapy/"
+    },
+    {
+      "from": "/new-page-5",
+      "to": "/therapy/somatic-therapy/"
+    },
+    {
+      "from": "/new-page-4",
+      "to": "/therapy/sound-bath-therapy/"
+    },
+    {
+      "from": "/couples-therapy",
+      "to": "/therapy/couples-counseling/"
+    },
+    {
+      "from": "/parents-adult-offspring-reconciliation",
+      "to": "/relationship-lab/reconnection/"
+    },
+    {
+      "from": "/new-page-3",
+      "to": "/relationship-lab/family/"
+    },
+    {
+      "from": "/622565575273",
+      "to": "/relationship-lab/parenting/"
+    },
+    {
+      "from": "/new-page-1",
+      "to": "/relationship-lab/leadership/"
+    },
+    {
+      "from": "/new-page-2",
+      "to": "/relationship-lab/academy/"
+    },
+    {
+      "from": "/sozo-menu",
+      "to": "/reset-suites/"
+    },
+    {
+      "from": "/grounding-experience-rest-restore-reconnect",
+      "to": "/reset-suites/energy/"
+    },
+    {
+      "from": "/energy-experience-activate-motivate-recharge",
+      "to": "/reset-suites/grounding/"
+    },
+    {
+      "from": "/vagus-reset-experience-restore-calm-reconnect-and-renew",
+      "to": "/reset-suites/vagus/"
+    },
+    {
+      "from": "/burnout-reset",
+      "to": "/reset-suites/#menu"
+    },
+    {
+      "from": "/new-page-28",
+      "to": "/reset-suites/#menu"
+    },
+    {
+      "from": "/ground-stabilize",
+      "to": "/reset-suites/#menu"
+    },
+    {
+      "from": "/new-page-6",
+      "to": "/reset-suites/#menu"
+    },
+    {
+      "from": "/virginia-corbett-lpc",
+      "to": "/team/virginia-corbett/"
+    },
+    {
+      "from": "/anna-edwards-lpc",
+      "to": "/team/anna-edwards/"
+    },
+    {
+      "from": "/ginneene-barone",
+      "to": "/team/ginneene-barone/"
+    },
+    {
+      "from": "/victoria-kunselman",
+      "to": "/team/victoria-kunselman/"
+    },
+    {
+      "from": "/phoebe-schweers",
+      "to": "/#team"
     }
   ]
 }

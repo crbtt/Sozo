@@ -39,7 +39,7 @@ Things to know:
    | `SITE_BASE`  | `/`                              | The folder the site lives in (`/Sozo` on the preview)                                                            |
    | `PRE_LAUNCH` | `false`                          | `true` hides every page from search engines and blocks crawlers in `robots.txt`. Set `false` only on launch day. |
 
-3. **Redirects.** `src/data/redirects.json` lists the old site's addresses (`/anxiety`, `/depression-therapy`, `/trauma-therapy`, `/grief-therapy`, `/adhd-treatment`) and where each now lives. Add each one to the host's redirect rules as a permanent (**301**) redirect, so old links and search results keep working.
+3. **Redirects.** `src/data/redirects.json` lists every page address in the old site's sitemap and where each now lives. Add each one to the host's redirect rules as a permanent (**301**) redirect, so old links and search results keep working.
 
 4. **Error page.** Tell the host to serve `404.html` for missing pages (most static hosts do this automatically).
 

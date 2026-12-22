@@ -14,8 +14,8 @@ export const config = {
   /** Intake form behind "Find your therapist" and "Schedule a … consultation". */
   intakeFormUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSeEMS2ufzmc4rc9c2h3apFbCn2vX39_0n_FJlcvLdI_xYJkag/viewform?usp=header',
-  /** Placeholder: /client-login lives on the current site only. Replace with the portal provider's URL. */
-  clientPortalUrl: 'https://sozowellness.institute/client-login',
+  /** The practice's TherapyPortal (TherapyNotes) page, where clients log in. */
+  clientPortalUrl: 'https://www.therapyportal.com/p/sozowellness15143/',
   /** Insurance plans named on the Therapy pages and in the FAQ. */
   insurancePlans:
     'Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan',

@@ -31,7 +31,7 @@ Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 - **Preview server:** `astro preview` detaches itself in the cloud build environment, so tests use `scripts/serve.mjs`, a tiny dependency-free static server that mimics a static host (base path, trailing-slash redirects, `404.html`).
 - **Sitemap** is a 20-line endpoint (`src/pages/sitemap.xml.ts`) rather than `@astrojs/sitemap`, so it can always use the canonical domain and leave out the style guide and 404 without another dependency.
 - **robots.txt** only takes effect at a domain root, so on the `/Sozo/` preview `noindex` is what hides the pages.
-- **Client portal link** (`clientPortalUrl` in `src/config.ts`) is a placeholder until the provider's login URL is known.
+- **Client portal link** (`clientPortalUrl` in `src/config.ts`) goes straight to the practice's TherapyPortal page.
 
 ## Lighthouse (mobile, `/Sozo` preview build, served locally)
 

@@ -30,12 +30,7 @@
         "Psychodynamic psychotherapy",
         "Trauma-informed care"
       ],
-      "clinicians": [
-        "virginia-corbett",
-        "anna-edwards",
-        "ginneene-barone",
-        "lindsay-deiley"
-      ],
+      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley"],
       "matchNote": false,
       "related": [
         {
@@ -72,13 +67,7 @@
       "heading": "From overwhelm to inner calm.",
       "subheading": "Anxiety and stress therapy in Sewickley, Pennsylvania",
       "topic": "anxiety",
-      "clinicians": [
-        "anna-edwards",
-        "lindsay-deiley",
-        "ginneene-barone",
-        "virginia-corbett",
-        "victoria-kunselman"
-      ],
+      "clinicians": ["anna-edwards", "lindsay-deiley", "ginneene-barone", "virginia-corbett", "victoria-kunselman"],
       "matchNote": false,
       "related": [
         {
@@ -116,13 +105,7 @@
       "heading": "When everything feels heavy.",
       "subheading": "Depression counseling in Sewickley, Pennsylvania",
       "topic": "depression",
-      "clinicians": [
-        "virginia-corbett",
-        "anna-edwards",
-        "ginneene-barone",
-        "lindsay-deiley",
-        "victoria-kunselman"
-      ],
+      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley", "victoria-kunselman"],
       "matchNote": true,
       "related": [
         {
@@ -180,11 +163,7 @@
         "Mind-body approaches",
         "The SoZo Reset Suites"
       ],
-      "clinicians": [
-        "anna-edwards",
-        "ginneene-barone",
-        "virginia-corbett"
-      ],
+      "clinicians": ["anna-edwards", "ginneene-barone", "virginia-corbett"],
       "matchNote": true,
       "related": [
         {
@@ -217,13 +196,7 @@
       "heading": "Healing at your own pace.",
       "subheading": "Trauma therapy near Pittsburgh, in Sewickley, Pennsylvania",
       "topic": "trauma",
-      "clinicians": [
-        "lindsay-deiley",
-        "anna-edwards",
-        "ginneene-barone",
-        "virginia-corbett",
-        "jamie-schlier"
-      ],
+      "clinicians": ["lindsay-deiley", "anna-edwards", "ginneene-barone", "virginia-corbett", "jamie-schlier"],
       "matchNote": false,
       "related": [
         {
@@ -260,10 +233,7 @@
       "heading": "Work with your brain, not against it.",
       "subheading": "Adult ADHD support near Pittsburgh, in Sewickley, Pennsylvania",
       "topic": "adhd",
-      "clinicians": [
-        "victoria-kunselman",
-        "anna-edwards"
-      ],
+      "clinicians": ["victoria-kunselman", "anna-edwards"],
       "matchNote": true,
       "related": [
         {
@@ -320,9 +290,7 @@
         "Patient education and shared decision-making",
         "Mind-body integration"
       ],
-      "clinicians": [
-        "victoria-kunselman"
-      ],
+      "clinicians": ["victoria-kunselman"],
       "matchNote": false,
       "related": [
         {
@@ -373,12 +341,7 @@
         "CBT is structured but individualized: collaborative, goal-oriented and tailored to you. You learn practical skills you can use between sessions and long after therapy ends."
       ],
       "helpsTitle": "What we can help with",
-      "helpsWith": [
-        "Anxiety and worry",
-        "Depression and low mood",
-        "Stress",
-        "Life transitions"
-      ],
+      "helpsWith": ["Anxiety and worry", "Depression and low mood", "Stress", "Life transitions"],
       "howEyebrow": "How we work",
       "howTitle": "Practical skills, ",
       "howAccent": "lasting change.",
@@ -388,9 +351,7 @@
         "Behavioral activation",
         "Goal-setting and practice between sessions"
       ],
-      "clinicians": [
-        "ginneene-barone"
-      ],
+      "clinicians": ["ginneene-barone"],
       "matchNote": false,
       "related": [
         {
@@ -439,12 +400,7 @@
         "You explore thoughts, emotions and life experiences at your own pace. We gently bring in skill-building and emotional processing to increase self-awareness, regulate the nervous system and shift patterns that may be contributing to distress."
       ],
       "helpsTitle": "What we can help with",
-      "helpsWith": [
-        "Anxiety",
-        "Depression",
-        "Relationship challenges",
-        "Life transitions"
-      ],
+      "helpsWith": ["Anxiety", "Depression", "Relationship challenges", "Life transitions"],
       "howEyebrow": "How we work",
       "howTitle": "Collaborative, and ",
       "howAccent": "shaped around you.",
@@ -455,12 +411,7 @@
         "Attachment theory",
         "Aspects of Acceptance and Commitment Therapy (ACT)"
       ],
-      "clinicians": [
-        "virginia-corbett",
-        "anna-edwards",
-        "ginneene-barone",
-        "lindsay-deiley"
-      ],
+      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley"],
       "matchNote": false,
       "related": [
         {
@@ -509,12 +460,7 @@
         "Through collaborative conversation and targeted questions, you identify goals, recognize the strengths you already have and develop practical, solution-oriented strategies."
       ],
       "helpsTitle": "What we can help with",
-      "helpsWith": [
-        "Short-term, goal-oriented support",
-        "Life transitions",
-        "Stress",
-        "Feeling “stuck”"
-      ],
+      "helpsWith": ["Short-term, goal-oriented support", "Life transitions", "Stress", "Feeling “stuck”"],
       "howEyebrow": "How we work",
       "howTitle": "Clear goals, ",
       "howAccent": "practical steps.",
@@ -525,10 +471,7 @@
         "Aspects of Acceptance and Commitment Therapy (ACT)",
         "Person-centered and strengths-based approaches"
       ],
-      "clinicians": [
-        "virginia-corbett",
-        "anna-edwards"
-      ],
+      "clinicians": ["virginia-corbett", "anna-edwards"],
       "matchNote": false,
       "related": [
         {
@@ -590,9 +533,7 @@
         "Practical relationship skills",
         "Experiential exercises"
       ],
-      "clinicians": [
-        "virginia-corbett"
-      ],
+      "clinicians": ["virginia-corbett"],
       "matchNote": true,
       "related": [
         {
@@ -648,9 +589,7 @@
         "Practical relationship skills",
         "Signature program: Rediscovering Us"
       ],
-      "clinicians": [
-        "virginia-corbett"
-      ],
+      "clinicians": ["virginia-corbett"],
       "matchNote": true,
       "related": [
         {
@@ -702,9 +641,7 @@
         "Practical relationship skills",
         "Spiritually integrated counseling, when desired"
       ],
-      "clinicians": [
-        "virginia-corbett"
-      ],
+      "clinicians": ["virginia-corbett"],
       "matchNote": true,
       "related": [
         {
@@ -755,9 +692,7 @@
         "Experiential exercises",
         "Practical relationship skills"
       ],
-      "clinicians": [
-        "virginia-corbett"
-      ],
+      "clinicians": ["virginia-corbett"],
       "matchNote": true,
       "related": [
         {
@@ -872,9 +807,7 @@
         "Signature program: The Communication Reset",
         "Practical relationship skills"
       ],
-      "clinicians": [
-        "virginia-corbett"
-      ],
+      "clinicians": ["virginia-corbett"],
       "matchNote": true,
       "related": [
         {
@@ -908,11 +841,7 @@
       "heading": "Room for what you’ve lost.",
       "subheading": "Grief counseling in Sewickley, Pennsylvania",
       "topic": "grief",
-      "clinicians": [
-        "lindsay-deiley",
-        "virginia-corbett",
-        "anna-edwards"
-      ],
+      "clinicians": ["lindsay-deiley", "virginia-corbett", "anna-edwards"],
       "matchNote": true,
       "related": [
         {
@@ -966,11 +895,7 @@
         "Strengths-based counseling",
         "Personal development and professional coaching"
       ],
-      "clinicians": [
-        "virginia-corbett",
-        "ginneene-barone",
-        "lindsay-deiley"
-      ],
+      "clinicians": ["virginia-corbett", "ginneene-barone", "lindsay-deiley"],
       "matchNote": true,
       "related": [
         {
@@ -1023,10 +948,7 @@
         "Integrative psychotherapy",
         "Mind-body approaches"
       ],
-      "clinicians": [
-        "lindsay-deiley",
-        "virginia-corbett"
-      ],
+      "clinicians": ["lindsay-deiley", "virginia-corbett"],
       "matchNote": false,
       "related": [
         {
@@ -1079,12 +1001,7 @@
         "Acupuncture and reflexology",
         "The SoZo Reset Suites"
       ],
-      "clinicians": [
-        "lindsay-deiley",
-        "anna-edwards",
-        "virginia-corbett",
-        "jamie-schlier"
-      ],
+      "clinicians": ["lindsay-deiley", "anna-edwards", "virginia-corbett", "jamie-schlier"],
       "matchNote": false,
       "related": [
         {
@@ -1139,9 +1056,7 @@
         "Trauma-informed psychotherapy",
         "Relational psychotherapy"
       ],
-      "clinicians": [
-        "lindsay-deiley"
-      ],
+      "clinicians": ["lindsay-deiley"],
       "matchNote": false,
       "related": [
         {
@@ -1193,10 +1108,7 @@
         "Cognitive Behavioral Therapy (CBT)",
         "Person-centered therapy"
       ],
-      "clinicians": [
-        "ginneene-barone",
-        "virginia-corbett"
-      ],
+      "clinicians": ["ginneene-barone", "virginia-corbett"],
       "matchNote": false,
       "related": [
         {
@@ -1268,10 +1180,7 @@
           "bar": "sage"
         }
       ],
-      "clinicians": [
-        "jamie-schlier",
-        "kelly-penz"
-      ],
+      "clinicians": ["jamie-schlier", "kelly-penz"],
       "teamTitle": "Meet Jamie and Kelly",
       "matchNote": false,
       "related": [
@@ -1340,9 +1249,7 @@
         "Somatic approaches",
         "Tao of Trauma-informed care"
       ],
-      "clinicians": [
-        "jamie-schlier"
-      ],
+      "clinicians": ["jamie-schlier"],
       "matchNote": false,
       "related": [
         {
@@ -1408,9 +1315,7 @@
         "A calm, private room",
         "Questions before your visit? Just call us"
       ],
-      "clinicians": [
-        "kelly-penz"
-      ],
+      "clinicians": ["kelly-penz"],
       "matchNote": false,
       "related": [
         {

@@ -3,8 +3,11 @@ import { PRE_LAUNCH } from 'astro:env/server';
 
 export const config = {
   name: 'soZo Wellness Institute',
-  /** Final public address. Canonical URLs, Open Graph, sitemap and JSON-LD always use it. */
-  canonicalDomain: 'https://sozowellness.institute',
+  /**
+   * Final public address. Canonical URLs, Open Graph, sitemap and JSON-LD always use it.
+   * www, like the old Squarespace site; the bare domain redirects here (see docs/DEPLOY.md).
+   */
+  canonicalDomain: 'https://www.sozowellness.institute',
   /**
    * Online booking for the Reset Suites. Leave empty to book by phone.
    * Only a link starting with https:// is used; then every "Book a Reset Suite"
@@ -14,7 +17,7 @@ export const config = {
   /** Intake form behind "Begin your journey", "Request an appointment" and "Schedule a … consultation". */
   intakeFormUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSeEMS2ufzmc4rc9c2h3apFbCn2vX39_0n_FJlcvLdI_xYJkag/viewform?usp=header',
-  /** The practice's TherapyPortal (TherapyNotes) page, where clients log in. */
+  /** Client portal (TherapyNotes). The old site's /client-login redirects here too: keep src/data/redirects.json in step. */
   clientPortalUrl: 'https://www.therapyportal.com/p/sozowellness15143/',
   /** Insurance plans named on the Therapy pages and in the FAQ. */
   insurancePlans:

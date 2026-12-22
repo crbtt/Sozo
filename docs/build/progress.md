@@ -6,18 +6,22 @@ The build follows `docs/claude-code-prompt.md`. `docs/build/pages.json` is the c
 
 **Build complete.** All 48 entries in `pages.json` pass. Built in the order the prompt sets (scaffold → header/footer/menu → homepage → Labs → Suites → topic pages → 404 and style guide → SEO and pre-launch lock → workflows and docs), with checks after each step.
 
-Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
+Since then the site has grown to 48 designed pages (Therapy hub and 28 therapy and area pages, six team bios), each with a design in `design-source/pages/` and a visual test.
+
+Last full run (22 December 2026, both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 
 - `npm run check` (astro check): 0 errors, 0 warnings
 - `npm run format:check`: clean
 - `npm run test:links`: no broken links, anchors or assets, nothing outside the base path
-- `npx playwright test`: axe (390px and 1360px, every page), keyboard, mobile menu, video and reduced motion, privacy (no third-party requests), `noindex` and crisis notice on every page, no horizontal overflow at 390/768/1024/1140/1141/1440
-- `npm run test:visual`, 1360px against `tests/design-refs/`: all 13 designed pages at most 0.11% pixel difference with identical heights. The homepage's 0.11% was the video pause button, since removed; Reset Suites hub 0.01%; every other page 0.00%.
+- `npx playwright test` (366 tests): axe (390px and 1360px, every page), keyboard, mobile menu, video and reduced motion, privacy (no third-party requests), `noindex` and crisis notice on every page, no horizontal overflow at 390/768/1024/1140/1141/1440, every old-site redirect and security header, no CSP violations
+- Visual, 1360px against references from `npm run refs`: all 48 designed pages within 0.45% pixel difference, every page the same height as its design.
+
+`check.yml` runs all of this on every pull request and every push to `main`.
 
 ## Decisions
 
 - **Git branch:** this cloud session must push to `claude/charming-rubin-lylf36`, so that branch is used instead of `build-site`. The pull request into `main` comes from it.
-- **Reference renders:** the render script also removes the `<video>` elements, so references show the poster images rather than whichever video frame happened to decode. The visual tests run with `prefers-reduced-motion: reduce`, which shows the same posters in the build. Fonts load from Google Fonts during rendering only (refs are a dev tool, not part of the site).
+- **Reference renders:** the render script also removes the `<video>` elements, so references show the poster images rather than whichever video frame happened to decode. The visual tests run with `prefers-reduced-motion: reduce`, which shows the same posters in the build. Fonts load from Google Fonts during rendering only (refs are a dev tool, not part of the site). The designs' `<sc-if value="{{ bookByPhone }}">` blocks ("Online booking is coming soon") follow `bookingUrl` in `src/config.ts`, as the site does, so redraw the references after changing it.
 - **Reference heights** are 2–3% shorter than the design tool's `$preview` heights. The `$preview` value is the design-tool frame size, not the content height; the rendered content is what's compared.
 - **Playwright** is pinned to 1.63.0 to match the browser preinstalled in the build environment. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` can point the scripts at a preinstalled Chromium.
 - **"What brings you here?" links.** The design links five items to the old site (`sozowellness.institute/anxiety` etc.). They will link to the new `/therapy/*/` pages instead; the old URLs go into `redirects.json`.
@@ -31,7 +35,7 @@ Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 - **Preview server:** `astro preview` detaches itself in the cloud build environment, so tests use `scripts/serve.mjs`, a tiny dependency-free static server that mimics a static host (base path, trailing-slash redirects, `404.html`).
 - **Sitemap** is a 20-line endpoint (`src/pages/sitemap.xml.ts`) rather than `@astrojs/sitemap`, so it can always use the canonical domain and leave out the style guide and 404 without another dependency.
 - **robots.txt** only takes effect at a domain root, so on the `/Sozo/` preview `noindex` is what hides the pages.
-- **Client portal link** (`clientPortalUrl` in `src/config.ts`) goes straight to the practice's TherapyPortal page.
+- **Client portal link** (`clientPortalUrl` in `src/config.ts`) is the practice's TherapyNotes portal; the old `/client-login` address redirects there.
 
 ## Lighthouse (mobile, `/Sozo` preview build, served locally)
 
@@ -43,7 +47,11 @@ Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 
 SEO is 66 only because of the deliberate pre-launch `noindex`. Built with `PRE_LAUNCH=false`, SEO is 100 on all three.
 
-## Ideas noted, not built
+## Hosting decisions (December 2026)
 
-- Hash-based CSP: Astro inlines the menu and video scripts; a host that supports hashes could drop `'unsafe-inline'` from `script-src` (see `docs/DEPLOY.md`).
-- Generating the final host's redirect file from `src/data/redirects.json` once the host is chosen.
+- **Host: Cloudflare, Workers with static assets** (free plan), which Cloudflare now recommends over Pages for new static sites. The domain stays registered at Squarespace; only its nameservers move. See `docs/DEPLOY.md`.
+- **Canonical address is `https://www.sozowellness.institute`**, matching the old Squarespace site and what search engines already have; the bare domain 301s to www (a Cloudflare Redirect Rule, not code).
+- **Redirects cover the whole old site:** all 35 pages in the Squarespace sitemap map to their closest new page. Pages with no new equivalent go to the matching hub or section (`/therapy/`, `/#team`, `/reset-suites/#menu`). The mapping awaits the owner's review.
+- **`_redirects` and `_headers` are generated** by `integrations/host-files.mjs` after each build (Astro skips `_` files in `src/pages/`, and the CSP hashes need the built HTML). The build fails on a redirect to a missing page or anchor.
+- **Hash-based CSP:** `script-src` lists the SHA-256 of each inline script (two, site-wide) instead of `'unsafe-inline'`. `style-src` keeps `'unsafe-inline'` for `style` attributes and Astro's inline `<style>`.
+- **Verified against Cloudflare's runtime** with `wrangler dev` (redirects, trailing slashes, 404, headers, menu and videos under the CSP). The test server mimics the same rules so CI covers them.

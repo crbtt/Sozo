@@ -12,8 +12,10 @@ interface Props {
   id?: string;
   /** Space above the buttons (design: 32px on Lab pages, 30px on Suites). */
   gap?: string;
+  /** Space above the paragraph (design: 18px; 16px on the Reset Suites hub). */
+  textGap?: string;
 }
-const { title, titleAccent, text, note, tint, id, gap = 'var(--space-32)' } = Astro.props;
+const { title, titleAccent, text, note, tint, id, gap = 'var(--space-32)', textGap = 'var(--space-18)' } = Astro.props;
 ---
 
 <section id={id} style={`background: var(--color-${tint}-tint)`}>
@@ -27,7 +29,11 @@ const { title, titleAccent, text, note, tint, id, gap = 'var(--space-32)' } = As
         title
       )}
     </h2>
-    {text && <p class="text">{text}</p>}
+    {text && (
+      <p class="text" style={`margin-top: ${textGap}`}>
+        {text}
+      </p>
+    )}
     {note && <p class="note">{note}</p>}
     <div class="actions" style={`margin-top: ${gap}`}>
       <slot />
@@ -43,7 +49,6 @@ const { title, titleAccent, text, note, tint, id, gap = 'var(--space-32)' } = As
   .text {
     font-size: var(--text-20);
     line-height: var(--leading-body);
-    margin-top: var(--space-18);
     max-width: 36em;
   }
   .note {

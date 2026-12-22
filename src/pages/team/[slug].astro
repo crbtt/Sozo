@@ -15,10 +15,7 @@ import { bioLinks } from '../../data/specialties.json';
 const specialtyHref = (item: string) => (bioLinks as Record<string, string | undefined>)[item];
 
 export function getStaticPaths() {
-  return [
-    ...founders.map((person) => ({ person, wide: true })),
-    ...team.map((person) => ({ person, wide: false })),
-  ]
+  return [...founders.map((person) => ({ person, wide: true })), ...team.map((person) => ({ person, wide: false }))]
     .filter(({ person }) => 'slug' in person && 'bio' in person)
     .map(({ person, wide }) => ({
       params: { slug: (person as { slug: string }).slug },
@@ -48,16 +45,13 @@ const personSchema = {
 };
 ---
 
-<BaseLayout
-  title={bio.heading}
-  description={description}
-  path={`/team/${person.slug}/`}
-  schema={[personSchema]}
->
+<BaseLayout title={bio.heading} description={description} path={`/team/${person.slug}/`} schema={[personSchema]}>
   <section class="hero on-dark">
     <div class="wrap hero-inner">
       <div class="hero-text">
-        <a href={url('/#team')} class="crumb">Our team</a>
+        <a href={url('/#team')} class="crumb">
+          Our team
+        </a>
         <h1>{bio.heading}</h1>
         <p class="role">{bio.role}</p>
       </div>
@@ -78,7 +72,9 @@ const personSchema = {
 
   <section class="wrap section about">
     <div class="paragraphs">
-      {bio.paragraphs.map((p) => <p>{p}</p>)}
+      {bio.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
     </div>
     <div class="lists">
       {bio.lists.map((list) => (
@@ -99,11 +95,17 @@ const personSchema = {
     <div class="wrap section">
       <h2 class="h2">Book with {firstName}</h2>
       <p class="book-text">
-        Call <a href={config.phone.href} class="phone">{config.phone.display}</a> {bio.bookText}
+        Call{' '}
+        <a href={config.phone.href} class="phone">
+          {config.phone.display}
+        </a>{' '}
+        {bio.bookText}
       </p>
       <div class="book-button">
         <Button href={config.phone.href}>Call to book</Button>
-        <Button href={config.intakeFormUrl} variant="secondary">Request an appointment</Button>
+        <Button href={config.intakeFormUrl} variant="secondary">
+          Request an appointment
+        </Button>
       </div>
     </div>
   </section>

@@ -17,15 +17,13 @@ const bars = ['sage', 'lavender', 'aqua'];
 const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
 ---
 
-<BaseLayout
-  title="Therapy"
-  description="Explore therapy at soZo Wellness Institute in Sewickley, PA."
-  path="/therapy/"
->
+<BaseLayout title="Therapy" description="Explore therapy at soZo Wellness Institute in Sewickley, PA." path="/therapy/">
   <section class="hero on-dark">
     <div class="wrap hero-inner">
       <p class="kicker">Therapy at SoZo Wellness Institute</p>
-      <h1>Find your path to <em>healing.</em></h1>
+      <h1>
+        Find your path to <em>healing.</em>
+      </h1>
       <p class="sub">Psychotherapy and psychiatric care in Sewickley, Pennsylvania</p>
       <p class="intro">
         Explore our areas of care and discover the support that’s right for you. We serve Sewickley,{' '}
@@ -37,8 +35,12 @@ const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
         {psychiatricSelfPayRate} per psychiatric session. Sessions are available in person or by telehealth.
       </p>
       <div class="actions">
-        <Button href="/#team" variant="light">Find your therapist</Button>
-        <Button href={config.phone.href} variant="ghost">Call {config.phone.display}</Button>
+        <Button href="/#team" variant="light">
+          Find your therapist
+        </Button>
+        <Button href={config.phone.href} variant="ghost">
+          Call {config.phone.display}
+        </Button>
       </div>
     </div>
   </section>
@@ -51,31 +53,29 @@ const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
           <h2 class="h2">Care for every part of you.</h2>
         </div>
         <p class="areas-text">
-          Select an area to see our specialties. Whether you’re navigating a difficult season, seeking deeper
-          connection or ready for change, there is a place for you here.
+          Select an area to see our specialties. Whether you’re navigating a difficult season, seeking deeper connection
+          or ready for change, there is a place for you here.
         </p>
       </div>
       <ul class="area-list">
-        {
-          areas.map((area, i) => (
-            <li style={`border-top-color: var(--color-${bars[i % 3]})`}>
-              <details>
-                <summary>
-                  <h3 class="title">{area.name}</h3>
-                  <span class="keywords">{area.keywords}</span>
-                  <span class="see">See specialties</span>
-                </summary>
-                <ul>
-                  {area.links.map((link) => (
-                    <li>
-                      <a href={url(link.path)}>{link.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-          ))
-        }
+        {areas.map((area, i) => (
+          <li style={`border-top-color: var(--color-${bars[i % 3]})`}>
+            <details>
+              <summary>
+                <h3 class="title">{area.name}</h3>
+                <span class="keywords">{area.keywords}</span>
+                <span class="see">See specialties</span>
+              </summary>
+              <ul>
+                {area.links.map((link) => (
+                  <li>
+                    <a href={url(link.path)}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -83,7 +83,9 @@ const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
   <section class="wrap section psych">
     <div class="psych-text">
       <p class="eyebrow">Psychiatric care</p>
-      <h2 class="h2">Therapy and medication management, <em>under one roof.</em></h2>
+      <h2 class="h2">
+        Therapy and medication management, <em>under one roof.</em>
+      </h2>
       <p class="psych-lede">
         Our board-certified psychiatric nurse practitioner offers psychiatric evaluation and, when appropriate,
         medication management, coordinated with your therapy.
@@ -108,8 +110,8 @@ const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
       <p class="eyebrow">Our clinicians</p>
       <h2 class="h2">Find the right fit.</h2>
       <p class="team-text">
-        Each member of our team brings their own perspective and specialties. Read their bios, or tell us what
-        you’re looking for and we’ll help match you.
+        Each member of our team brings their own perspective and specialties. Read their bios, or tell us what you’re
+        looking for and we’ll help match you.
       </p>
       <ClinicianCards
         slugs={[
@@ -131,7 +133,9 @@ const { insurancePlans, selfPayRate, psychiatricSelfPayRate } = config;
     tint="lavender"
   >
     <Button href={config.intakeFormUrl}>Begin your journey</Button>
-    <Button href={config.phone.href} variant="secondary">Call {config.phone.display}</Button>
+    <Button href={config.phone.href} variant="secondary">
+      Call {config.phone.display}
+    </Button>
   </CtaBand>
 </BaseLayout>
 

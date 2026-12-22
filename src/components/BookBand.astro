@@ -1,6 +1,7 @@
 ---
 // Reset Suite booking band: heading, Book button, phone note and the safety notes.
-// The hub adds a paragraph, a gift button and an accent at the end of its heading.
+// The hub adds a paragraph (16px below the heading, as designed), a gift button and an accent
+// at the end of its heading.
 import CtaBand from './CtaBand.astro';
 import Button from './Button.astro';
 import BookingNote from './BookingNote.astro';
@@ -17,14 +18,35 @@ interface Props {
   gift?: boolean;
   /** Book button link; defaults to the site-wide booking link. */
   href?: string;
+  /** Buttons with 26px side padding (the hub's design). */
+  narrowButtons?: boolean;
 }
-const { title, titleAccent, tint, text, bookLabel = 'Book a Reset Suite', gift = false, href = bookHref } = Astro.props;
+const {
+  title,
+  titleAccent,
+  tint,
+  text,
+  bookLabel = 'Book a Reset Suite',
+  gift = false,
+  href = bookHref,
+  narrowButtons = false,
+} = Astro.props;
 ---
 
-<CtaBand id="book" title={title} titleAccent={titleAccent} text={text} tint={tint} gap="var(--space-30)">
-  <Button href={href}>{bookLabel}</Button>
+<CtaBand
+  id="book"
+  title={title}
+  titleAccent={titleAccent}
+  text={text}
+  tint={tint}
+  gap="var(--space-30)"
+  textGap="var(--space-16)"
+>
+  <Button href={href} narrow={narrowButtons}>
+    {bookLabel}
+  </Button>
   {gift && (
-    <Button href={bookHref} variant="secondary">
+    <Button href={bookHref} variant="secondary" narrow={narrowButtons}>
       Give the Gift of Wellness
     </Button>
   )}

@@ -1,145 +1,180 @@
 {
-  "_comment": "Old-site paths and where they now live. Data for the final host's 301 rules; nothing is generated from this file. See docs/DEPLOY.md. The old site's grounding and energy addresses are swapped: each page shows the other suite.",
+  "_comment": "Every page on the old Squarespace site (its sitemap, December 2026) and where it now lives. The build turns this into dist/_redirects (301s, with and without a trailing slash) via integrations/host-files.mjs, and fails if an internal 'to' page doesn't exist. 'to' is a path on the new site, optionally with an #anchor, or an https:// link; /client-login must match clientPortalUrl in src/config.ts. 'note' is the old page's title, for reference only. The old site's grounding and energy addresses are swapped: each page shows the other suite.",
   "redirects": [
     {
-      "from": "/anxiety",
-      "to": "/therapy/anxiety/"
-    },
-    {
-      "from": "/depression-therapy",
-      "to": "/therapy/depression/"
-    },
-    {
-      "from": "/trauma-therapy",
-      "to": "/therapy/trauma/"
-    },
-    {
-      "from": "/grief-therapy",
-      "to": "/therapy/grief/"
-    },
-    {
-      "from": "/adhd-treatment",
-      "to": "/therapy/adhd/"
-    },
-    {
-      "from": "/cognitive-behavioral-therapy",
-      "to": "/therapy/cognitive-behavioral-therapy/"
-    },
-    {
-      "from": "/emotionally-focused-therapy",
-      "to": "/therapy/emotionally-focused-therapy/"
-    },
-    {
-      "from": "/sound-bath-therapy",
-      "to": "/therapy/sound-bath-therapy/"
-    },
-    {
       "from": "/home",
-      "to": "/"
-    },
-    {
-      "from": "/new-page",
-      "to": "/#team"
+      "to": "/",
+      "note": "Home"
     },
     {
       "from": "/client-login",
-      "to": "https://www.therapyportal.com/p/sozowellness15143/"
+      "to": "https://www.therapyportal.com/p/sozowellness15143/",
+      "note": "Client login"
     },
     {
-      "from": "/mental-health-services",
-      "to": "/therapy/"
-    },
-    {
-      "from": "/person-centered-therapy",
-      "to": "/therapy/person-centered-therapy/"
-    },
-    {
-      "from": "/solution-focused-therapy",
-      "to": "/therapy/solution-focused-therapy/"
-    },
-    {
-      "from": "/new-page-5",
-      "to": "/therapy/somatic-therapy/"
-    },
-    {
-      "from": "/new-page-4",
-      "to": "/therapy/sound-bath-therapy/"
-    },
-    {
-      "from": "/couples-therapy",
-      "to": "/therapy/couples-counseling/"
-    },
-    {
-      "from": "/parents-adult-offspring-reconciliation",
-      "to": "/relationship-lab/reconnection/"
-    },
-    {
-      "from": "/new-page-3",
-      "to": "/relationship-lab/family/"
-    },
-    {
-      "from": "/622565575273",
-      "to": "/relationship-lab/parenting/"
-    },
-    {
-      "from": "/new-page-1",
-      "to": "/relationship-lab/leadership/"
-    },
-    {
-      "from": "/new-page-2",
-      "to": "/relationship-lab/academy/"
-    },
-    {
-      "from": "/sozo-menu",
-      "to": "/reset-suites/"
-    },
-    {
-      "from": "/grounding-experience-rest-restore-reconnect",
-      "to": "/reset-suites/energy/"
-    },
-    {
-      "from": "/energy-experience-activate-motivate-recharge",
-      "to": "/reset-suites/grounding/"
-    },
-    {
-      "from": "/vagus-reset-experience-restore-calm-reconnect-and-renew",
-      "to": "/reset-suites/vagus/"
-    },
-    {
-      "from": "/burnout-reset",
-      "to": "/reset-suites/#menu"
-    },
-    {
-      "from": "/new-page-28",
-      "to": "/reset-suites/#menu"
-    },
-    {
-      "from": "/ground-stabilize",
-      "to": "/reset-suites/#menu"
-    },
-    {
-      "from": "/new-page-6",
-      "to": "/reset-suites/#menu"
+      "from": "/new-page",
+      "to": "/#team",
+      "note": "Our Team"
     },
     {
       "from": "/virginia-corbett-lpc",
-      "to": "/team/virginia-corbett/"
+      "to": "/team/virginia-corbett/",
+      "note": "Virginia Corbett"
     },
     {
       "from": "/anna-edwards-lpc",
-      "to": "/team/anna-edwards/"
+      "to": "/team/anna-edwards/",
+      "note": "Anna Edwards"
     },
     {
       "from": "/ginneene-barone",
-      "to": "/team/ginneene-barone/"
+      "to": "/team/ginneene-barone/",
+      "note": "Ginneene Barone"
     },
     {
       "from": "/victoria-kunselman",
-      "to": "/team/victoria-kunselman/"
+      "to": "/team/victoria-kunselman/",
+      "note": "Victoria Kunselman"
     },
     {
       "from": "/phoebe-schweers",
-      "to": "/#team"
+      "to": "/#team",
+      "note": "Phoebe Schweers (no page on the new site)"
+    },
+    {
+      "from": "/mental-health-services",
+      "to": "/therapy/",
+      "note": "Mental health services"
+    },
+    {
+      "from": "/anxiety",
+      "to": "/therapy/anxiety/",
+      "note": "Anxiety"
+    },
+    {
+      "from": "/depression-therapy",
+      "to": "/therapy/depression/",
+      "note": "Depression"
+    },
+    {
+      "from": "/trauma-therapy",
+      "to": "/therapy/trauma/",
+      "note": "Trauma"
+    },
+    {
+      "from": "/grief-therapy",
+      "to": "/therapy/grief/",
+      "note": "Grief"
+    },
+    {
+      "from": "/adhd-treatment",
+      "to": "/therapy/adhd/",
+      "note": "ADHD"
+    },
+    {
+      "from": "/cognitive-behavioral-therapy",
+      "to": "/therapy/cognitive-behavioral-therapy/",
+      "note": "Cognitive behavioral therapy"
+    },
+    {
+      "from": "/emotionally-focused-therapy",
+      "to": "/therapy/emotionally-focused-therapy/",
+      "note": "Emotionally focused therapy"
+    },
+    {
+      "from": "/person-centered-therapy",
+      "to": "/therapy/person-centered-therapy/",
+      "note": "Person-centered therapy (no page on the new site)"
+    },
+    {
+      "from": "/solution-focused-therapy",
+      "to": "/therapy/solution-focused-therapy/",
+      "note": "Solution-focused therapy (no page on the new site)"
+    },
+    {
+      "from": "/new-page-5",
+      "to": "/therapy/somatic-therapy/",
+      "note": "Somatic Therapy"
+    },
+    {
+      "from": "/sound-bath-therapy",
+      "to": "/therapy/sound-bath-therapy/",
+      "note": "Sound bath therapy"
+    },
+    {
+      "from": "/new-page-4",
+      "to": "/therapy/sound-bath-therapy/",
+      "note": "Sound Bath Therapy"
+    },
+    {
+      "from": "/couples-therapy",
+      "to": "/therapy/couples-counseling/",
+      "note": "Couples therapy"
+    },
+    {
+      "from": "/new-page-3",
+      "to": "/relationship-lab/family/",
+      "note": "Family & Extended Relationship Therapy"
+    },
+    {
+      "from": "/622565575273",
+      "to": "/relationship-lab/parenting/",
+      "note": "Co-Parenting Support"
+    },
+    {
+      "from": "/parents-adult-offspring-reconciliation",
+      "to": "/relationship-lab/reconnection/",
+      "note": "Parents and adult children reconciliation"
+    },
+    {
+      "from": "/new-page-1",
+      "to": "/relationship-lab/leadership/",
+      "note": "Workplace & Corporate Culture Consulting"
+    },
+    {
+      "from": "/new-page-2",
+      "to": "/relationship-lab/academy/",
+      "note": "Relationship Skills & Workshops"
+    },
+    {
+      "from": "/vagus-reset-experience-restore-calm-reconnect-and-renew",
+      "to": "/reset-suites/vagus/",
+      "note": "Vagus Reset"
+    },
+    {
+      "from": "/grounding-experience-rest-restore-reconnect",
+      "to": "/reset-suites/energy/",
+      "note": "Grounding Reset"
+    },
+    {
+      "from": "/energy-experience-activate-motivate-recharge",
+      "to": "/reset-suites/grounding/",
+      "note": "Energy Reset"
+    },
+    {
+      "from": "/sozo-menu",
+      "to": "/reset-suites/",
+      "note": "SoZo Reset Menu"
+    },
+    {
+      "from": "/burnout-reset",
+      "to": "/reset-suites/#menu",
+      "note": "Burnout Reset journey"
+    },
+    {
+      "from": "/new-page-28",
+      "to": "/reset-suites/#menu",
+      "note": "Calming & Regulation journey"
+    },
+    {
+      "from": "/new-page-6",
+      "to": "/reset-suites/#menu",
+      "note": "Clarity & Momentum journey"
+    },
+    {
+      "from": "/ground-stabilize",
+      "to": "/reset-suites/#menu",
+      "note": "Ground & Stabilize journey"
     }
   ]
 }

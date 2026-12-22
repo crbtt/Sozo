@@ -51,7 +51,7 @@ SITE_BASE=/Sozo npm run test:links
 SITE_BASE=/Sozo npx playwright test
 ```
 
-Before the first visual run, and whenever a file in `design-source/` changes, render the design references on your own machine. The committed references were drawn on other machines and text anti-aliasing differs between machines, so without this step the visual tests can report differences that aren't real:
+Before the first visual run, and whenever a file in `design-source/` changes, render the design references on your own machine. The committed references were drawn on other machines and text anti-aliasing differs between machines, so without this step the visual tests can report differences that aren't real. Redraw them after changing `bookingUrl` in `src/config.ts` too: the designs' "Online booking is coming soon" line is drawn only while booking is by phone, as on the site:
 
 ```bash
 npm run refs

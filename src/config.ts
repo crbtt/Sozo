@@ -11,7 +11,7 @@ export const config = {
    * button goes there and the "Online booking is coming soon" line disappears.
    */
   bookingUrl: 'https://sozowellnessinstitute.as.me/',
-  /** Intake form behind "Find your therapist" and "Schedule a … consultation". */
+  /** Intake form behind "Begin your journey", "Request an appointment" and "Schedule a … consultation". */
   intakeFormUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSeEMS2ufzmc4rc9c2h3apFbCn2vX39_0n_FJlcvLdI_xYJkag/viewform?usp=header',
   /** The practice's TherapyPortal (TherapyNotes) page, where clients log in. */

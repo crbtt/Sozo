@@ -18,7 +18,7 @@ interface Props {
 const { cta, isHome } = Astro.props;
 
 const ctas = {
-  therapist: { label: 'Find your therapist', href: config.intakeFormUrl },
+  therapist: { label: 'Find your therapist', href: isHome ? '#team' : '/#team' },
   consultation: { label: 'Schedule a consultation', href: config.intakeFormUrl },
   book: { label: 'Book a Reset Suite', href: bookHref },
 } as const;

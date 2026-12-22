@@ -26,7 +26,7 @@ type Page = (typeof pages)[number] & {
   approaches?: string[];
   /** Optional overrides for pages that aren't psychotherapy (psychiatric care, acupuncture, sound baths…). */
   crumbPath?: string;
-  heroCta?: { label: string; href: 'intake' | 'phone' };
+  heroCta?: { label: string; href: 'intake' | 'phone' | 'team' };
   helpsTitle?: string;
   howEyebrow?: string;
   howTitle?: string;
@@ -43,8 +43,10 @@ const topic = page.topic ? topics.find((t) => t.slug === page.topic) : undefined
 if (page.topic && !topic) throw new Error(`No topic "${page.topic}" in topic-pages.json`);
 // Fallback only: the search description normally comes from src/data/seo.json.
 const description = topic ? topic.body[0].slice(0, 150) : (page.intro ?? page.subheading);
-const link = (href: 'intake' | 'phone') => (href === 'phone' ? config.phone.href : config.intakeFormUrl);
-const heroCta = page.heroCta ?? { label: 'Find your therapist', href: 'intake' as const };
+// 'team' is the homepage's team section, 'intake' the new-client form.
+const link = (href: 'intake' | 'phone' | 'team') =>
+  href === 'phone' ? config.phone.href : href === 'team' ? '/#team' : config.intakeFormUrl;
+const heroCta = page.heroCta ?? { label: 'Find your therapist', href: 'team' as const };
 const cta = page.cta;
 const price = page.price === undefined ? config.selfPayRate : page.price;
 const priceNote = page.priceNote ?? 'Self-pay rate per psychotherapy session. Most major health insurance plans accepted.';

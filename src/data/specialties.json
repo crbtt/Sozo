@@ -1,5 +1,5 @@
 {
-  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links. Optional per page: 'crumbPath', 'heroCta' and 'cta' ({label, href: 'intake' or 'phone'}, cta also text and note), 'helpsTitle', 'howEyebrow', 'howTitle' + 'howAccent', 'price' (null = none published) + 'priceNote', 'inPersonOnly'. An empty 'clinicians' list hides the care team. A team member with no bio page (Kelly) is listed by name slug, e.g. 'kelly-penz'.",
+  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links. Optional per page: 'crumbPath', 'heroCta' ({label, href: 'team', 'intake' or 'phone'}) and 'cta' ({label, href: 'intake' or 'phone'}, plus text and note), 'helpsTitle', 'howEyebrow', 'howTitle' + 'howAccent', 'price' (null = none published) + 'priceNote', 'inPersonOnly'. An empty 'clinicians' list hides the care team. A team member with no bio page (Kelly) is listed by name slug, e.g. 'kelly-penz'.",
   "pages": [
     {
       "slug": "individual-therapy",
@@ -422,7 +422,7 @@
       },
       "heroCta": {
         "label": "Find your therapist",
-        "href": "intake"
+        "href": "team"
       }
     },
     {
@@ -492,7 +492,7 @@
       },
       "heroCta": {
         "label": "Find your therapist",
-        "href": "intake"
+        "href": "team"
       }
     },
     {
@@ -560,7 +560,7 @@
       },
       "heroCta": {
         "label": "Find your therapist",
-        "href": "intake"
+        "href": "team"
       }
     },
     {
@@ -843,7 +843,7 @@
       },
       "heroCta": {
         "label": "Find your therapist",
-        "href": "intake"
+        "href": "team"
       }
     },
     {

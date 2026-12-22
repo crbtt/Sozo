@@ -103,6 +103,7 @@ const personSchema = {
       </p>
       <div class="book-button">
         <Button href={config.phone.href}>Call to book</Button>
+        <Button href={config.intakeFormUrl} variant="secondary">Request an appointment</Button>
       </div>
     </div>
   </section>
@@ -220,5 +221,8 @@ const personSchema = {
   }
   .book-button {
     margin-top: var(--space-26);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-14);
   }
 </style>

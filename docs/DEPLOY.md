@@ -54,12 +54,12 @@ Menu names below are as of December 2026; Cloudflare and Squarespace rename thin
    Every push to `main` then deploys. The first deploy gives a `*.workers.dev` address to check the site on before launch. Check it with `npm run build && npm run check:site -- https://<name>.<account>.workers.dev`: it tests every old-site redirect, the headers, the 404 page, `noindex`, the crisis notice and that Cloudflare adds no scripts.
 
 3. **Keep these off** (they add code to every page and would break the no-tracking rule and the CSP): **Web Analytics**, **Email Address Obfuscation** (under Scrape Shield) and **Rocket Loader** (under Speed).
-4. **Add the domain.** Add `sozowellness.institute` to the Cloudflare account (free plan). Cloudflare copies the existing DNS records; check that the `google-site-verification` TXT record came across, so Google Search Console stays verified. Don't change the nameservers yet.
+4. **Add the domain.** Add `sozowellness.institute` to the Cloudflare account (free plan). Cloudflare copies the existing DNS records; check that the `google-site-verification` TXT record came across, so Google Search Console stays verified, along with the `v=spf1 -all`, `_dmarc` and `_domainkey` TXT records that stop anyone sending email as the domain. Don't change the nameservers yet.
 
 ### Launch day
 
 1. In the Worker's **Settings → Domains & Routes**, add the custom domain `www.sozowellness.institute`.
-2. Add a proxied DNS record for the bare domain (for example `AAAA @ 100::`) and a **Redirect Rule** sending every request for `sozowellness.institute/*` to `https://www.sozowellness.institute/${path}` with status 301, keeping the query string.
+2. Delete the bare domain's Squarespace records (four `A @` records and an `HTTPS @` record whose hints point browsers at Squarespace), then add a proxied DNS record for it (for example `AAAA @ 100::`) and a **Redirect Rule** sending every request for `sozowellness.institute/*` to `https://www.sozowellness.institute/${path}` with status 301, keeping the query string.
 3. In **Squarespace → Domains → sozowellness.institute → DNS → Nameservers**, switch to the two Cloudflare nameservers that Cloudflare shows. The domain stays registered at Squarespace. The switch usually takes minutes, sometimes a few hours.
 4. In the Worker's build settings, set `PRE_LAUNCH` to `false` and redeploy.
 5. Check: `PRE_LAUNCH=false npm run build && npm run check:site -- https://www.sozowellness.institute --launched --bare https://sozowellness.institute` (every redirect, the bare domain → www, headers, 404, robots, no added scripts); then by hand, the menu and homepage videos work.

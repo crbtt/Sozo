@@ -1,5 +1,5 @@
 {
-  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links. Optional per page: 'crumbPath', 'heroCta' ({label, href: 'team', 'intake' or 'phone'}) and 'cta' ({label, href: 'intake' or 'phone'}, plus text and note), 'helpsTitle', 'howEyebrow', 'howTitle' + 'howAccent', 'price' (null = none published) + 'priceNote', 'inPersonOnly'. An empty 'clinicians' list hides the care team. A team member with no bio page (Kelly) is listed by name slug, e.g. 'kelly-penz'.",
+  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links. Optional per page: 'crumbPath', 'heroCta' ({label, href: 'team', 'intake' or 'phone'}) and 'cta' ({label, href: 'intake' or 'phone'}, plus text and note), 'helpsTitle', 'howEyebrow', 'howTitle' + 'howAccent', 'price' (null = none published) + 'priceNote', 'inPersonOnly'. An empty 'clinicians' list hides the care team. A team member with no bio page (Kelly) is listed by name slug, e.g. 'kelly-penz'. 'pathCards' (Mind-Body Care) replaces the approaches list with linked cards, and 'teamTitle' replaces the care team heading.",
   "pages": [
     {
       "slug": "individual-therapy",
@@ -1222,6 +1222,95 @@
       ]
     },
     {
+      "slug": "mind-body-care",
+      "ref": "TherapyMindBody",
+      "label": "Mind-Body Care",
+      "area": "Integrative Mind-Body Therapy",
+      "heading": "Your body is part of the story.",
+      "subheading": "Mind-body care in Sewickley, Pennsylvania",
+      "intro": "Acupuncture, reflexology and somatic approaches that address the ways stress and life experiences show up in the body.",
+      "tagline": "Where body and mind meet.",
+      "paragraphs": [
+        "Emotional experiences, physical symptoms and the nervous system are closely connected. Mind-body care explores that relationship and is tailored to each person.",
+        "Stress, trauma and life experiences can shape the body. We offer a supportive space to better understand your symptoms, connect more deeply with your body and cultivate a greater sense of balance and well-being.",
+        "Come for mind-body care on its own or alongside psychotherapy. Either way, we honor your experiences, your needs and your healing journey."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Stress and nervous system regulation",
+        "Effects of trauma held in the body",
+        "Feeling disconnected from your body",
+        "Emotional and physical well-being",
+        "Support alongside psychotherapy"
+      ],
+      "howEyebrow": "Ways to begin",
+      "howTitle": "Three paths, ",
+      "howAccent": "one whole person.",
+      "pathCards": [
+        {
+          "title": "Acupuncture",
+          "text": "With Jamie Schlier, licensed acupuncturist. Constitutional Five-Element and Kiiko Matsumoto Style acupuncture, informed by training in the Tao of Trauma.",
+          "linkLabel": "Explore acupuncture",
+          "path": "/therapy/acupuncture/",
+          "bar": "aqua"
+        },
+        {
+          "title": "Reflexology",
+          "text": "With Kelly Penz. Gentle pressure to specific points on the feet, hands and ears, to support relaxation and help you reconnect with your body.",
+          "linkLabel": "Explore reflexology",
+          "path": "/therapy/reflexology/",
+          "bar": "lavender"
+        },
+        {
+          "title": "Somatic therapy",
+          "text": "With our therapists. Somatic approaches bring awareness of how stress and experiences show up in your body into your therapy sessions.",
+          "linkLabel": "Explore somatic therapy",
+          "path": "/therapy/somatic-therapy/",
+          "bar": "sage"
+        }
+      ],
+      "clinicians": [
+        "jamie-schlier",
+        "kelly-penz"
+      ],
+      "teamTitle": "Meet Jamie and Kelly",
+      "matchNote": false,
+      "related": [
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "Sound Bath Therapy",
+          "path": "/therapy/sound-bath-therapy/"
+        },
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find the kind of care that’s right for you.",
+        "note": "Call us to ask about rates and insurance coverage.",
+        "label": "Ask about mind-body care",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Ask about mind-body care",
+        "href": "intake"
+      },
+      "price": null,
+      "inPersonOnly": true
+    },
+    {
       "slug": "acupuncture",
       "ref": "TherapyAcupuncture",
       "label": "Acupuncture",
@@ -1561,6 +1650,10 @@
       "name": "Integrative Mind-Body Therapy",
       "keywords": "Somatic therapy, nervous system regulation, women’s emotional wellness",
       "links": [
+        {
+          "label": "Mind-Body Care",
+          "path": "/therapy/mind-body-care/"
+        },
         {
           "label": "Somatic Therapy",
           "path": "/therapy/somatic-therapy/"

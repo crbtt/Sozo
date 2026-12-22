@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import ClinicianCards from '../../components/ClinicianCards.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import TextLink from '../../components/TextLink.astro';
 import { pages } from '../../data/specialties.json';
 import { topics } from '../../data/topic-pages.json';
 import { config } from '../../config';
@@ -31,6 +32,9 @@ type Page = (typeof pages)[number] & {
   howEyebrow?: string;
   howTitle?: string;
   howAccent?: string;
+  /** Linked cards shown instead of the approaches list (Mind-Body Care). */
+  pathCards?: { title: string; text: string; linkLabel: string; path: string; bar: string }[];
+  teamTitle?: string;
   cta?: { text: string; note: string; label: string; href: 'intake' | 'phone' };
   /** Self-pay price for search engines; null = none published; absent = the psychotherapy rate. */
   price?: string | null;
@@ -118,7 +122,7 @@ const coverageNote =
           </div>
         </section>
         <section class="how">
-          <div class="wrap section how-inner">
+          <div class:list={['wrap section', { 'how-inner': !page.pathCards }]}>
             <div class="how-head">
               <p class="eyebrow">{page.howEyebrow ?? 'How we work'}</p>
               <h2 class="h2">
@@ -126,11 +130,25 @@ const coverageNote =
                 <em>{page.howAccent ?? 'whole person.'}</em>
               </h2>
             </div>
-            <ul class="rules how-list">
-              {page.approaches?.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            {page.pathCards ? (
+              <ul class="path-cards">
+                {page.pathCards.map((card) => (
+                  <li style={`border-top-color: var(--color-${card.bar})`}>
+                    <h3 class="title">{card.title}</h3>
+                    <p>{card.text}</p>
+                    <div class="path-link">
+                      <TextLink href={card.path}>{card.linkLabel}</TextLink>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul class="rules how-list">
+                {page.approaches?.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       </>
@@ -142,7 +160,8 @@ const coverageNote =
         <section class="wrap section">
           <p class="eyebrow">Your care team</p>
           <h2 class="h2">
-            {page.clinicians.length === 1 ? 'Meet your clinician' : 'Meet the clinicians who offer this care'}
+            {page.teamTitle ??
+              (page.clinicians.length === 1 ? 'Meet your clinician' : 'Meet the clinicians who offer this care')}
           </h2>
           {
             page.matchNote && (
@@ -301,6 +320,31 @@ const coverageNote =
     flex: 1.1 1 420px;
     min-width: 0;
     margin: 0;
+  }
+
+  .path-cards {
+    list-style: none;
+    margin: var(--space-44) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-28);
+  }
+  .path-cards li {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border-top: var(--accent-bar) solid;
+    padding: var(--space-28) var(--space-28) var(--space-22);
+  }
+  .path-cards p {
+    margin: var(--space-12) 0 var(--space-14);
+    font-size: var(--text-18);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+  }
+  .path-link {
+    margin-top: auto;
   }
 
   .match {

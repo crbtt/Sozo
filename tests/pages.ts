@@ -38,6 +38,7 @@ export const designedPages = [
   { path: 'therapy/emotional-overwhelm/', ref: 'TherapyOverwhelm' },
   { path: 'therapy/life-transitions/', ref: 'TherapyTransitions' },
   { path: 'therapy/psychiatric-care/', ref: 'TherapyPsychiatric' },
+  { path: 'therapy/mind-body-care/', ref: 'TherapyMindBody' },
   { path: 'therapy/acupuncture/', ref: 'TherapyAcupuncture' },
   { path: 'therapy/reflexology/', ref: 'TherapyReflexology' },
   { path: 'therapy/cognitive-behavioral-therapy/', ref: 'TherapyCBT' },

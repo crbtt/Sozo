@@ -6,18 +6,22 @@ The build follows `docs/claude-code-prompt.md`. `docs/build/pages.json` is the c
 
 **Build complete.** All 48 entries in `pages.json` pass. Built in the order the prompt sets (scaffold → header/footer/menu → homepage → Labs → Suites → topic pages → 404 and style guide → SEO and pre-launch lock → workflows and docs), with checks after each step.
 
-Last full run (both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
+Since then the site has grown to 48 designed pages (Therapy hub and 28 therapy and area pages, six team bios), each with a design in `design-source/pages/` and a visual test.
+
+Last full run (22 December 2026, both `SITE_BASE=/` and `SITE_BASE=/Sozo`):
 
 - `npm run check` (astro check): 0 errors, 0 warnings
 - `npm run format:check`: clean
 - `npm run test:links`: no broken links, anchors or assets, nothing outside the base path
-- `npx playwright test`: axe (390px and 1360px, every page), keyboard, mobile menu, video and reduced motion, privacy (no third-party requests), `noindex` and crisis notice on every page, no horizontal overflow at 390/768/1024/1140/1141/1440
-- `npm run test:visual`, 1360px against `tests/design-refs/`: all 13 designed pages at most 0.11% pixel difference with identical heights. The homepage's 0.11% was the video pause button, since removed; Reset Suites hub 0.01%; every other page 0.00%.
+- `npx playwright test` (366 tests): axe (390px and 1360px, every page), keyboard, mobile menu, video and reduced motion, privacy (no third-party requests), `noindex` and crisis notice on every page, no horizontal overflow at 390/768/1024/1140/1141/1440, every old-site redirect and security header, no CSP violations
+- Visual, 1360px against references from `npm run refs`: all 48 designed pages within 0.45% pixel difference, every page the same height as its design.
+
+`check.yml` runs all of this on every pull request and every push to `main`.
 
 ## Decisions
 
 - **Git branch:** this cloud session must push to `claude/charming-rubin-lylf36`, so that branch is used instead of `build-site`. The pull request into `main` comes from it.
-- **Reference renders:** the render script also removes the `<video>` elements, so references show the poster images rather than whichever video frame happened to decode. The visual tests run with `prefers-reduced-motion: reduce`, which shows the same posters in the build. Fonts load from Google Fonts during rendering only (refs are a dev tool, not part of the site).
+- **Reference renders:** the render script also removes the `<video>` elements, so references show the poster images rather than whichever video frame happened to decode. The visual tests run with `prefers-reduced-motion: reduce`, which shows the same posters in the build. Fonts load from Google Fonts during rendering only (refs are a dev tool, not part of the site). The designs' `<sc-if value="{{ bookByPhone }}">` blocks ("Online booking is coming soon") follow `bookingUrl` in `src/config.ts`, as the site does, so redraw the references after changing it.
 - **Reference heights** are 2–3% shorter than the design tool's `$preview` heights. The `$preview` value is the design-tool frame size, not the content height; the rendered content is what's compared.
 - **Playwright** is pinned to 1.63.0 to match the browser preinstalled in the build environment. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` can point the scripts at a preinstalled Chromium.
 - **"What brings you here?" links.** The design links five items to the old site (`sozowellness.institute/anxiety` etc.). They will link to the new `/therapy/*/` pages instead; the old URLs go into `redirects.json`.

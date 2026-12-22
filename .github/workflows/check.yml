@@ -1,11 +1,19 @@
-# Checks every pull request: types, formatting, build, links (under /Sozo/ and /),
-# accessibility, behavior and visual fidelity. The built site and the Playwright
-# report are uploaded as workflow artifacts so reviewers can download them.
+# Checks every pull request and every push to main: types, formatting, build, links
+# (under /Sozo/ and /), accessibility, behavior and visual fidelity. The built site and
+# the Playwright report are uploaded as workflow artifacts so reviewers can download them.
+# A push straight to main still deploys the preview; a red Check here says it needs a fix.
 name: Check
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
+
+# A newer push to the same branch or pull request replaces a run still in progress.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

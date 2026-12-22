@@ -51,11 +51,11 @@
     },
     {
       "from": "/person-centered-therapy",
-      "to": "/therapy/individual-therapy/"
+      "to": "/therapy/person-centered-therapy/"
     },
     {
       "from": "/solution-focused-therapy",
-      "to": "/therapy/individual-therapy/"
+      "to": "/therapy/solution-focused-therapy/"
     },
     {
       "from": "/new-page-5",

@@ -41,6 +41,8 @@ export const designedPages = [
   { path: 'therapy/acupuncture/', ref: 'TherapyAcupuncture' },
   { path: 'therapy/reflexology/', ref: 'TherapyReflexology' },
   { path: 'therapy/cognitive-behavioral-therapy/', ref: 'TherapyCBT' },
+  { path: 'therapy/person-centered-therapy/', ref: 'TherapyPersonCentered' },
+  { path: 'therapy/solution-focused-therapy/', ref: 'TherapySolutionFocused' },
   { path: 'therapy/emotionally-focused-therapy/', ref: 'TherapyEFT' },
   { path: 'therapy/sound-bath-therapy/', ref: 'TherapySoundBath' },
 ];

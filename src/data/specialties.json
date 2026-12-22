@@ -426,6 +426,144 @@
       }
     },
     {
+      "slug": "person-centered-therapy",
+      "ref": "TherapyPersonCentered",
+      "label": "Person-Centered Therapy",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "Be seen, heard and supported.",
+      "subheading": "Person-Centered Therapy in Sewickley, Pennsylvania",
+      "intro": "Person-Centered Therapy is rooted in the belief that you have an innate capacity for growth, healing and self-understanding.",
+      "tagline": "At your own pace.",
+      "paragraphs": [
+        "Our approach emphasizes authenticity, empathy and unconditional positive regard, in a safe, nonjudgmental space. You are the expert of your own experience.",
+        "You explore thoughts, emotions and life experiences at your own pace. We gently bring in skill-building and emotional processing to increase self-awareness, regulate the nervous system and shift patterns that may be contributing to distress."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Anxiety",
+        "Depression",
+        "Relationship challenges",
+        "Life transitions"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Collaborative, and ",
+      "howAccent": "shaped around you.",
+      "approaches": [
+        "Elements of Cognitive Behavioral Therapy (CBT)",
+        "Mindfulness-based practices",
+        "Elements of Emotionally Focused Therapy (EFT)",
+        "Attachment theory",
+        "Aspects of Acceptance and Commitment Therapy (ACT)"
+      ],
+      "clinicians": [
+        "virginia-corbett",
+        "anna-edwards",
+        "ginneene-barone",
+        "lindsay-deiley"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "Solution-Focused Therapy",
+          "path": "/therapy/solution-focused-therapy/"
+        },
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Life Transitions",
+          "path": "/therapy/life-transitions/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances.",
+        "note": "We accept Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Self-pay is $200 per psychotherapy session. Sessions are available in person in Sewickley or by telehealth.",
+        "label": "Begin your journey",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Find your therapist",
+        "href": "intake"
+      }
+    },
+    {
+      "slug": "solution-focused-therapy",
+      "ref": "TherapySolutionFocused",
+      "label": "Solution-Focused Therapy",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "Build on what’s already working.",
+      "subheading": "Solution-Focused Therapy in Sewickley, Pennsylvania",
+      "intro": "Solution-Focused Therapy centers on your strengths, your resources and achievable change, to help you move forward with clarity, confidence and intention.",
+      "tagline": "One step at a time.",
+      "paragraphs": [
+        "Rather than staying rooted in problems, this approach emphasizes what is already working and how to build on it. It is grounded in neuroscience and an integrative, evidence-based framework.",
+        "Through collaborative conversation and targeted questions, you identify goals, recognize the strengths you already have and develop practical, solution-oriented strategies."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Short-term, goal-oriented support",
+        "Life transitions",
+        "Stress",
+        "Feeling “stuck”"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Clear goals, ",
+      "howAccent": "practical steps.",
+      "approaches": [
+        "Goal-setting and targeted questions",
+        "Elements of Cognitive Behavioral Therapy (CBT)",
+        "Mindfulness-based practices",
+        "Aspects of Acceptance and Commitment Therapy (ACT)",
+        "Person-centered and strengths-based approaches"
+      ],
+      "clinicians": [
+        "virginia-corbett",
+        "anna-edwards"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Cognitive Behavioral Therapy (CBT)",
+          "path": "/therapy/cognitive-behavioral-therapy/"
+        },
+        {
+          "label": "Person-Centered Therapy",
+          "path": "/therapy/person-centered-therapy/"
+        },
+        {
+          "label": "Life Transitions",
+          "path": "/therapy/life-transitions/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances.",
+        "note": "We accept Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Self-pay is $200 per psychotherapy session. Sessions are available in person in Sewickley or by telehealth.",
+        "label": "Begin your journey",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Find your therapist",
+        "href": "intake"
+      }
+    },
+    {
       "slug": "couples-counseling",
       "ref": "TherapyCouples",
       "label": "Couples Therapy",
@@ -1312,6 +1450,14 @@
         {
           "label": "Cognitive Behavioral Therapy (CBT)",
           "path": "/therapy/cognitive-behavioral-therapy/"
+        },
+        {
+          "label": "Person-Centered Therapy",
+          "path": "/therapy/person-centered-therapy/"
+        },
+        {
+          "label": "Solution-Focused Therapy",
+          "path": "/therapy/solution-focused-therapy/"
         },
         {
           "label": "Psychiatric care & medication management",

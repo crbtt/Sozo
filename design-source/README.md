@@ -49,6 +49,8 @@ They were exported from a design canvas. They are reference material, not produc
 | `TherapyAcupuncture.dc.html` | Acupuncture | `/therapy/acupuncture/` |
 | `TherapyReflexology.dc.html` | Reflexology | `/therapy/reflexology/` |
 | `TherapyCBT.dc.html` | Cognitive Behavioral Therapy (CBT) | `/therapy/cognitive-behavioral-therapy/` |
+| `TherapyPersonCentered.dc.html` | Person-Centered Therapy | `/therapy/person-centered-therapy/` |
+| `TherapySolutionFocused.dc.html` | Solution-Focused Therapy | `/therapy/solution-focused-therapy/` |
 | `TherapyEFT.dc.html` | Emotionally Focused Therapy (EFT) | `/therapy/emotionally-focused-therapy/` |
 | `TherapySoundBath.dc.html` | Sound Bath Therapy | `/therapy/sound-bath-therapy/` |
 

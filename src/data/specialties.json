@@ -1231,9 +1231,8 @@
       "intro": "Acupuncture, reflexology and somatic approaches that address the ways stress and life experiences show up in the body.",
       "tagline": "Where body and mind meet.",
       "paragraphs": [
-        "Emotional experiences, physical symptoms and the nervous system are closely connected. Mind-body care explores that relationship and is tailored to each person.",
-        "Stress, trauma and life experiences can shape the body. We offer a supportive space to better understand your symptoms, connect more deeply with your body and cultivate a greater sense of balance and well-being.",
-        "Come for mind-body care on its own or alongside psychotherapy. Either way, we honor your experiences, your needs and your healing journey."
+        "Emotional experiences, physical symptoms and the nervous system are closely connected.",
+        "We offer a supportive space to better understand your symptoms, connect more deeply with your body and cultivate a greater sense of balance and well-being. We honor your experience, your needs and your healing journey."
       ],
       "helpsTitle": "What we can help with",
       "helpsWith": [
@@ -1256,7 +1255,7 @@
         },
         {
           "title": "Reflexology",
-          "text": "With Kelly Penz. Gentle pressure to specific points on the feet, hands and ears, to support relaxation and help you reconnect with your body.",
+          "text": "Targeted pressure to hands to ease tension, promote relaxation, and restore a sense of balance.",
           "linkLabel": "Explore reflexology",
           "path": "/therapy/reflexology/",
           "bar": "lavender"
@@ -1390,7 +1389,7 @@
       "intro": "A gentle, hands-on practice that supports relaxation and helps you reconnect with your body.",
       "tagline": "Gentle pressure, deep rest.",
       "paragraphs": [
-        "Reflexology applies gentle pressure to specific points on the feet, hands and ears. Many people find it deeply relaxing.",
+        "Reflexology applies gentle pressure to specific points on the hands. Many people find it deeply relaxing.",
         "At SoZo, reflexology is part of our Mind-Body Care, which addresses the ways stress and life experiences show up in the body and supports nervous system regulation, resilience and restoration.",
         "You can book reflexology on its own or alongside therapy and our other wellness experiences."
       ],

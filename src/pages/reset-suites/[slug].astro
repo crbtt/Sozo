@@ -14,7 +14,7 @@ import SoundBath from '../../components/SoundBath.astro';
 import OtherSuites from '../../components/OtherSuites.astro';
 import BookBand from '../../components/BookBand.astro';
 import { suites } from '../../data/suites.json';
-import { bookHref } from '../../config';
+import { bookHref, bookByPhone } from '../../config';
 import { photo } from '../../lib/images';
 import { url } from '../../lib/url';
 
@@ -24,6 +24,8 @@ export function getStaticPaths() {
 
 const { suite } = Astro.props;
 const whole = suite.heroFit === 'whole';
+// With online booking on, this suite's buttons open its own booking page.
+const suiteBookHref = !bookByPhone && suite.bookingUrl ? suite.bookingUrl : bookHref;
 ---
 
 <BaseLayout
@@ -53,7 +55,7 @@ const whole = suite.heroFit === 'whole';
     <p class="tagline">{suite.tagline}</p>
     <p class="lede">{suite.intro}</p>
     <div class="book">
-      <Button href={bookHref} variant="light">
+      <Button href={suiteBookHref} variant="light">
         Book a Reset Suite
       </Button>
     </div>
@@ -92,7 +94,7 @@ const whole = suite.heroFit === 'whole';
 
   <OtherSuites current={suite.slug} />
 
-  <BookBand title="Ready for your reset?" tint={suite.closingTint} />
+  <BookBand title="Ready for your reset?" tint={suite.closingTint} href={suiteBookHref} />
 </BaseLayout>
 
 <style>

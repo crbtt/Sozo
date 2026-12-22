@@ -16,6 +16,8 @@ interface Props {
   bookLabel?: string;
   /** Adds a secondary "Give the Gift of Wellness" button. */
   gift?: boolean;
+  /** Book button link; defaults to the site-wide booking link. */
+  href?: string;
   /** Buttons with 26px side padding (the hub's design). */
   narrowButtons?: boolean;
 }
@@ -26,6 +28,7 @@ const {
   text,
   bookLabel = 'Book a Reset Suite',
   gift = false,
+  href = bookHref,
   narrowButtons = false,
 } = Astro.props;
 ---
@@ -39,7 +42,7 @@ const {
   gap="var(--space-30)"
   textGap="var(--space-16)"
 >
-  <Button href={bookHref} narrow={narrowButtons}>
+  <Button href={href} narrow={narrowButtons}>
     {bookLabel}
   </Button>
   {gift && (

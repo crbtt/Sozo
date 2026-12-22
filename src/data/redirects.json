@@ -1,5 +1,5 @@
 {
-  "_comment": "Every page on the old Squarespace site (its sitemap, December 2026) and where it now lives. The build turns this into dist/_redirects (301s, with and without a trailing slash) via integrations/host-files.mjs, and fails if an internal 'to' page doesn't exist. 'to' is a path on the new site, optionally with an #anchor, or an https:// link; /client-login must match clientPortalUrl in src/config.ts. 'note' is the old page's title, for reference only.",
+  "_comment": "Every page on the old Squarespace site (its sitemap, December 2026) and where it now lives. The build turns this into dist/_redirects (301s, with and without a trailing slash) via integrations/host-files.mjs, and fails if an internal 'to' page doesn't exist. 'to' is a path on the new site, optionally with an #anchor, or an https:// link; /client-login must match clientPortalUrl in src/config.ts. 'note' is the old page's title, for reference only. The old site's grounding and energy addresses are swapped: each page shows the other suite.",
   "redirects": [
     {
       "from": "/home",
@@ -83,12 +83,12 @@
     },
     {
       "from": "/person-centered-therapy",
-      "to": "/therapy/",
+      "to": "/therapy/person-centered-therapy/",
       "note": "Person-centered therapy (no page on the new site)"
     },
     {
       "from": "/solution-focused-therapy",
-      "to": "/therapy/",
+      "to": "/therapy/solution-focused-therapy/",
       "note": "Solution-focused therapy (no page on the new site)"
     },
     {
@@ -113,7 +113,7 @@
     },
     {
       "from": "/new-page-3",
-      "to": "/therapy/family-therapy/",
+      "to": "/relationship-lab/family/",
       "note": "Family & Extended Relationship Therapy"
     },
     {
@@ -123,7 +123,7 @@
     },
     {
       "from": "/parents-adult-offspring-reconciliation",
-      "to": "/relationship-lab/family/",
+      "to": "/relationship-lab/reconnection/",
       "note": "Parents and adult children reconciliation"
     },
     {
@@ -143,12 +143,12 @@
     },
     {
       "from": "/grounding-experience-rest-restore-reconnect",
-      "to": "/reset-suites/grounding/",
+      "to": "/reset-suites/energy/",
       "note": "Grounding Reset"
     },
     {
       "from": "/energy-experience-activate-motivate-recharge",
-      "to": "/reset-suites/energy/",
+      "to": "/reset-suites/grounding/",
       "note": "Energy Reset"
     },
     {

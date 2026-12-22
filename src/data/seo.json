@@ -153,6 +153,18 @@
       "title": "Psychiatric Care & Medication Management, Sewickley PA | SoZo Wellness",
       "description": "Psychiatric evaluation and medication management with a board-certified psychiatric nurse practitioner at SoZo Wellness Institute in Sewickley, PA."
     },
+    "/therapy/wexford/": {
+      "title": "Therapy & Counseling Near Wexford, PA | SoZo Wellness",
+      "description": "Therapy, couples counseling and psychiatric care for Wexford, PA. SoZo’s office is in nearby Sewickley, just off I-79 near Route 910. Telehealth available."
+    },
+    "/therapy/cranberry-township/": {
+      "title": "Therapy & Counseling Near Cranberry Township, PA | SoZo Wellness",
+      "description": "Counseling, psychiatric care and couples therapy for Cranberry Township, PA, by telehealth or at SoZo’s Sewickley office, just off I-79."
+    },
+    "/therapy/mind-body-care/": {
+      "title": "Mind-Body Care in Sewickley, PA | SoZo Wellness",
+      "description": "Mind-body care at SoZo Wellness Institute in Sewickley, PA: acupuncture, reflexology and somatic therapy to support nervous system regulation and well-being."
+    },
     "/therapy/acupuncture/": {
       "title": "Acupuncture for Stress & Trauma in Sewickley, PA | SoZo Wellness",
       "description": "Trauma-informed, mind-body acupuncture with a licensed acupuncturist at SoZo Wellness Institute in Sewickley, PA, on its own or alongside therapy."
@@ -164,6 +176,14 @@
     "/therapy/cognitive-behavioral-therapy/": {
       "title": "Cognitive Behavioral Therapy (CBT) in Sewickley, PA | SoZo Wellness",
       "description": "Cognitive Behavioral Therapy (CBT) at SoZo Wellness Institute in Sewickley, PA: practical, evidence-based skills for anxiety, depression, stress and life transitions."
+    },
+    "/therapy/person-centered-therapy/": {
+      "title": "Person-Centered Therapy in Sewickley, PA | SoZo Wellness",
+      "description": "Person-Centered Therapy at SoZo Wellness Institute in Sewickley, PA: a safe, nonjudgmental space to explore anxiety, depression, relationships and life transitions."
+    },
+    "/therapy/solution-focused-therapy/": {
+      "title": "Solution-Focused Therapy in Sewickley, PA | SoZo Wellness",
+      "description": "Solution-Focused Therapy at SoZo Wellness Institute in Sewickley, PA: short-term, goal-oriented support that builds on your strengths and what already works."
     },
     "/therapy/emotionally-focused-therapy/": {
       "title": "Emotionally Focused Therapy (EFT) in Sewickley, PA | SoZo Wellness",

@@ -1,0 +1,205 @@
+{
+  "_comment": "Town pages (/therapy/<slug>/): Wexford and Cranberry Township. Designs: design-source/pages/Area*.dc.html. Rendered by src/components/AreaPage.astro. {selfPayRate} and {psychiatricSelfPayRate} in an FAQ answer are filled from src/config.ts.",
+  "areas": [
+    {
+      "slug": "wexford",
+      "ref": "AreaWexford",
+      "label": "Therapy near Wexford",
+      "heading": "Whole-person care, close to Wexford.",
+      "subheading": "Therapy and counseling for Wexford, Pennsylvania",
+      "intro": "Psychotherapy, psychiatric care and mind-body wellness at our Sewickley office, just off I-79 near Route 910, or by telehealth.",
+      "tagline": "Support that fits into your week.",
+      "paragraphs": [
+        "Whether you’re navigating a difficult season, seeking deeper connection or feeling ready for change, there is a place for you here.",
+        "Our therapists, psychiatric nurse practitioner, acupuncturist and reflexologist work under one roof, so your care can bring mind and body together."
+      ],
+      "listTitle": "What brings people to SoZo",
+      "list": [
+        "Anxiety and stress",
+        "Depression and mood",
+        "Trauma and healing",
+        "Relationships and family",
+        "Life transitions"
+      ],
+      "careEyebrow": "Care for Wexford",
+      "careTitle": "Three ways ",
+      "careAccent": "to begin.",
+      "cards": [
+        {
+          "title": "Individual therapy",
+          "text": "One-on-one psychotherapy that brings a whole-person perspective to what you’re facing.",
+          "linkLabel": "Explore individual therapy",
+          "path": "/therapy/individual-therapy/",
+          "bar": "aqua"
+        },
+        {
+          "title": "Couples and family therapy",
+          "text": "Support for the relationships that shape your life, from weekly sessions to couples intensives.",
+          "linkLabel": "Explore couples therapy",
+          "path": "/therapy/couples-counseling/",
+          "bar": "lavender"
+        },
+        {
+          "title": "The Reset Suites",
+          "text": "Immersive sensory rooms that support nervous system regulation. You can book one without a therapy appointment.",
+          "linkLabel": "Explore the Reset Suites",
+          "path": "/reset-suites/",
+          "bar": "sage"
+        }
+      ],
+      "waysEyebrow": "From Wexford to SoZo",
+      "waysTitle": "Come in, or meet from home.",
+      "ways": [
+        {
+          "title": "In person",
+          "text": "Our office is at 2000 Georgetown Drive, Suite 203, in Sewickley, just off I-79 near Route 910. We’re open Monday to Friday, 9 am to 8 pm."
+        },
+        {
+          "title": "By telehealth",
+          "text": "Therapy sessions are also available by telehealth. Let us know which you prefer when you reach out."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is there a SoZo office in Wexford?",
+          "answer": "Our office is in nearby Sewickley, at 2000 Georgetown Drive, Suite 203. We serve clients from Wexford there and by telehealth."
+        },
+        {
+          "question": "Do you take insurance?",
+          "answer": "We accept most major health insurance plans, including Aetna, Highmark, UnitedHealthcare, Optum and UPMC Health Plan. Self-pay is {selfPayRate} per psychotherapy session and {psychiatricSelfPayRate} per psychiatric session. Call us to confirm your coverage before you schedule."
+        },
+        {
+          "question": "Can I visit the Reset Suites on their own?",
+          "answer": "Yes. You don’t need to be in therapy to book. The Reset Suites are open Tuesday to Thursday, 9 am to 3 pm."
+        }
+      ],
+      "relatedTitle": "Popular places to start",
+      "related": [
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Depression Counseling",
+          "path": "/therapy/depression/"
+        },
+        {
+          "label": "Women’s Mental Health",
+          "path": "/therapy/womens-mental-health/"
+        },
+        {
+          "label": "Acupuncture",
+          "path": "/therapy/acupuncture/"
+        },
+        {
+          "label": "Therapy near Cranberry",
+          "path": "/therapy/cranberry-township/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    },
+    {
+      "slug": "cranberry-township",
+      "ref": "AreaCranberry",
+      "label": "Therapy near Cranberry Township",
+      "heading": "Caring support for Cranberry Township.",
+      "subheading": "Therapy and counseling for Cranberry Township, Pennsylvania",
+      "intro": "Meet with a therapist by telehealth, or visit our Sewickley office, a drive south on I-79.",
+      "tagline": "Start where you are.",
+      "paragraphs": [
+        "You don’t have to figure it all out alone. Our clinicians can help you explore life’s challenges and find a path forward, on your own or with your partner or family.",
+        "If you’re not sure which kind of care you need, tell us what’s going on and we’ll help you choose."
+      ],
+      "listTitle": "How we can help",
+      "list": [
+        "Individual, couples and family therapy",
+        "Psychiatric care and medication management",
+        "Parenting and co-parenting support",
+        "Christian counseling",
+        "Acupuncture and reflexology"
+      ],
+      "careEyebrow": "Care for Cranberry",
+      "careTitle": "Find the support ",
+      "careAccent": "that fits.",
+      "cards": [
+        {
+          "title": "Marriage and couples counseling",
+          "text": "Weekly couples therapy, premarital counseling and intensives to help you reconnect.",
+          "linkLabel": "Explore marriage counseling",
+          "path": "/therapy/marriage-counseling/",
+          "bar": "aqua"
+        },
+        {
+          "title": "Family and parenting support",
+          "text": "Family therapy, along with practical tools for raising emotionally resilient children, together or apart.",
+          "linkLabel": "Explore family therapy",
+          "path": "/therapy/family-therapy/",
+          "bar": "lavender"
+        },
+        {
+          "title": "Psychiatric care",
+          "text": "Evaluation and medication management with Victoria Kunselman, our psychiatric nurse practitioner.",
+          "linkLabel": "Explore psychiatric care",
+          "path": "/therapy/psychiatric-care/",
+          "bar": "sage"
+        }
+      ],
+      "waysEyebrow": "From Cranberry to SoZo",
+      "waysTitle": "Two ways to meet with us.",
+      "ways": [
+        {
+          "title": "By telehealth",
+          "text": "Therapy sessions are available by telehealth, so you can skip the drive. Let us know when you reach out."
+        },
+        {
+          "title": "In person",
+          "text": "Take I-79 south to our office at 2000 Georgetown Drive, Suite 203, in Sewickley. We’re open until 8 pm, Monday to Friday."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do you have an office in Cranberry Township?",
+          "answer": "Our office is in Sewickley, just off I-79. We serve clients from Cranberry there and by telehealth."
+        },
+        {
+          "question": "What if I don’t know which therapist to choose?",
+          "answer": "Tell us a little about what brings you here, and we’ll help you find a therapist who feels right for you."
+        },
+        {
+          "question": "How do insurance and fees work?",
+          "answer": "We accept most major health insurance plans, including Aetna, Highmark, UnitedHealthcare, Optum and UPMC Health Plan. Self-pay is {selfPayRate} per psychotherapy session and {psychiatricSelfPayRate} per psychiatric session. Call us to confirm your coverage before you schedule."
+        }
+      ],
+      "relatedTitle": "More ways we can help",
+      "related": [
+        {
+          "label": "Christian Counseling",
+          "path": "/therapy/christian-counseling/"
+        },
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "ADHD Counseling",
+          "path": "/therapy/adhd/"
+        },
+        {
+          "label": "Grief Counseling",
+          "path": "/therapy/grief/"
+        },
+        {
+          "label": "Therapy near Wexford",
+          "path": "/therapy/wexford/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ]
+    }
+  ]
+}

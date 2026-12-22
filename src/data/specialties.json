@@ -1,5 +1,5 @@
 {
-  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links. Optional per page: 'crumbPath', 'heroCta' and 'cta' ({label, href: 'intake' or 'phone'}, cta also text and note), 'helpsTitle', 'howEyebrow', 'howTitle' + 'howAccent', 'price' (null = none published) + 'priceNote', 'inPersonOnly'. An empty 'clinicians' list hides the care team. A team member with no bio page (Kelly) is listed by name slug, e.g. 'kelly-penz'.",
+  "_comment": "Therapy hub (/therapy/) and specialty pages (/therapy/<slug>/). Designs: design-source/pages/Therapy*.dc.html. Pages with 'topic' use the practice's own copy from topic-pages.json (body and approaches); the others carry their own copy here. 'clinicians' are team.json slugs; 'clinicianCards' holds the credentials line each card shows. 'areas' are the hub's six areas of care. 'bioLinks' links a bio list item (exact text) to a specialty page. 'footer' is the order of the footer's 'Therapy specialties' links. Optional per page: 'crumbPath', 'heroCta' ({label, href: 'team', 'intake' or 'phone'}) and 'cta' ({label, href: 'intake' or 'phone'}, plus text and note), 'helpsTitle', 'howEyebrow', 'howTitle' + 'howAccent', 'price' (null = none published) + 'priceNote', 'inPersonOnly'. An empty 'clinicians' list hides the care team. A team member with no bio page (Kelly) is listed by name slug, e.g. 'kelly-penz'. 'pathCards' (Mind-Body Care) replaces the approaches list with linked cards, and 'teamTitle' replaces the care team heading.",
   "pages": [
     {
       "slug": "individual-therapy",
@@ -383,7 +383,145 @@
       },
       "heroCta": {
         "label": "Find your therapist",
+        "href": "team"
+      }
+    },
+    {
+      "slug": "person-centered-therapy",
+      "ref": "TherapyPersonCentered",
+      "label": "Person-Centered Therapy",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "Be seen, heard and supported.",
+      "subheading": "Person-Centered Therapy in Sewickley, Pennsylvania",
+      "intro": "Person-Centered Therapy is rooted in the belief that you have an innate capacity for growth, healing and self-understanding.",
+      "tagline": "At your own pace.",
+      "paragraphs": [
+        "Our approach emphasizes authenticity, empathy and unconditional positive regard, in a safe, nonjudgmental space. You are the expert of your own experience.",
+        "You explore thoughts, emotions and life experiences at your own pace. We gently bring in skill-building and emotional processing to increase self-awareness, regulate the nervous system and shift patterns that may be contributing to distress."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Anxiety",
+        "Depression",
+        "Relationship challenges",
+        "Life transitions"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Collaborative, and ",
+      "howAccent": "shaped around you.",
+      "approaches": [
+        "Elements of Cognitive Behavioral Therapy (CBT)",
+        "Mindfulness-based practices",
+        "Elements of Emotionally Focused Therapy (EFT)",
+        "Attachment theory",
+        "Aspects of Acceptance and Commitment Therapy (ACT)"
+      ],
+      "clinicians": [
+        "virginia-corbett",
+        "anna-edwards",
+        "ginneene-barone",
+        "lindsay-deiley"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "Solution-Focused Therapy",
+          "path": "/therapy/solution-focused-therapy/"
+        },
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "Life Transitions",
+          "path": "/therapy/life-transitions/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances.",
+        "note": "We accept Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Self-pay is $200 per psychotherapy session. Sessions are available in person in Sewickley or by telehealth.",
+        "label": "Begin your journey",
         "href": "intake"
+      },
+      "heroCta": {
+        "label": "Find your therapist",
+        "href": "team"
+      }
+    },
+    {
+      "slug": "solution-focused-therapy",
+      "ref": "TherapySolutionFocused",
+      "label": "Solution-Focused Therapy",
+      "area": "Anxiety, Stress & Emotional Wellness",
+      "heading": "Build on what’s already working.",
+      "subheading": "Solution-Focused Therapy in Sewickley, Pennsylvania",
+      "intro": "Solution-Focused Therapy centers on your strengths, your resources and achievable change, to help you move forward with clarity, confidence and intention.",
+      "tagline": "One step at a time.",
+      "paragraphs": [
+        "Rather than staying rooted in problems, this approach emphasizes what is already working and how to build on it. It is grounded in neuroscience and an integrative, evidence-based framework.",
+        "Through collaborative conversation and targeted questions, you identify goals, recognize the strengths you already have and develop practical, solution-oriented strategies."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Short-term, goal-oriented support",
+        "Life transitions",
+        "Stress",
+        "Feeling “stuck”"
+      ],
+      "howEyebrow": "How we work",
+      "howTitle": "Clear goals, ",
+      "howAccent": "practical steps.",
+      "approaches": [
+        "Goal-setting and targeted questions",
+        "Elements of Cognitive Behavioral Therapy (CBT)",
+        "Mindfulness-based practices",
+        "Aspects of Acceptance and Commitment Therapy (ACT)",
+        "Person-centered and strengths-based approaches"
+      ],
+      "clinicians": [
+        "virginia-corbett",
+        "anna-edwards"
+      ],
+      "matchNote": false,
+      "related": [
+        {
+          "label": "Cognitive Behavioral Therapy (CBT)",
+          "path": "/therapy/cognitive-behavioral-therapy/"
+        },
+        {
+          "label": "Person-Centered Therapy",
+          "path": "/therapy/person-centered-therapy/"
+        },
+        {
+          "label": "Life Transitions",
+          "path": "/therapy/life-transitions/"
+        },
+        {
+          "label": "Individual Therapy",
+          "path": "/therapy/individual-therapy/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find a therapist who feels right. We take most major health insurances.",
+        "note": "We accept Aetna, Highmark, Blue Cross Blue Shield, Capital Blue Cross, Horizon Blue Cross Blue Shield, UnitedHealthcare, Optum, Meritain Health and UPMC Health Plan. Self-pay is $200 per psychotherapy session. Sessions are available in person in Sewickley or by telehealth.",
+        "label": "Begin your journey",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Find your therapist",
+        "href": "team"
       }
     },
     {
@@ -658,7 +796,7 @@
       },
       "heroCta": {
         "label": "Find your therapist",
-        "href": "intake"
+        "href": "team"
       }
     },
     {
@@ -1014,6 +1152,94 @@
       ]
     },
     {
+      "slug": "mind-body-care",
+      "ref": "TherapyMindBody",
+      "label": "Mind-Body Care",
+      "area": "Integrative Mind-Body Therapy",
+      "heading": "Your body is part of the story.",
+      "subheading": "Mind-body care in Sewickley, Pennsylvania",
+      "intro": "Acupuncture, reflexology and somatic approaches that address the ways stress and life experiences show up in the body.",
+      "tagline": "Where body and mind meet.",
+      "paragraphs": [
+        "Emotional experiences, physical symptoms and the nervous system are closely connected.",
+        "We offer a supportive space to better understand your symptoms, connect more deeply with your body and cultivate a greater sense of balance and well-being. We honor your experience, your needs and your healing journey."
+      ],
+      "helpsTitle": "What we can help with",
+      "helpsWith": [
+        "Stress and nervous system regulation",
+        "Effects of trauma held in the body",
+        "Feeling disconnected from your body",
+        "Emotional and physical well-being",
+        "Support alongside psychotherapy"
+      ],
+      "howEyebrow": "Ways to begin",
+      "howTitle": "Three paths, ",
+      "howAccent": "one whole person.",
+      "pathCards": [
+        {
+          "title": "Acupuncture",
+          "text": "With Jamie Schlier, licensed acupuncturist. Constitutional Five-Element and Kiiko Matsumoto Style acupuncture, informed by training in the Tao of Trauma.",
+          "linkLabel": "Explore acupuncture",
+          "path": "/therapy/acupuncture/",
+          "bar": "aqua"
+        },
+        {
+          "title": "Reflexology",
+          "text": "Targeted pressure to hands to ease tension, promote relaxation, and restore a sense of balance.",
+          "linkLabel": "Explore reflexology",
+          "path": "/therapy/reflexology/",
+          "bar": "lavender"
+        },
+        {
+          "title": "Somatic therapy",
+          "text": "With our therapists. Somatic approaches bring awareness of how stress and experiences show up in your body into your therapy sessions.",
+          "linkLabel": "Explore somatic therapy",
+          "path": "/therapy/somatic-therapy/",
+          "bar": "sage"
+        }
+      ],
+      "clinicians": [
+        "jamie-schlier",
+        "kelly-penz"
+      ],
+      "teamTitle": "Meet Jamie and Kelly",
+      "matchNote": false,
+      "related": [
+        {
+          "label": "The Reset Suites",
+          "path": "/reset-suites/"
+        },
+        {
+          "label": "Sound Bath Therapy",
+          "path": "/therapy/sound-bath-therapy/"
+        },
+        {
+          "label": "Trauma Therapy",
+          "path": "/therapy/trauma/"
+        },
+        {
+          "label": "Anxiety Therapy",
+          "path": "/therapy/anxiety/"
+        },
+        {
+          "label": "All areas of care",
+          "path": "/therapy/"
+        }
+      ],
+      "cta": {
+        "text": "Share what matters to you, and we’ll help you find the kind of care that’s right for you.",
+        "note": "Call us to ask about rates and insurance coverage.",
+        "label": "Ask about mind-body care",
+        "href": "intake"
+      },
+      "heroCta": {
+        "label": "Ask about mind-body care",
+        "href": "intake"
+      },
+      "price": null,
+      "inPersonOnly": true
+    },
+    {
       "slug": "acupuncture",
       "ref": "TherapyAcupuncture",
       "label": "Acupuncture",
@@ -1091,7 +1317,7 @@
       "intro": "A gentle, hands-on practice that supports relaxation and helps you reconnect with your body.",
       "tagline": "Gentle pressure, deep rest.",
       "paragraphs": [
-        "Reflexology applies gentle pressure to specific points on the feet, hands and ears. Many people find it deeply relaxing.",
+        "Reflexology applies gentle pressure to specific points on the hands. Many people find it deeply relaxing.",
         "At SoZo, reflexology is part of our Mind-Body Care, which addresses the ways stress and life experiences show up in the body and supports nervous system regulation, resilience and restoration.",
         "You can book reflexology on its own or alongside therapy and our other wellness experiences."
       ],
@@ -1240,6 +1466,14 @@
           "path": "/therapy/cognitive-behavioral-therapy/"
         },
         {
+          "label": "Person-Centered Therapy",
+          "path": "/therapy/person-centered-therapy/"
+        },
+        {
+          "label": "Solution-Focused Therapy",
+          "path": "/therapy/solution-focused-therapy/"
+        },
+        {
           "label": "Psychiatric care & medication management",
           "path": "/therapy/psychiatric-care/"
         }
@@ -1341,6 +1575,10 @@
       "name": "Integrative Mind-Body Therapy",
       "keywords": "Somatic therapy, nervous system regulation, women’s emotional wellness",
       "links": [
+        {
+          "label": "Mind-Body Care",
+          "path": "/therapy/mind-body-care/"
+        },
         {
           "label": "Somatic Therapy",
           "path": "/therapy/somatic-therapy/"

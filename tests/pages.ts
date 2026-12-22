@@ -38,11 +38,16 @@ export const designedPages = [
   { path: 'therapy/emotional-overwhelm/', ref: 'TherapyOverwhelm' },
   { path: 'therapy/life-transitions/', ref: 'TherapyTransitions' },
   { path: 'therapy/psychiatric-care/', ref: 'TherapyPsychiatric' },
+  { path: 'therapy/mind-body-care/', ref: 'TherapyMindBody' },
   { path: 'therapy/acupuncture/', ref: 'TherapyAcupuncture' },
   { path: 'therapy/reflexology/', ref: 'TherapyReflexology' },
   { path: 'therapy/cognitive-behavioral-therapy/', ref: 'TherapyCBT' },
+  { path: 'therapy/person-centered-therapy/', ref: 'TherapyPersonCentered' },
+  { path: 'therapy/solution-focused-therapy/', ref: 'TherapySolutionFocused' },
   { path: 'therapy/emotionally-focused-therapy/', ref: 'TherapyEFT' },
   { path: 'therapy/sound-bath-therapy/', ref: 'TherapySoundBath' },
+  { path: 'therapy/wexford/', ref: 'AreaWexford' },
+  { path: 'therapy/cranberry-township/', ref: 'AreaCranberry' },
 ];
 
 export const otherPages: string[] = ['styleguide/', '404.html'];

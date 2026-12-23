@@ -3,7 +3,7 @@
   "founders": [
     {
       "name": "Virginia Corbett",
-      "credentials": "LPC, Licensed Professional Counselor, BCC, co-founder",
+      "credentials": "Licensed Professional Counselor, BCC, co-founder",
       "photo": "virginia-corbett.jpg",
       "background": "sage",
       "slug": "virginia-corbett",
@@ -50,7 +50,7 @@
     },
     {
       "name": "Anna Edwards",
-      "credentials": "LPC, Licensed Professional Counselor, co-founder",
+      "credentials": "Licensed Professional Counselor, co-founder",
       "photo": "anna-edwards.jpg",
       "background": "lavender",
       "slug": "anna-edwards",
@@ -118,7 +118,7 @@
     },
     {
       "name": "Ginneene Barone",
-      "credentials": "MA, LPC, Licensed Professional Counselor",
+      "credentials": "MA, Licensed Professional Counselor",
       "photo": "ginneene-barone.jpg",
       "background": "sage",
       "slug": "ginneene-barone",
@@ -166,7 +166,7 @@
   "team": [
     {
       "name": "Jaclyn Deem",
-      "credentials": "LPC, Licensed Professional Counselor",
+      "credentials": "Licensed Professional Counselor",
       "photo": "jaclyn-deem.jpg",
       "background": "lavender",
       "slug": "jaclyn-deem",
@@ -200,7 +200,7 @@
     },
     {
       "name": "Lindsay Deiley",
-      "credentials": "MA, LPC, Licensed Professional Counselor, LMHC",
+      "credentials": "MA, Licensed Professional Counselor, LMHC",
       "photo": "lindsay-deiley.jpg",
       "background": "lavender",
       "slug": "lindsay-deiley",

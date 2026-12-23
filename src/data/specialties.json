@@ -1296,7 +1296,7 @@
       ],
       "cta": {
         "text": "Share what matters to you, and we’ll help you decide whether acupuncture is right for you.",
-        "note": "Call us to ask about rates and insurance coverage for acupuncture.",
+        "note": "",
         "label": "Ask about acupuncture",
         "href": "intake"
       },

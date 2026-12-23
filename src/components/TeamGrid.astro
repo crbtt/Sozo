@@ -52,8 +52,19 @@ const photoStyle = (person: TeamMember) =>
   .founders {
     margin-top: var(--space-52);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 214px), 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--space-40) var(--space-28);
+  }
+  /* Two by two on laptops and tablets, one per row on phones, so nobody sits alone in a row. */
+  @media (max-width: 1180px) {
+    .founders {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 500px) {
+    .founders {
+      grid-template-columns: 1fr;
+    }
   }
   .team {
     margin-top: var(--space-48);

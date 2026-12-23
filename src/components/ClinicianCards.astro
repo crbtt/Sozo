@@ -3,41 +3,41 @@
 // ("Meet the clinicians who offer this care"). Photo, name linking to the bio, credentials.
 // Designs: design-source/pages/Therapy*.dc.html. Data: team.json and specialties.json.
 import { Image } from 'astro:assets';
-import { founders, team } from '../data/team.json';
 import { clinicianCards } from '../data/specialties.json';
 import { portrait } from '../lib/images';
+import { everyone } from '../lib/team';
 import { url } from '../lib/url';
 
 interface Props {
   /** team.json slugs, in the order shown. */
   slugs: string[];
-  /** 'hub' is six across on wide screens; 'page' caps the row at four cards. */
+  /** 'hub' is rows of four; 'page' caps the row at four cards, or puts six in one row. */
   layout: 'hub' | 'page';
 }
 const { slugs, layout } = Astro.props;
 
-const people = [...founders, ...team];
 const cards = slugs.map((slug) => {
-  // A team member without a bio page (no 'slug' in team.json) is matched by name, e.g. "kelly-penz".
+  // A team member without a bio page (no 'slug' in team.json) is matched by name, e.g. "jane-doe".
   const nameSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const person = people.find((p) => ('slug' in p ? p.slug === slug : nameSlug(p.name) === slug));
+  const person = everyone.find((p) => (p.slug ?? nameSlug(p.name)) === slug);
   if (!person) throw new Error(`No team.json entry with slug "${slug}"`);
   const credentials = (clinicianCards as Record<string, { cardCredentials: string }>)[slug]?.cardCredentials;
-  const hasPage = 'slug' in person && 'bio' in person;
+  const hasPage = Boolean(person.slug && person.bio);
   return { slug, name: person.name, photo: person.photo, credentials, hasPage };
 });
 // Specialty pages, as designed: up to four cards keep a capped row (three cards use a
-// narrower minimum so they stay in one row on tablets); five or more fill the width.
+// narrower minimum so they stay in one row on tablets); five fill the width, and six share one row.
 const count = cards.length;
 const maxWidth = layout === 'page' && count < 5 ? `${count * 300}px` : undefined;
 const minCard = count === 3 ? '200px' : count < 5 ? '240px' : '210px';
+const six = layout === 'page' && count === 6;
 const gridStyle =
-  layout === 'page'
+  layout === 'page' && !six
     ? `grid-template-columns: repeat(auto-fill, minmax(min(100%, ${minCard}), 1fr));${maxWidth ? ` max-width: ${maxWidth};` : ''}`
     : undefined;
 ---
 
-<ul class:list={['cards', layout]} style={gridStyle}>
+<ul class:list={['cards', six ? 'six' : layout]} style={gridStyle}>
   {cards.map((card) => (
     <li>
       <Image
@@ -65,18 +65,28 @@ const gridStyle =
   .page {
     gap: var(--space-28);
   }
-  /* Six across, three on tablets, two on phones, as designed. */
+  /* Four across, two on phones, as designed. */
   .hub {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-20);
+  }
+  @media (max-width: 760px) {
+    .hub {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  /* Six across, three on tablets, two on phones, as designed. */
+  .six {
     grid-template-columns: repeat(6, 1fr);
     gap: var(--space-20);
   }
   @media (max-width: 1180px) {
-    .hub {
+    .six {
       grid-template-columns: repeat(3, 1fr);
     }
   }
   @media (max-width: 560px) {
-    .hub {
+    .six {
       grid-template-columns: repeat(2, 1fr);
     }
   }

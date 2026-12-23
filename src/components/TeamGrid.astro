@@ -2,11 +2,13 @@
 // Homepage team: the top row large, everyone else in a four-column grid. Data: src/data/team.json.
 // Anyone with a bio gets a link from their photo and name to /team/<slug>/.
 import { Image } from 'astro:assets';
-import { founders, team } from '../data/team.json';
 import { portrait } from '../lib/images';
+import { founders, team, type TeamMember } from '../lib/team';
 import { url } from '../lib/url';
 
-const bioHref = (person: object) => ('slug' in person ? url(`/team/${person.slug}/`) : undefined);
+const bioHref = (person: TeamMember) => (person.slug ? url(`/team/${person.slug}/`) : undefined);
+const photoStyle = (person: TeamMember) =>
+  `background: var(--color-portrait-${person.background});${person.homePhotoPosition ? ` object-position: ${person.homePhotoPosition};` : ''}`;
 ---
 
 <div class="founders">
@@ -14,12 +16,12 @@ const bioHref = (person: object) => ('slug' in person ? url(`/team/${person.slug
     <div>
       <a href={bioHref(person)} class="person">
         <Image
-          src={portrait(person.photo)}
+          src={portrait(person.homePhoto ?? person.photo)}
           alt={bioHref(person) ? '' : `Portrait of ${person.name}`}
           widths={[400, 640, 900]}
           sizes="(max-width: 700px) 100vw, 620px"
           class="photo founder-photo"
-          style={`background: var(--color-portrait-${person.background})`}
+          style={photoStyle(person)}
         />
         <h3 class="title founder-name">{person.name}</h3>
       </a>
@@ -32,12 +34,12 @@ const bioHref = (person: object) => ('slug' in person ? url(`/team/${person.slug
     <div>
       <a href={bioHref(person)} class="person">
         <Image
-          src={portrait(person.photo)}
+          src={portrait(person.homePhoto ?? person.photo)}
           alt={bioHref(person) ? '' : `Portrait of ${person.name}`}
           widths={[200, 320, 600]}
           sizes="(max-width: 700px) 50vw, 300px"
           class="photo team-photo"
-          style={`background: var(--color-portrait-${person.background})`}
+          style={photoStyle(person)}
         />
         <h3 class="title team-name">{person.name}</h3>
       </a>

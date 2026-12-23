@@ -69,6 +69,7 @@
   --text-tagline: clamp(30px, 3.3vw, 44px); /* Lab italic tagline */
   --text-subhead: clamp(30px, 3.1vw, 42px); /* homepage approach h3 */
   --text-suite-tagline: clamp(28px, 3.1vw, 42px); /* Suite italic tagline */
+  --text-quote: clamp(26px, 2.3vw, 32px); /* pull quote on a bio page */
   --text-36: 36px;
   --text-32: 32px;
   --text-30: 30px;
@@ -105,6 +106,7 @@
   --leading-suite-tagline: 1.24;
   --leading-dt: 1.25;
   --leading-snug: 1.3;
+  --leading-quote: 1.38;
   --leading-label: 1.4;
   --leading-small: 1.5;
   --leading-lede: 1.55;

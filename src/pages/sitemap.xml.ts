@@ -6,7 +6,7 @@ import { labs } from '../data/labs.json';
 import { suites } from '../data/suites.json';
 import { areas } from '../data/areas.json';
 import { pages as specialties } from '../data/specialties.json';
-import { founders, team } from '../data/team.json';
+import { everyone } from '../lib/team';
 
 export const GET: APIRoute = () => {
   const paths = [
@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
     '/therapy/',
     ...specialties.map((p) => `/therapy/${p.slug}/`),
     ...areas.map((a) => `/therapy/${a.slug}/`),
-    ...[...founders, ...team].flatMap((p) => ('slug' in p ? [`/team/${p.slug}/`] : [])),
+    ...everyone.flatMap((p) => (p.slug ? [`/team/${p.slug}/`] : [])),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

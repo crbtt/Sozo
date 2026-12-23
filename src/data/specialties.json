@@ -67,7 +67,14 @@
       "heading": "From overwhelm to inner calm.",
       "subheading": "Anxiety and stress therapy in Sewickley, Pennsylvania",
       "topic": "anxiety",
-      "clinicians": ["anna-edwards", "lindsay-deiley", "ginneene-barone", "virginia-corbett", "victoria-kunselman"],
+      "clinicians": [
+        "anna-edwards",
+        "lindsay-deiley",
+        "ginneene-barone",
+        "virginia-corbett",
+        "jaclyn-deem",
+        "victoria-kunselman"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -105,7 +112,14 @@
       "heading": "When everything feels heavy.",
       "subheading": "Depression counseling in Sewickley, Pennsylvania",
       "topic": "depression",
-      "clinicians": ["virginia-corbett", "anna-edwards", "ginneene-barone", "lindsay-deiley", "victoria-kunselman"],
+      "clinicians": [
+        "virginia-corbett",
+        "anna-edwards",
+        "ginneene-barone",
+        "lindsay-deiley",
+        "jaclyn-deem",
+        "victoria-kunselman"
+      ],
       "matchNote": true,
       "related": [
         {
@@ -196,7 +210,14 @@
       "heading": "Healing at your own pace.",
       "subheading": "Trauma therapy near Pittsburgh, in Sewickley, Pennsylvania",
       "topic": "trauma",
-      "clinicians": ["lindsay-deiley", "anna-edwards", "ginneene-barone", "virginia-corbett", "jamie-schlier"],
+      "clinicians": [
+        "lindsay-deiley",
+        "anna-edwards",
+        "ginneene-barone",
+        "virginia-corbett",
+        "jaclyn-deem",
+        "jamie-schlier"
+      ],
       "matchNote": false,
       "related": [
         {
@@ -841,7 +862,7 @@
       "heading": "Room for what you’ve lost.",
       "subheading": "Grief counseling in Sewickley, Pennsylvania",
       "topic": "grief",
-      "clinicians": ["lindsay-deiley", "virginia-corbett", "anna-edwards"],
+      "clinicians": ["lindsay-deiley", "virginia-corbett", "anna-edwards", "jaclyn-deem"],
       "matchNote": true,
       "related": [
         {
@@ -1316,6 +1337,7 @@
         "Questions before your visit? Just call us"
       ],
       "clinicians": ["kelly-penz"],
+      "teamTitle": "Meet Kelly",
       "matchNote": false,
       "related": [
         {
@@ -1605,10 +1627,17 @@
       "cardCredentials": "LAc, Licensed Acupuncturist"
     },
     "kelly-penz": {
-      "cardCredentials": "Reflexology & Practice Manager"
+      "cardCredentials": "Practice Manager | Integrative Wellness Manager"
+    },
+    "jaclyn-deem": {
+      "cardCredentials": "LPC"
     }
   },
   "bioLinks": {
+    "Trauma and PTSD": "/therapy/trauma/",
+    "Grief": "/therapy/grief/",
+    "Anxiety": "/therapy/anxiety/",
+    "Depression": "/therapy/depression/",
     "Anxiety and stress management": "/therapy/anxiety/",
     "Trauma and nervous system regulation": "/therapy/trauma/",
     "Mind-body integration": "/therapy/somatic-therapy/",

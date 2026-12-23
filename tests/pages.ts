@@ -19,6 +19,8 @@ export const designedPages = [
   { path: 'team/lindsay-deiley/', ref: 'TeamLindsayDeiley' },
   { path: 'team/victoria-kunselman/', ref: 'TeamVictoriaKunselman' },
   { path: 'team/jamie-schlier/', ref: 'TeamJamieSchlier' },
+  { path: 'team/kelly-penz/', ref: 'TeamKellyPenz' },
+  { path: 'team/jaclyn-deem/', ref: 'TeamJaclynDeem' },
   { path: 'therapy/', ref: 'Therapy' },
   { path: 'therapy/individual-therapy/', ref: 'TherapyIndividual' },
   { path: 'therapy/anxiety/', ref: 'TherapyAnxiety' },

@@ -5,9 +5,9 @@ import { Image, getImage } from 'astro:assets';
 import { absolute, org } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
-import { founders, team } from '../../data/team.json';
 import { config } from '../../config';
 import { portrait } from '../../lib/images';
+import { everyone, type TeamMember } from '../../lib/team';
 import { url } from '../../lib/url';
 import { bioLinks } from '../../data/specialties.json';
 
@@ -15,16 +15,15 @@ import { bioLinks } from '../../data/specialties.json';
 const specialtyHref = (item: string) => (bioLinks as Record<string, string | undefined>)[item];
 
 export function getStaticPaths() {
-  return [...founders.map((person) => ({ person, wide: true })), ...team.map((person) => ({ person, wide: false }))]
-    .filter(({ person }) => 'slug' in person && 'bio' in person)
-    .map(({ person, wide }) => ({
-      params: { slug: (person as { slug: string }).slug },
-      props: { person: person as (typeof team)[number], wide },
-    }));
+  return everyone
+    .filter((person) => person.slug && person.bio)
+    .map((person) => ({ params: { slug: person.slug }, props: { person } }));
 }
 
-const { person, wide } = Astro.props;
+const { person } = Astro.props as { person: Required<Pick<TeamMember, 'slug' | 'bio'>> & TeamMember };
 const { bio } = person;
+const suffix = bio.heading.split(', ').slice(1).join(', ');
+const topics = bio.lists.flatMap((list) => list.items);
 const firstName = person.name.split(' ')[0];
 const description =
   bio.paragraphs[0].length > 155
@@ -34,14 +33,14 @@ const photoFile = await getImage({ src: portrait(person.photo), width: 480, form
 const personSchema = {
   '@type': 'Person',
   name: person.name,
-  honorificSuffix: bio.heading.split(', ').slice(1).join(', '),
+  ...(suffix && { honorificSuffix: suffix }),
   jobTitle: bio.role,
   description,
   url: absolute(`/team/${person.slug}/`),
   image: absolute(photoFile.src.replace(import.meta.env.BASE_URL, '/')),
   worksFor: org,
   workLocation: org,
-  knowsAbout: bio.lists.flatMap((list) => list.items),
+  ...(topics.length > 0 && { knowsAbout: topics }),
 };
 ---
 
@@ -64,7 +63,7 @@ const personSchema = {
           loading="eager"
           fetchpriority="high"
           class="portrait"
-          style={`aspect-ratio: ${wide ? '5 / 4' : '1 / 1'}; background: var(--color-stone-tint)`}
+          style={`aspect-ratio: ${person.widePhoto ? '5 / 4' : '1 / 1'}; background: var(--color-stone-tint)`}
         />
       </div>
     </div>
@@ -77,6 +76,7 @@ const personSchema = {
       ))}
     </div>
     <div class="lists">
+      {bio.quote && <blockquote>{bio.quote}</blockquote>}
       {bio.lists.map((list) => (
         <div>
           <h2 class="title">{list.title}</h2>
@@ -93,7 +93,7 @@ const personSchema = {
 
   <section id="book" class="book">
     <div class="wrap section">
-      <h2 class="h2">Book with {firstName}</h2>
+      <h2 class="h2">{bio.bookTitle ?? `Book with ${firstName}`}</h2>
       <p class="book-text">
         Call{' '}
         <a href={config.phone.href} class="phone">
@@ -102,7 +102,7 @@ const personSchema = {
         {bio.bookText}
       </p>
       <div class="book-button">
-        <Button href={config.phone.href}>Call to book</Button>
+        <Button href={config.phone.href}>{bio.callLabel ?? 'Call to book'}</Button>
         <Button href={config.intakeFormUrl} variant="secondary">
           Request an appointment
         </Button>
@@ -187,6 +187,18 @@ const personSchema = {
     display: flex;
     flex-direction: column;
     gap: var(--space-44);
+  }
+  blockquote {
+    margin: 0;
+    padding: var(--space-30) 0;
+    border-top: var(--rule);
+    border-bottom: var(--rule);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-quote);
+    line-height: var(--leading-quote);
+    letter-spacing: var(--tracking-title);
+    color: var(--color-primary);
   }
   ul {
     list-style: none;

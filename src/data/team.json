@@ -1,5 +1,5 @@
 {
-  "_comment": "To add someone: put their photo in src/assets/team/ (named after them, e.g. jane-doe.jpg), then add an entry. 'founders' show large in the top row; 'team' show in the grid below. 'background' is the tint shown while the photo loads: sage, lavender or aqua. Anyone with a 'slug' and 'bio' gets a page at /team/<slug>/, and their photo and name on the homepage link to it.",
+  "_comment": "To add someone: put their photo in src/assets/team/ (named after them, e.g. jane-doe.jpg), then add an entry. 'founders' show large in the top row; 'team' show in the grid below. 'background' is the tint shown while the photo loads: sage, lavender or aqua. Optional: 'homePhoto' (a different crop for the homepage), 'homePhotoPosition' (how that crop is placed), 'widePhoto' (true when the photo is 5:4 rather than square), and in 'bio' a 'quote', 'bookTitle' and 'callLabel'. After the first three, people are listed by last name. Anyone with a 'slug' and 'bio' gets a page at /team/<slug>/, and their photo and name on the homepage link to it.",
   "founders": [
     {
       "name": "Virginia Corbett",
@@ -45,7 +45,8 @@
           }
         ],
         "bookText": "to schedule a session."
-      }
+      },
+      "widePhoto": true
     },
     {
       "name": "Anna Edwards",
@@ -91,16 +92,31 @@
           }
         ],
         "bookText": "to schedule a session."
-      }
+      },
+      "widePhoto": true
     },
     {
       "name": "Kelly Penz",
-      "credentials": "Reflexology & Practice Manager",
+      "credentials": "Practice Manager | Integrative Wellness Manager",
       "photo": "kelly-penz.jpg",
-      "background": "aqua"
-    }
-  ],
-  "team": [
+      "background": "aqua",
+      "homePhoto": "kelly-penz-wide.jpg",
+      "slug": "kelly-penz",
+      "bio": {
+        "heading": "Kelly Penz",
+        "role": "Practice Manager | Integrative Wellness Manager",
+        "paragraphs": [
+          "Kelly brings a diverse professional background in practice management and the creative arts, along with a longstanding commitment to mind-body wellness, to SoZo Wellness Institute. In her role, she is dedicated to cultivating a welcoming, thoughtful environment where individuals feel supported throughout their wellness journey.",
+          "An exhibiting mixed-media artist and yoga practitioner of more than 20 years, Kelly is particularly interested in the relationship between creativity, embodied awareness and personal transformation. Her artistic practice explores the capacity of creative expression to foster reflection, connection and meaning.",
+          "Kelly is currently pursuing certification in Hand Reflexology, with anticipated completion in March 2027. She plans to further her education in art coaching, bringing together complementary practices that encourage relaxation, self-discovery and creative exploration."
+        ],
+        "quote": "“There is a beautiful reciprocity in the hands being both the recipients of care and the instruments of creation.”",
+        "lists": [],
+        "bookTitle": "Get in touch",
+        "bookText": "with a question or to schedule a visit.",
+        "callLabel": "Call SoZo"
+      }
+    },
     {
       "name": "Ginneene Barone",
       "credentials": "MA, LPC",
@@ -141,6 +157,43 @@
               "Strengths-based counseling",
               "Goal-oriented skill development",
               "Christ-centered counseling, when desired"
+            ]
+          }
+        ],
+        "bookText": "to schedule a session."
+      },
+      "homePhotoPosition": "50% 30%"
+    }
+  ],
+  "team": [
+    {
+      "name": "Jaclyn Deem",
+      "credentials": "LPC",
+      "photo": "jaclyn-deem.jpg",
+      "background": "lavender",
+      "slug": "jaclyn-deem",
+      "bio": {
+        "heading": "Jaclyn Deem, LPC",
+        "role": "Licensed Professional Counselor",
+        "paragraphs": [
+          "With nearly 20 years of experience in community mental health, Jaclyn is passionate about making mental health care accessible and empowering individuals to navigate life's challenges. She recognizes that seeking therapy can feel overwhelming and is committed to creating a welcoming, compassionate environment where clients feel understood, respected and supported.",
+          "Jaclyn brings a socially conscious and inclusive approach to her clinical work, recognizing the influence of identity, life experiences and social circumstances on emotional well-being. She has extensive experience supporting individuals and families navigating addiction, trauma, grief, divorce and personal crises, as well as those living with PTSD, bipolar disorder, psychosis, depression, anxiety and autism.",
+          "Jaclyn has a particular passion for working with caregivers, helping professionals and individuals who dedicate so much of themselves to the well-being of others. She is committed to creating space to “heal the healers,” recognizing the importance of tending to one's own emotional needs while caring for others.",
+          "At the heart of Jaclyn's work is the belief that everyone deserves a space to reflect, restore and reconnect with what brings them a sense of meaning, balance and serenity."
+        ],
+        "lists": [
+          {
+            "title": "Areas of Focus",
+            "items": [
+              "Trauma and PTSD",
+              "Grief",
+              "Anxiety",
+              "Depression",
+              "Addiction",
+              "Divorce and personal crises",
+              "Bipolar disorder and psychosis",
+              "Autism",
+              "Caregivers and helping professionals"
             ]
           }
         ],

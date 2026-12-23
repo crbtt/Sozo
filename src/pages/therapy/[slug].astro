@@ -37,7 +37,7 @@ type Page = (typeof pages)[number] & {
   teamTitle?: string;
   cta?: { text: string; note: string; label: string; href: 'intake' | 'phone' };
   /** A priced list of sessions shown after the care team (acupuncture). */
-  pricing?: { eyebrow: string; title: string; accent: string; items: string[] };
+  pricing?: { eyebrow: string; title: string; accent?: string; items: string[] };
   /** Self-pay price for search engines; null = none published; absent = the psychotherapy rate. */
   price?: string | null;
   priceNote?: string;
@@ -182,14 +182,14 @@ const coverageNote =
   {page.pricing && (
     <section class="how">
       <div class="wrap section how-inner">
-        <div class="how-head">
+        <div class="how-head price-head">
           <p class="eyebrow">{page.pricing.eyebrow}</p>
           <h2 class="h2">
             {page.pricing.title}
-            <em>{page.pricing.accent}</em>
+            {page.pricing.accent && <em>{page.pricing.accent}</em>}
           </h2>
         </div>
-        <ul class="rules how-list">
+        <ul class="rules how-list price-list">
           {page.pricing.items.map((item) => (
             <li>{item}</li>
           ))}
@@ -342,6 +342,13 @@ const coverageNote =
     flex: 1.1 1 420px;
     min-width: 0;
     margin: 0;
+  }
+  /* Pricing: a short heading and a wider list, so each price fits on one line on tablets. */
+  .price-head {
+    flex: 1 1 260px;
+  }
+  .price-list {
+    flex: 2 1 560px;
   }
 
   .path-cards {

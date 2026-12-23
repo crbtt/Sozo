@@ -1297,11 +1297,11 @@
       "cta": {
         "text": "Share what matters to you, and we’ll help you decide whether acupuncture is right for you.",
         "note": "",
-        "label": "Ask about acupuncture",
+        "label": "Request an appointment",
         "href": "intake"
       },
       "heroCta": {
-        "label": "Ask about acupuncture",
+        "label": "Request an appointment",
         "href": "intake"
       },
       "pricing": {

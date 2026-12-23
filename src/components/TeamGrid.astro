@@ -69,6 +69,8 @@ const bioHref = (person: TeamMember) => (person.slug ? url(`/team/${person.slug}
     margin-top: var(--space-18);
   }
   .credentials {
+    /* A line break in the data ("\n") starts a new line, as the design sets for the co-founders. */
+    white-space: pre-line;
     font-size: var(--text-16);
     line-height: var(--leading-body);
     color: var(--color-muted);

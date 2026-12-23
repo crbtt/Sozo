@@ -1,5 +1,5 @@
 {
-  "_comment": "To add someone: put their photo in src/assets/team/ (named after them, e.g. jane-doe.jpg), then add an entry. 'founders' show large in the top row; 'team' show in the grid below. 'background' is the tint shown while the photo loads: sage, lavender or aqua. Optional: 'homePhoto' (a different crop for the homepage), 'homePhotoPosition' (how that crop is placed), 'widePhoto' (true when the photo is 5:4 rather than square), and in 'bio' a 'quote', 'bookTitle' and 'callLabel'. After the first three, people are listed by last name. Anyone with a 'slug' and 'bio' gets a page at /team/<slug>/, and their photo and name on the homepage link to it.",
+  "_comment": "To add someone: put their photo in src/assets/team/ (named after them, e.g. jane-doe.jpg), then add an entry. 'founders' come first on the homepage, then 'team', all the same size. 'background' is the tint shown while the photo loads: sage, lavender or aqua. Optional: 'widePhoto' (true when the photo is 5:4 rather than square), and in 'bio' a 'quote', 'bookTitle' and 'callLabel'. After the first three, people are listed by last name. Anyone with a 'slug' and 'bio' gets a page at /team/<slug>/, and their photo and name on the homepage link to it.",
   "founders": [
     {
       "name": "Virginia Corbett",
@@ -100,7 +100,6 @@
       "credentials": "Practice Manager | Integrative Wellness Manager",
       "photo": "kelly-penz.jpg",
       "background": "aqua",
-      "homePhoto": "kelly-penz-wide.jpg",
       "slug": "kelly-penz",
       "bio": {
         "heading": "Kelly Penz",
@@ -161,8 +160,7 @@
           }
         ],
         "bookText": "to schedule a session."
-      },
-      "homePhotoPosition": "50% 30%"
+      }
     }
   ],
   "team": [

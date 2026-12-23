@@ -177,7 +177,6 @@
   --leaf-suite: clamp(90px, 10vw, 140px); /* Reset Suite cards */
   --leaf-card: clamp(80px, 9vw, 130px); /* homepage service cards */
   --leaf-lab: clamp(70px, 8vw, 110px); /* Lab cards */
-  --leaf-founder: 130px;
   --leaf-mini: 80px; /* "Explore the other suites" */
   --leaf-team: 64px;
   --leaf-clinician: 72px; /* clinician cards on the therapy pages */

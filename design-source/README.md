@@ -82,6 +82,6 @@ Every image and video path in the pages has been rewritten to point here.
 - `images/therapy-session.jpg`, `wellness-four-rooms.jpg`, `reset-suites-four-rooms-grid.jpg`: homepage cards and the Reset Suites section.
 - `images/suite-*-room.jpg`, `sound-bath-bowls.jpg`: photos of the four Reset Suite rooms and the sound bowls.
 - `images/lab-*.jpg`, `relationship-lab-collage.jpg`: Relationship Lab photos (one per lab, plus the five-lab collage on the hub page).
-- `team/*.jpg`: team headshots. Each file is named after the person shown (`kelly-penz-wide.jpg` is Kelly's homepage photo).
+- `team/*.jpg`: team headshots. Each file is named after the person shown.
 
 Fonts are loaded from Google Fonts: **Libre Bodoni** (headings, including italic) and **Figtree** (body, weights 400, 500 and 600).

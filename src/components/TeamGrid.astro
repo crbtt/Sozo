@@ -1,45 +1,25 @@
 ---
-// Homepage team: the top row large, everyone else in a four-column grid. Data: src/data/team.json.
+// Homepage team: everyone the same size, four across (two on phones and upright tablets). Data: src/data/team.json.
 // Anyone with a bio gets a link from their photo and name to /team/<slug>/.
 import { Image } from 'astro:assets';
 import { portrait } from '../lib/images';
-import { founders, team, type TeamMember } from '../lib/team';
+import { everyone, type TeamMember } from '../lib/team';
 import { url } from '../lib/url';
 
 const bioHref = (person: TeamMember) => (person.slug ? url(`/team/${person.slug}/`) : undefined);
-const photoStyle = (person: TeamMember) =>
-  `background: var(--color-portrait-${person.background});${person.homePhotoPosition ? ` object-position: ${person.homePhotoPosition};` : ''}`;
 ---
 
-<div class="founders">
-  {founders.map((person) => (
-    <div>
-      <a href={bioHref(person)} class="person">
-        <Image
-          src={portrait(person.homePhoto ?? person.photo)}
-          alt={bioHref(person) ? '' : `Portrait of ${person.name}`}
-          widths={[400, 640, 900]}
-          sizes="(max-width: 700px) 100vw, 620px"
-          class="photo founder-photo"
-          style={photoStyle(person)}
-        />
-        <h3 class="title founder-name">{person.name}</h3>
-      </a>
-      <p class="credentials">{person.credentials}</p>
-    </div>
-  ))}
-</div>
 <div class="team">
-  {team.map((person) => (
+  {everyone.map((person) => (
     <div>
       <a href={bioHref(person)} class="person">
         <Image
-          src={portrait(person.homePhoto ?? person.photo)}
+          src={portrait(person.photo)}
           alt={bioHref(person) ? '' : `Portrait of ${person.name}`}
-          widths={[200, 320, 600]}
-          sizes="(max-width: 700px) 50vw, 300px"
+          widths={[200, 320, 600, 800]}
+          sizes="(max-width: 900px) 50vw, 300px"
           class="photo team-photo"
-          style={photoStyle(person)}
+          style={`background: var(--color-portrait-${person.background})`}
         />
         <h3 class="title team-name">{person.name}</h3>
       </a>
@@ -49,28 +29,16 @@ const photoStyle = (person: TeamMember) =>
 </div>
 
 <style>
-  .founders {
+  .team {
     margin-top: var(--space-52);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-40) var(--space-28);
+    gap: var(--space-40) clamp(18px, 2vw, 28px);
   }
-  /* Two by two on laptops and tablets, one per row on phones, so nobody sits alone in a row. */
-  @media (max-width: 1180px) {
-    .founders {
+  @media (max-width: 900px) {
+    .team {
       grid-template-columns: repeat(2, 1fr);
     }
-  }
-  @media (max-width: 500px) {
-    .founders {
-      grid-template-columns: 1fr;
-    }
-  }
-  .team {
-    margin-top: var(--space-48);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(140px, 20%), 1fr));
-    gap: var(--space-36) clamp(18px, 2vw, 28px);
   }
   .person {
     display: block;
@@ -92,17 +60,9 @@ const photoStyle = (person: TeamMember) =>
     object-fit: cover;
     object-position: 50% 0%;
   }
-  .founder-photo {
-    aspect-ratio: 5 / 4;
-    border-radius: 0 var(--leaf-founder) 0 0;
-  }
   .team-photo {
     aspect-ratio: 1 / 1;
     border-radius: 0 var(--leaf-team) 0 0;
-  }
-  .founder-name {
-    font-size: var(--text-30);
-    margin-top: var(--space-18);
   }
   .team-name {
     font-size: var(--text-23);

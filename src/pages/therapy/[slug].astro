@@ -36,6 +36,8 @@ type Page = (typeof pages)[number] & {
   pathCards?: { title: string; text: string; linkLabel: string; path: string; bar: string }[];
   teamTitle?: string;
   cta?: { text: string; note: string; label: string; href: 'intake' | 'phone' };
+  /** A priced list of sessions shown after the care team (acupuncture). */
+  pricing?: { eyebrow: string; title: string; accent: string; items: string[] };
   /** Self-pay price for search engines; null = none published; absent = the psychotherapy rate. */
   price?: string | null;
   priceNote?: string;
@@ -177,7 +179,26 @@ const coverageNote =
     </section>
   )}
 
-  <section class:list={['wrap related', { 'no-team': page.clinicians.length === 0 }]}>
+  {page.pricing && (
+    <section class="how">
+      <div class="wrap section how-inner">
+        <div class="how-head">
+          <p class="eyebrow">{page.pricing.eyebrow}</p>
+          <h2 class="h2">
+            {page.pricing.title}
+            <em>{page.pricing.accent}</em>
+          </h2>
+        </div>
+        <ul class="rules how-list">
+          {page.pricing.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['wrap related', { 'no-team': page.clinicians.length === 0 || page.pricing }]}>
     <div class="related-head">
       <h2 class="h2">Related care</h2>
     </div>

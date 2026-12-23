@@ -1304,7 +1304,20 @@
         "label": "Ask about acupuncture",
         "href": "intake"
       },
-      "price": null,
+      "pricing": {
+        "eyebrow": "Sessions and pricing",
+        "title": "Acupuncture ",
+        "accent": "sessions and rates.",
+        "items": [
+          "Initial Acupuncture: 90 minutes, $150",
+          "Follow Up Acupuncture: 60 minutes, $100",
+          "Extended Follow Up Acupuncture: 90 minutes, $150",
+          "Somatic Acupuncture: 120 minutes, $200",
+          "Follow Up Somatic Acupuncture: 90 minutes, $150"
+        ]
+      },
+      "price": "$150",
+      "priceNote": "Initial 90-minute acupuncture session; follow-up sessions from $100.",
       "inPersonOnly": true
     },
     {

@@ -3,7 +3,8 @@
 // Cloudflare dashboard; see docs/DEPLOY.md. _redirects and _headers in dist/ are
 // written by integrations/host-files.mjs.
 {
-  "name": "sozo-website",
+  // Must match the Worker's name in the Cloudflare dashboard, or Workers Builds fail.
+  "name": "sozo",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

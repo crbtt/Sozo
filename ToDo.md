@@ -22,22 +22,20 @@ Can follow after launch, if Virginia (and the advisor, where it applies) agrees:
 
 ## 2. Google Search Console (Jac, before launch)
 
-Search Console is where Google reports how the site shows up in search, and where the sitemap is submitted. The domain's DNS has a Google verification record (`google-site-verification=Q1fc8vpK…`), so someone verified it once, but nobody knows whose Google account that was. The goal: an account the practice controls is a **verified owner** of a **Domain property** for `sozowellness.institute`, verified by DNS so it survives the move off Squarespace. Allow 30 minutes.
+Search Console is where Google reports how the site shows up in search, and where the sitemap is submitted. The goal: an account the practice controls is a **verified owner** of a **Domain property** for `sozowellness.institute`, verified by DNS so it survives the move off Squarespace. Allow 30 minutes.
 
-1. [ ] **Look for the property.** Open <https://search.google.com/search-console> and sign in, in turn, with each Google account that might own it: Virginia's own, the practice's Gmail, and the one used for Squarespace. Open the property menu at the top left and look for `sozowellness.institute` (a Domain property) or `https://www.sozowellness.institute/` (a URL-prefix property).
-   - Also check in Squarespace: **Analytics → Search Keywords**. If the site was connected there, it shows which Google account it used.
-2. [ ] **If you find it**, open **Settings → Ownership verification** and note how it was verified.
-   - **DNS record:** good. Its TXT record is already copied to Cloudflare, so it keeps working after the move.
-   - **HTML tag, Squarespace connection or Google Analytics:** these come from the old site and stop working once it's gone, so also add the Domain property (step 4) before launch.
-3. [ ] **Add the practice and Jac as owners.** In **Settings → Users and permissions → Add user**, add the practice's Google account and Jac's, each as **Owner**. Only an owner sees this page.
-4. [ ] **If nobody has it, or it isn't verified by DNS:** sign in with the practice's Google account, choose **Add property → Domain**, and enter `sozowellness.institute` (no `www`, no `https://`). Google shows a TXT record starting `google-site-verification=`. Add it in **both** places, so it works before and after the nameserver switch:
+**Found on 29 December:** the practice's Gmail has no Search Console property. The site's existing Search Console connection was made with **Anna Edwards' Google account** (Squarespace → Settings → Third Party Tools → Connected Accounts; this is also where the Search Keywords figures in Squarespace's Analytics come from). The domain's DNS also has a Google verification record (`google-site-verification=Q1fc8vpK…`, from Squarespace's "Domain Connect to Google" preset), probably made in the same step. Leave that Squarespace connection alone: it stops by itself when the old site goes.
+
+1. [ ] **Make the practice a verified owner (doesn't need Anna).** Sign in to <https://search.google.com/search-console> with the practice's Google account. Choose **Add property → Domain** and enter `sozowellness.institute` (no `www`, no `https://`). If someone already owns the property, adding it this way makes the practice a second verified owner of the same property, with the same data. Google shows a TXT record starting `google-site-verification=`. Add it in **both** places, so it works before and after the nameserver switch:
    - **Squarespace → Domains → sozowellness.institute → DNS → Custom records → Add record**: type TXT, host `@`, value as Google shows it.
    - **Cloudflare → sozowellness.institute → DNS → Records → Add record**: type TXT, name `@`, same value.
 
-   Then click **Verify** in Search Console. If it fails, wait an hour and try again. Keep the old `google-site-verification=Q1fc8vpK…` record too: removing it could lock out whoever verified with it.
+   Then click **Verify** in Search Console. If it fails, wait an hour and try again. Keep the old `google-site-verification=Q1fc8vpK…` record too: removing it would lock out Anna's account.
 
-5. [ ] On launch day (step 4.9): submit the sitemap and ask Google to index the homepage.
-6. [ ] A week after launch: check the reports (section 5).
+2. [ ] **Add Jac as an owner.** In the practice's property, **Settings → Users and permissions → Add user**: Jac's Google account, permission **Owner**. Only an owner sees this page.
+3. [ ] **Ask Anna** (optional, 5 minutes for her). She signs in to Search Console with the Google account she used for Squarespace and checks **Settings → Users and permissions** for anyone else listed. Virginia decides whether Anna keeps access; if not, Anna removes herself, or the practice removes her and then deletes the old `Q1fc8vpK…` TXT record.
+4. [ ] On launch day (step 4.9): submit the sitemap and ask Google to index the homepage.
+5. [ ] A week after launch: check the reports (section 5).
 
 ## 3. Other preparation (Jac)
 

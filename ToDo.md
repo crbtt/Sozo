@@ -1,74 +1,105 @@
 # To do before and after launch
 
-Current as of 29 December 2026. **The site has not launched yet**: `www.sozowellness.institute` is still served by Squarespace and its nameservers are still Google's. Everything on the Cloudflare side is ready. The Worker serves the current `main` at <https://sozo.virginiacorbett-sozo.workers.dev> (all 777 pre-launch checks passed again on 29 December), and `sozowellness.institute` is added to Cloudflare, waiting for the nameserver switch. Full background is in [docs/DEPLOY.md](docs/DEPLOY.md).
+Current as of 29 December 2026. **The site has not launched yet**: `www.sozowellness.institute` is still served by Squarespace, and its nameservers are still Google's. Everything on the Cloudflare side is ready. The Worker serves the current `main` at <https://sozo.virginiacorbett-sozo.workers.dev> (all 777 pre-launch checks passed again on 29 December), and `sozowellness.institute` is added to Cloudflare, waiting for the nameserver switch. Full background is in [docs/DEPLOY.md](docs/DEPLOY.md).
 
-Tick items off here as you go, and delete this file after launch.
+Who does what: **Virginia** owns decisions and wording; **Jac** (John) does Cloudflare, Squarespace, Google Search Console and GitHub; **Claude** (a Claude Code session) can do anything in the repository and run `npm run check:site`. Tick items off here as you go, and delete this file after launch.
 
-## 1. Decide before launch (Virginia)
+## 1. Decisions before launch (Virginia)
 
 These change what the site says, so they come before the switch.
 
-- [ ] **Signature programs.** All six are set to `comingSoon: false` in `src/data/programs.json`, so the site shows every one as running, with no "Coming soon" label. Virginia says which are running; the rest get `comingSoon: true`. If there's no answer, set all six to `true` before launch.
-- [ ] **Good Faith Estimate.** Virginia checks with her advisor whether the site needs a Good Faith Estimate notice (it lists self-pay rates). If it does, it goes on the site before launch, or launch waits. This needs the advisor's answer, not a guess.
-- [ ] **Launch date.** Tuesday 22 December has passed. Pick a weekday morning when Jac and Virginia are both free from 7:00 to 9:00.
-- [ ] **Full read-through of the preview**, including the team bios, the acupuncture pricing, the Acuity booking links and the wording fixes made on 21 December ("dysregulated" on the depression page, and the trauma page's wording).
-- [ ] **Old-address redirects.** The list is in `src/data/redirects.json` (35 addresses, each with the old page's title). Virginia confirms each destination. The old site's grounding and energy addresses are swapped (each shows the other suite), so the redirects swap them back on purpose.
+- [ ] **Signature programs.** All six are set to `comingSoon: false` in `src/data/programs.json`, so the site shows every one as running, with no "Coming soon" label. Virginia says which are running; the rest get `comingSoon: true` (Claude makes the change). If there's no answer, set all six to `true` before launch.
+- [ ] **Good Faith Estimate.** Virginia asks her advisor whether the site needs a Good Faith Estimate notice (it lists self-pay rates). If it does, Claude adds the page from her wording before launch, or launch waits. This needs the advisor's answer, not a guess.
+- [ ] **Launch date.** Tuesday 22 December has passed. Pick a weekday when Jac and Virginia are both free from 7:00 to 9:00 am. Avoid the days around New Year.
+- [ ] **Full read-through of the preview** (<https://sozo.virginiacorbett-sozo.workers.dev>): team bios and headshots, acupuncture pricing, the Acuity booking links on each Reset Suite page, the client portal link, and the wording fixes made on 21 December ("dysregulated" on the depression page, and the trauma page's wording).
+- [ ] **Old-address redirects.** The list is in `src/data/redirects.json` (35 addresses, each with the old page's title, also in the redirect table in the launch Google Doc). Virginia confirms each destination. The old site's grounding and energy addresses are swapped (each shows the other suite), so the redirects swap them back on purpose.
 
 Can follow after launch, if Virginia (and the advisor, where it applies) agrees:
 
-- [ ] Privacy policy page (Virginia sends the text).
-- [ ] Keep the Gmail contact address, or move to an address on the domain.
+- [ ] Privacy policy page (Virginia sends the text; Claude builds the page).
+- [ ] Keep the Gmail contact address, or move to an address on the domain. (The domain has no email today, and its SPF/DMARC records block anyone sending as it; an address on the domain needs a mail provider first.)
 - [ ] Keep Google Forms for intake, or name a replacement.
 
-## 2. Before launch day (Jac)
+## 2. Google Search Console (Jac, before launch)
+
+Search Console is where Google reports how the site shows up in search, and where the sitemap is submitted. The domain's DNS has a Google verification record (`google-site-verification=Q1fc8vpK…`), so someone verified it once, but nobody knows whose Google account that was. The goal: an account the practice controls is a **verified owner** of a **Domain property** for `sozowellness.institute`, verified by DNS so it survives the move off Squarespace. Allow 30 minutes.
+
+1. [ ] **Look for the property.** Open <https://search.google.com/search-console> and sign in, in turn, with each Google account that might own it: Virginia's own, the practice's Gmail, and the one used for Squarespace. Open the property menu at the top left and look for `sozowellness.institute` (a Domain property) or `https://www.sozowellness.institute/` (a URL-prefix property).
+   - Also check in Squarespace: **Analytics → Search Keywords**. If the site was connected there, it shows which Google account it used.
+2. [ ] **If you find it**, open **Settings → Ownership verification** and note how it was verified.
+   - **DNS record:** good. Its TXT record is already copied to Cloudflare, so it keeps working after the move.
+   - **HTML tag, Squarespace connection or Google Analytics:** these come from the old site and stop working once it's gone, so also add the Domain property (step 4) before launch.
+3. [ ] **Add the practice and Jac as owners.** In **Settings → Users and permissions → Add user**, add the practice's Google account and Jac's, each as **Owner**. Only an owner sees this page.
+4. [ ] **If nobody has it, or it isn't verified by DNS:** sign in with the practice's Google account, choose **Add property → Domain**, and enter `sozowellness.institute` (no `www`, no `https://`). Google shows a TXT record starting `google-site-verification=`. Add it in **both** places, so it works before and after the nameserver switch:
+   - **Squarespace → Domains → sozowellness.institute → DNS → Custom records → Add record**: type TXT, host `@`, value as Google shows it.
+   - **Cloudflare → sozowellness.institute → DNS → Records → Add record**: type TXT, name `@`, same value.
+
+   Then click **Verify** in Search Console. If it fails, wait an hour and try again. Keep the old `google-site-verification=Q1fc8vpK…` record too: removing it could lock out whoever verified with it.
+
+5. [ ] On launch day (step 4.9): submit the sitemap and ask Google to index the homepage.
+6. [ ] A week after launch: check the reports (section 5).
+
+## 3. Other preparation (Jac)
 
 - [x] Cloudflare account owned by the practice (Virginia's), with Jac invited as a member.
 - [x] Repository connected in **Workers & Pages** (project `sozo`, branch `main`) with `PRE_LAUNCH=true`.
 - [x] The `*.workers.dev` copy checked: 777 checks passed (24 and 29 December).
 - [x] `sozowellness.institute` added (free plan), with the four TXT records (`google-site-verification`, `v=spf1 -all`, `_dmarc`, `_domainkey`) and Squarespace's records (four `A @`, `www`, `_domainconnect`) all set to **DNS only**. Squarespace's `HTTPS @` record wasn't imported, so there's nothing to delete for it.
 - [x] DNSSEC is off at Squarespace, so the nameservers can change at any time.
-- [ ] **Google Search Console.** Find out whose Google account owns the `sozowellness.institute` property, and make sure an account the practice controls is an owner.
-- [ ] **Squarespace billing.** Note when the website plan renews, turn on domain auto-renew with a working card, and export anything worth keeping from the old site.
-- [ ] Optional, the evening before: do step 3.1 (nameservers) early. Visitors keep seeing the Squarespace site because its records are DNS only, and the domain is Active by morning.
+- [ ] **Squarespace billing** (15 min). In Squarespace, note when the website plan renews and whether the domain is billed separately. Turn on **auto-renew for the domain** with a working card.
+- [ ] **Export the old site** (15 min). Save anything worth keeping before the plan is cancelled: form submissions, blog posts, images that aren't in the new site.
+- [ ] **Check Claude's changes are merged** (programs, Good Faith Estimate if needed) and the Cloudflare deploy after them is green.
+- [ ] Optional, the evening before launch: do step 4.1 (nameservers) early. Visitors keep seeing the Squarespace site overnight because its records are DNS only, and the domain is Active by morning.
 
-## 3. Launch day
+## 4. Launch day
 
-In this order, starting around 7:00. Until step 3.4 the old Squarespace site stays live, so nothing is broken if you stop partway.
+Start around 7:00 am. Until step 4.4 the old Squarespace site stays live, so nothing breaks if you stop partway. Don't start a step until the one before has passed its check.
 
-1. [ ] **Switch the nameservers.** In **Squarespace → Domains → sozowellness.institute → DNS → Nameservers**, use custom nameservers:
+1. [ ] **Switch the nameservers** (Jac, 10 min, then wait). In **Squarespace → Domains → sozowellness.institute → DNS → Nameservers**, choose **Use custom nameservers**:
    - add `jihoon.ns.cloudflare.com` and `venus.ns.cloudflare.com`
    - remove `ns-cloud-b1.googledomains.com`, `ns-cloud-b2.googledomains.com`, `ns-cloud-b3.googledomains.com` and `ns-cloud-b4.googledomains.com`
 
-   Wait until Cloudflare shows the domain as **Active** (usually minutes, sometimes a few hours; Cloudflare emails when it is).
+   Check: Cloudflare shows the domain as **Active** (usually minutes, sometimes a few hours; Cloudflare emails when it is). If it isn't Active by 9:00, stop here and continue the next morning.
 
-2. [ ] **Keep the extras off.** For the domain, check that Email Address Obfuscation (Scrape Shield), Rocket Loader (Speed), Web Analytics and Bot Fight Mode are off. Some of these only show once the domain is Active.
-3. [ ] **Open the site to search engines.** In **Workers & Pages → sozo → Settings → Build → Variables**, set `PRE_LAUNCH` to `false`, then redeploy (**Deployments → Retry deployment**). The workers.dev copy still sends `X-Robots-Tag: noindex`, so doing this before the switch-over is safe, and the real address is indexable from its first minute. Check it:
+2. [ ] **Keep the extras off** (Jac, 5 min). For the domain, check that Email Address Obfuscation (Scrape Shield), Rocket Loader (Speed), Web Analytics and Bot Fight Mode are off. Some of these only show once the domain is Active. They add code to pages, which breaks the site's no-tracking rule and its security policy.
+3. [ ] **Open the site to search engines** (Jac, 10 min). In **Workers & Pages → sozo → Settings → Build → Variables**, set `PRE_LAUNCH` to `false`, then redeploy (**Deployments → Retry deployment**). The workers.dev copy still sends `X-Robots-Tag: noindex`, so this is safe before the switch-over, and the real address is indexable from its first minute.
 
-   ```bash
-   PRE_LAUNCH=false npm run build && npm run check:site -- https://sozo.virginiacorbett-sozo.workers.dev --launched
-   ```
+   Check (Claude): `PRE_LAUNCH=false npm run build && npm run check:site -- https://sozo.virginiacorbett-sozo.workers.dev --launched` passes. If not, set `PRE_LAUNCH` back to `true` and redeploy.
 
-4. [ ] **Point www at the new site (the switch-over).** In **DNS → Records**, delete the `www` CNAME (`ext-sq.squarespace.com`). Then in **Workers & Pages → sozo → Settings → Domains & Routes**, add the custom domain `www.sozowellness.institute`. Cloudflare creates its record and certificate. To undo: remove the custom domain and put the `www` CNAME back (DNS only).
-5. [ ] **Bare domain → www.** In **DNS → Records**, delete the four `A @` records (198.185.159.x and 198.49.23.x) and the `_domainconnect` CNAME, then add type `AAAA`, name `@`, IPv6 address `100::`, **Proxied**. In **Rules → Redirect Rules**, create a rule (the "Redirect from root to WWW" template does this): `sozowellness.institute/*` goes to `https://www.sozowellness.institute/${1}`, status **301**, keeping the query string. To undo: delete the `AAAA` record and restore the four `A` records.
-6. [ ] **HTTPS.** In **SSL/TLS**, set the mode to **Full (strict)** and turn on **Always Use HTTPS**. No HSTS yet (see section 4).
-7. [ ] **Run the launch check:**
+4. [ ] **Point www at the new site: the switch-over** (Jac, 10 min). In **DNS → Records**, delete the `www` CNAME (`ext-sq.squarespace.com`). Then in **Workers & Pages → sozo → Settings → Domains & Routes → Add → Custom domain**, add `www.sozowellness.institute`. Cloudflare creates its record and certificate.
+
+   Check: in a private window, <https://www.sozowellness.institute> shows the new site. To undo: remove the custom domain and put the `www` CNAME back (DNS only); the old site is back within minutes.
+
+5. [ ] **Bare domain → www** (Jac, 10 min). In **DNS → Records**, delete the four `A @` records (198.185.159.144, 198.185.159.145, 198.49.23.144, 198.49.23.145) and the `_domainconnect` CNAME, then add type `AAAA`, name `@`, IPv6 address `100::`, **Proxied**. In **Rules → Redirect Rules**, create a rule (the "Redirect from root to WWW" template does this): `sozowellness.institute/*` goes to `https://www.sozowellness.institute/${1}`, status **301**, keeping the query string.
+
+   Check: <http://sozowellness.institute/anxiety> ends at `https://www.sozowellness.institute/therapy/anxiety/`. To undo: delete the `AAAA` record and restore the four `A` records.
+
+6. [ ] **HTTPS** (Jac, 5 min). In **SSL/TLS → Overview**, set the mode to **Full (strict)**; in **SSL/TLS → Edge Certificates**, turn on **Always Use HTTPS**. No HSTS yet (section 5).
+
+   Check: <http://www.sozowellness.institute> redirects to `https://`, with no certificate warning.
+
+7. [ ] **Full launch check** (Claude, 15 min):
 
    ```bash
    PRE_LAUNCH=false npm run build && npm run check:site -- https://www.sozowellness.institute --launched --bare https://sozowellness.institute
    ```
 
-   Then by hand, on a phone and a laptop: the menu opens, the homepage videos play, a Book button opens Acuity, and the client portal link works.
+   It checks all 35 old addresses, the headers, the 404 page, robots, the crisis notice on every page, and that Cloudflare adds no scripts.
 
-8. [ ] **Google Search Console:** submit `https://www.sozowellness.institute/sitemap.xml`.
-9. [ ] Virginia looks over the live site and approves it.
+8. [ ] **Check by hand** (Jac, 15 min), on a phone and a laptop: the menu opens, the homepage videos play, a Book button opens Acuity, the client portal link works, the intake form opens, and the phone number dials.
+9. [ ] **Google Search Console** (Jac, 10 min). In the `sozowellness.institute` property: **Sitemaps** → enter `sitemap.xml` (the full address is `https://www.sozowellness.institute/sitemap.xml`) → **Submit**. Then **URL inspection** → paste `https://www.sozowellness.institute/` → **Request indexing**. The sitemap may show "Couldn't fetch" for a few hours before it changes to "Success".
+10. [ ] **Virginia looks over the live site and approves it.**
 
 **Full rollback**, if needed: in Squarespace, put the four `ns-cloud-b*.googledomains.com` nameservers back. That restores the old site, but can take minutes to a few hours to reach everyone. Every rollback depends on the Squarespace website plan, so keep it until the new site has run cleanly for two weeks.
 
-## 4. After launch
+## 5. After launch
 
-- [ ] The day after launch, once everything works over HTTPS: turn on **HSTS** with a short max-age first (1 month, include subdomains, no preload). Raise it to 12 months after a few weeks.
-- [ ] Turn off GitHub Pages (**Settings → Pages**) and delete `.github/workflows/deploy.yml`.
-- [ ] Set `"workers_dev": false` in `wrangler.jsonc` so the `*.workers.dev` copy goes away.
-- [ ] After a week, check Search Console for crawl errors and 404s, and turn on DNSSEC in Cloudflare (then add its DS record in Squarespace).
-- [ ] After two clean weeks, and after the export: cancel the **Squarespace website** plan. Keep the **domain** registration on auto-renew.
+- [ ] **Day after launch, HSTS** (Jac). Once everything works over HTTPS, in **SSL/TLS → Edge Certificates → HSTS**, turn it on with max-age **1 month**, include subdomains, **no preload**. Raise it to 12 months after a few weeks. (Browsers then refuse plain HTTP for that long, which is why it starts short.)
+- [ ] **Retire the preview** (Claude, then Jac). Claude deletes `.github/workflows/deploy.yml` and sets `"workers_dev": false` in `wrangler.jsonc` in one pull request. After merging, Jac turns off GitHub Pages in the repository's **Settings → Pages**.
+- [ ] **A week after launch, Search Console** (Jac, 20 min):
+  - **Indexing → Pages**: old addresses listed as "Page with redirect" are expected. Look for "Not found (404)" and send any to Claude to add a redirect.
+  - **Sitemaps**: shows Success, with about 50 pages discovered.
+  - **Performance**: searches start to show within a few days.
+- [ ] **A week after launch, DNSSEC** (Jac, 15 min). In Cloudflare, **DNS → Settings → Enable DNSSEC**, then add the DS record it shows in **Squarespace → Domains → sozowellness.institute → DNS → DNSSEC**.
+- [ ] **After two clean weeks, and after the export: cancel the Squarespace website plan** (Jac). Keep the **domain** registration on auto-renew.
 - [ ] Delete this file.

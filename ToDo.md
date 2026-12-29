@@ -7,9 +7,7 @@ Updated 28 December 2026, 11:55 pm Pacific. **The new site is live** at <https:/
 ## 1. This week
 
 - [ ] **HSTS** (Jac, the day after launch, if HTTPS has worked everywhere). **SSL/TLS → Edge Certificates → HSTS**: max-age **1 month**, include subdomains, **no preload**. Raise it to 12 months in February.
-- [ ] **Retire the preview copies** (Jac, 5 min, ready now). Merge the pull request "Retire the preview copies", then turn off GitHub Pages in the repository's **Settings → Pages**.
-- [ ] **Search Console access** (Jac, 2 min). **Settings → Users and permissions → Add user**: Jac's Google account as **Owner**.
-- [ ] **Cloudflare access** (Jac, 2 min). **Manage account → Members**: at least two people should be Super Administrators.
+- [ ] **Unpublish the GitHub Pages preview** (Jac, 1 min). Repository **Settings → Pages → ⋯ → Unpublish site**. Check: <https://crbtt.github.io/Sozo/> shows a 404.
 - [ ] **Domain auto-renew** (Jac, 2 min). In Squarespace, **Billing → Subscriptions → Domains**: auto-renew on, card current.
 - [ ] **Export the old site** (Jac, 15 min): form submissions, posts and images worth keeping.
 
@@ -36,6 +34,8 @@ Updated 28 December 2026, 11:55 pm Pacific. **The new site is live** at <https:/
 
 ## Done
 
+- [x] The right people have access to Search Console and Cloudflare (28 December).
+- [x] The public workers.dev copy is off and the GitHub Pages workflow is deleted (28 December).
 - [x] Launched 28 December 2026: `www` serves the new site, the bare domain redirects to it, HTTPS is always on, and Cloudflare adds no scripts.
 - [x] Site checked by hand by Jac and Virginia (28 December).
 - [x] Sitemap submitted in Search Console and indexing requested for the homepage (28 December).

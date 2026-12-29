@@ -1,7 +1,7 @@
 # Checks every pull request and every push to main: types, formatting, build, links
 # (under /Sozo/ and /), accessibility, behavior and visual fidelity. The built site and
 # the Playwright report are uploaded as workflow artifacts so reviewers can download them.
-# A push straight to main still deploys the preview; a red Check here says it needs a fix.
+# A push to main still deploys to Cloudflare; a red Check here says it needs a fix.
 name: Check
 
 on:

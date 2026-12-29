@@ -5,6 +5,8 @@
 {
   // Must match the Worker's name in the Cloudflare dashboard, or Workers Builds fail.
   "name": "sozo",
+  // Only www.sozowellness.institute serves the site; no public *.workers.dev copy.
+  "workers_dev": false,
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

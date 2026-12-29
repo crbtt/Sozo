@@ -2,8 +2,7 @@
 
 Static site for soZo Wellness Institute (Sewickley, PA), built with [Astro](https://astro.build) from the approved designs in `design-source/`. Plain CSS, no client-side framework, and almost no JavaScript (the mobile menu and the homepage videos only).
 
-- **Preview:** <https://crbtt.github.io/Sozo/> (GitHub Pages, temporary).
-- **Live site:** <https://www.sozowellness.institute> on Cloudflare, from launch day. See [docs/DEPLOY.md](docs/DEPLOY.md).
+- **Live site:** <https://www.sozowellness.institute> on Cloudflare. See [docs/DEPLOY.md](docs/DEPLOY.md).
 - **Style guide:** `/styleguide/` on any build (not linked from the site, not indexed).
 
 ## Setup

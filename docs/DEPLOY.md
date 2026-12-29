@@ -1,21 +1,10 @@
 # Deploying the soZo website
 
-The site builds into plain static files (HTML, CSS, images, two small scripts). Any static host can serve them. GitHub Pages is only a **temporary preview** for the team. The live site will run on **Cloudflare** (Workers with static assets, free plan) at **<https://www.sozowellness.institute>**.
+The site builds into plain static files (HTML, CSS, images, two small scripts). Any static host can serve them. The live site runs on **Cloudflare** (Workers with static assets, free plan) at **<https://www.sozowellness.institute>**.
 
-## 1. Turning on the preview (GitHub Pages)
+## 1. Looking at a change before it goes live
 
-The workflow `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages every time `main` changes. It needs a one-time setup by the repository owner:
-
-1. **Plan or visibility.** GitHub Pages works on a private repository only with a paid GitHub plan (GitHub Pro for a personal account). Otherwise the repository has to be public.
-2. In the repository on GitHub, open **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Open the **Actions** tab, choose **Deploy preview to GitHub Pages**, and click **Run workflow** (or merge anything into `main`).
-4. When it finishes (about two minutes), open **<https://crbtt.github.io/Sozo/>**.
-
-Things to know:
-
-- **The preview is public.** Anyone with the link can open it, even if the repository is private. It is hidden from search engines (every page says `noindex`, because `PRE_LAUNCH=true`), but it isn't secret. Search engines can't read `robots.txt` at `/Sozo/`, so `noindex` is what keeps the preview out of search results.
-- **Only `main` deploys.** To let another branch deploy too: **Settings → Environments → github-pages → Deployment branches and tags**, add the branch name, then run the workflow on that branch from the Actions tab. There is only one preview, so the last deploy wins.
-- **Pull requests don't deploy.** `.github/workflows/check.yml` builds each pull request and runs the tests. To look at a pull request's build before merging, open its check run on the **Actions** tab and download the `site-dist` artifact (the built site) or `playwright-report` (test results and screenshots).
+`.github/workflows/check.yml` builds each pull request and runs the tests. To look at a pull request's build before merging, open its check run on the **Actions** tab and download the `site-dist` artifact (the built site) or `playwright-report` (test results and screenshots). The GitHub Pages preview and the public `*.workers.dev` copy were retired after launch.
 
 ## 2. The live site on Cloudflare
 
@@ -73,5 +62,4 @@ Switch the nameservers first. As long as the Squarespace records are **DNS only*
 
 - The day after, if everything works over HTTPS, turn on **HSTS**: `max-age` 1 month, include subdomains, no preload. Raise it to 12 months after a few weeks.
 - Cancel the **Squarespace website** plan, but keep the **domain** registration on auto-renew.
-- Turn off GitHub Pages (**Settings → Pages**) and delete or disable `.github/workflows/deploy.yml`, so the preview doesn't compete with the real site.
-- Optional: set `"workers_dev": false` in `wrangler.jsonc` so the `*.workers.dev` copy goes away.
+- Turn off GitHub Pages (**Settings → Pages**). Its workflow is already deleted.

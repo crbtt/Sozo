@@ -8,14 +8,15 @@ Updated 28 December 2026, 11:55 pm Pacific. **The new site is live** at <https:/
 
 - [ ] **HSTS** (Jac, the day after launch, if HTTPS has worked everywhere). **SSL/TLS → Edge Certificates → HSTS**: max-age **1 month**, include subdomains, **no preload**. Raise it to 12 months in February.
 - [ ] **Unpublish the GitHub Pages preview** (Jac, 1 min). Repository **Settings → Pages → ⋯ → Unpublish site**. Check: <https://crbtt.github.io/Sozo/> shows a 404.
-- [ ] **Domain auto-renew** (Jac, 2 min). In Squarespace, **Billing → Subscriptions → Domains**: auto-renew on, card current.
-- [ ] **Export the old site** (Jac, 15 min): form submissions, posts and images worth keeping.
+- [ ] **Domain auto-renew** (Anna, 2 min). In Squarespace, **Billing → Subscriptions → Domains**: auto-renew on, card current.
+- [ ] **Export the old site** (Anna, 15 min): form submissions, posts and images worth keeping.
+
+- [ ] **Set Virginia up to make updates** (Jac, 10 min). Merge the pull request "Let Virginia update the site", invite Virginia's own GitHub account as a collaborator on this repository only, and do one small practice change together.
 
 ## 2. By mid-February
 
 - [ ] **One week after launch** (Jac, 20 min). In Search Console, **Indexing → Pages**: "Page with redirect" is expected; send any "Not found (404)" to Claude. In Cloudflare, **DNS → Settings**: enable DNSSEC, then add the DS record it shows in Squarespace's DNSSEC settings.
-- [ ] **Ask Squarespace about Acuity** (Jac, 15 min): do the Acuity subscription and the `sozowellnessinstitute.as.me` booking pages keep working if the website plan ends? The new site's Book buttons depend on them.
-- [ ] **Cancel the Squarespace website plan** (Jac), after two clean weeks, the export and a yes about Acuity. **It renews on 19 February 2027 for $192.** Keep the **domain** (paid to 4 February 2032) and **Acuity Scheduling** (paid to 20 December 2027).
+- [ ] **Cancel the Squarespace website plan** (Anna), any time from 12 January to 12 February 2027, after the export. **It renews on 19 February 2027 for $192.** Billing → Subscriptions → **Website** → Cancel subscription. Keep the **domain** (paid to 4 February 2032) and **Acuity Scheduling** (paid to 20 December 2027). Don't delete the Squarespace site or account: both subscriptions are managed from it.
 
 ## 3. Virginia, no deadline
 
@@ -34,6 +35,7 @@ Updated 28 December 2026, 11:55 pm Pacific. **The new site is live** at <https:/
 
 ## Done
 
+- [x] Acuity: Squarespace's help pages say booking keeps working after the website plan is cancelled (checked 29 December).
 - [x] The right people have access to Search Console and Cloudflare (28 December).
 - [x] The public workers.dev copy is off and the GitHub Pages workflow is deleted (28 December).
 - [x] Launched 28 December 2026: `www` serves the new site, the bare domain redirects to it, HTTPS is always on, and Cloudflare adds no scripts.

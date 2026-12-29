@@ -62,15 +62,16 @@ Switch the nameservers first. As long as the Squarespace records are **DNS only*
 
 1. In **Squarespace → Domains → sozowellness.institute → DNS → Nameservers**, switch to the two Cloudflare nameservers that Cloudflare shows (for this account: `jihoon.ns.cloudflare.com` and `venus.ns.cloudflare.com`). The domain stays registered at Squarespace. Wait until Cloudflare shows the domain as **Active**: usually minutes, sometimes a few hours.
 2. Check that **Email Address Obfuscation**, **Rocket Loader** and **Web Analytics** are off for the domain.
-3. Delete the `www` CNAME to Squarespace, then in the Worker's **Settings → Domains & Routes** add the custom domain `www.sozowellness.institute`.
-4. Delete the bare domain's Squarespace records (four `A @` records and the `_domainconnect` CNAME; also any `HTTPS @` record, though Cloudflare's import left it out). Add a proxied DNS record for it (`AAAA @ 100::`) and a **Redirect Rule** sending every request for `sozowellness.institute/*` to `https://www.sozowellness.institute/${1}` with status 301, keeping the query string (the "Redirect from root to WWW" template).
-5. In the Worker's build settings, set `PRE_LAUNCH` to `false` and redeploy.
-6. Check: `PRE_LAUNCH=false npm run build && npm run check:site -- https://www.sozowellness.institute --launched --bare https://sozowellness.institute` (every redirect, the bare domain → www, headers, 404, robots, no added scripts); then by hand, the menu and homepage videos work.
-7. **HTTPS.** In **SSL/TLS**, set the mode to **Full (strict)** and turn on **Always Use HTTPS**. Once everything works over HTTPS, turn on **HSTS** (`max-age` 12 months, include subdomains, no preload at first).
+3. In the Worker's build settings, set `PRE_LAUNCH` to `false` and redeploy.
+4. Delete the `www` CNAME to Squarespace, then in the Worker's **Settings → Domains & Routes** add the custom domain `www.sozowellness.institute`.
+5. **HTTPS.** In **SSL/TLS**, set the mode to **Full (strict)** and turn on **Always Use HTTPS**. Do this before the next step, so plain `http://` addresses on the bare domain reach the redirect rule.
+6. Delete the bare domain's Squarespace records (four `A @` records and the `_domainconnect` CNAME; also any `HTTPS @` record, though Cloudflare's import left it out). Add a proxied DNS record for it (`AAAA @ 100::`) and a **Redirect Rule** sending every request for `sozowellness.institute/*` to `https://www.sozowellness.institute/${1}` with status 301, keeping the query string (the "Redirect from root to WWW" template).
+7. Check: `PRE_LAUNCH=false npm run build && npm run check:site -- https://www.sozowellness.institute --launched --bare https://sozowellness.institute` (every redirect, the bare domain → www, headers, 404, robots, no added scripts); then by hand, the menu and homepage videos work.
 8. **Search.** In Google Search Console, submit `https://www.sozowellness.institute/sitemap.xml`.
 
 ### After launch
 
+- The day after, if everything works over HTTPS, turn on **HSTS**: `max-age` 1 month, include subdomains, no preload. Raise it to 12 months after a few weeks.
 - Cancel the **Squarespace website** plan, but keep the **domain** registration on auto-renew.
 - Turn off GitHub Pages (**Settings → Pages**) and delete or disable `.github/workflows/deploy.yml`, so the preview doesn't compete with the real site.
 - Optional: set `"workers_dev": false` in `wrangler.jsonc` so the `*.workers.dev` copy goes away.

@@ -1,5 +1,6 @@
 # Notes for Claude
 
+- **When Virginia, or anyone who doesn't code, asks for a website change, follow [docs/UPDATING.md](docs/UPDATING.md):** plain language, a preview first, and nothing goes live until they say "publish". Virginia Corbett is the owner, so a wording change Virginia asks for is approved copy.
 - **Commands:** `npm run build` first, then `npm test`, `npm run test:visual`, `npm run test:links`, `npm run check`, `npm run format`. In this repo's cloud sessions set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to the preinstalled Chromium (`/opt/pw-browsers/chromium-*/chrome-linux*/chrome`).
 - **Copy is owner-approved.** Don't change wording, punctuation, ® marks or capitalization ("soZo" in prose, "SoZo" where the design uses it). Topic page copy (`src/data/topic-pages.json`, shown on the anxiety, depression, trauma, grief and ADHD pages) is the practice's own text; change it only when the owner asks.
 - **No tracking, analytics, embeds or third-party scripts or fonts.** The privacy test enforces this.

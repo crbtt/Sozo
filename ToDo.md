@@ -1,6 +1,8 @@
 # To do before and after launch
 
-Current as of 29 December 2026. **The site has not launched yet**: `www.sozowellness.institute` is still served by Squarespace, and its nameservers are still Google's. Everything on the Cloudflare side is ready. The Worker serves the current `main` at <https://sozo.virginiacorbett-sozo.workers.dev> (all 777 pre-launch checks passed again on 29 December), and `sozowellness.institute` is added to Cloudflare, waiting for the nameserver switch. Full background is in [docs/DEPLOY.md](docs/DEPLOY.md).
+Current as of 29 December 2026 (evening). **The site has not launched yet**: `www.sozowellness.institute` is still served by Squarespace, and its nameservers are still Google's. Everything on the Cloudflare side is ready. The Worker serves the current `main` at <https://sozo.virginiacorbett-sozo.workers.dev> (all 777 pre-launch checks passed again on 29 December), and `sozowellness.institute` is added to Cloudflare, waiting for the nameserver switch. Full background is in [docs/DEPLOY.md](docs/DEPLOY.md).
+
+**Deadline:** the Squarespace website plan renews on **19 February 2027** ($192 a year). Launch by about 3 February so the new site has two clean weeks before the plan is cancelled, or the practice pays for another year.
 
 Who does what: **Virginia** owns decisions and wording; **Jac** (John) does Cloudflare, Squarespace, Google Search Console and GitHub; **Claude** (a Claude Code session) can do anything in the repository and run `npm run check:site`. Tick items off here as you go, and delete this file after launch.
 
@@ -26,7 +28,7 @@ Search Console is where Google reports how the site shows up in search, and wher
 
 **Found on 29 December:** the practice's Gmail has no Search Console property. The site's existing Search Console connection was made with **Anna Edwards' Google account** (Squarespace → Settings → Third Party Tools → Connected Accounts; this is also where the Search Keywords figures in Squarespace's Analytics come from). The domain's DNS also has a Google verification record (`google-site-verification=Q1fc8vpK…`, from Squarespace's "Domain Connect to Google" preset), probably made in the same step. Leave that Squarespace connection alone: it stops by itself when the old site goes.
 
-1. [ ] **Make the practice a verified owner (doesn't need Anna).** Sign in to <https://search.google.com/search-console> with the practice's Google account. Choose **Add property → Domain** and enter `sozowellness.institute` (no `www`, no `https://`). If someone already owns the property, adding it this way makes the practice a second verified owner of the same property, with the same data. Google shows a TXT record starting `google-site-verification=`. Add it in **both** places, so it works before and after the nameserver switch:
+1. [x] **Make the practice a verified owner (doesn't need Anna).** Done 29 December: verified, with the new TXT record (`google-site-verification=tqFHc-UtU…`) in both Squarespace and Cloudflare. How it was done: sign in to <https://search.google.com/search-console> with the practice's Google account. Choose **Add property → Domain** and enter `sozowellness.institute` (no `www`, no `https://`). If someone already owns the property, adding it this way makes the practice a second verified owner of the same property, with the same data. Google shows a TXT record starting `google-site-verification=`. Add it in **both** places, so it works before and after the nameserver switch:
    - **Squarespace → Domains → sozowellness.institute → DNS → Custom records → Add record**: type TXT, host `@`, value as Google shows it.
    - **Cloudflare → sozowellness.institute → DNS → Records → Add record**: type TXT, name `@`, same value.
 
@@ -40,11 +42,16 @@ Search Console is where Google reports how the site shows up in search, and wher
 ## 3. Other preparation (Jac)
 
 - [x] Cloudflare account owned by the practice (Virginia's), with Jac invited as a member.
+- [ ] **Name the Cloudflare account and add a second admin** (5 min). It's called "Default account"; rename it "soZo Wellness Institute" (account menu → **Manage account → Configurations**). Check **Manage account → Members**: if the only Super Administrator is Virginia's own email, invite the practice's Gmail as a second Super Administrator so access doesn't hang on one person's email.
 - [x] Repository connected in **Workers & Pages** (project `sozo`, branch `main`) with `PRE_LAUNCH=true`.
 - [x] The `*.workers.dev` copy checked: 777 checks passed (24 and 29 December).
-- [x] `sozowellness.institute` added (free plan), with the four TXT records (`google-site-verification`, `v=spf1 -all`, `_dmarc`, `_domainkey`) and Squarespace's records (four `A @`, `www`, `_domainconnect`) all set to **DNS only**. Squarespace's `HTTPS @` record wasn't imported, so there's nothing to delete for it.
+- [x] `sozowellness.institute` added (free plan), with the four TXT records (`google-site-verification`, `v=spf1 -all`, `_dmarc`, `_domainkey`) and Squarespace's records (four `A @`, `www`, `_domainconnect`) all set to **DNS only**. Squarespace's `HTTPS @` record wasn't imported, so there's nothing to delete for it. Cloudflare's overview currently says "Waiting for your registrar to propagate your new nameservers" and shows a "Proxy DNS records" warning: both are expected until launch day. Ignore the warning; the records stay DNS only until step 4.4.
 - [x] DNSSEC is off at Squarespace, so the nameservers can change at any time.
-- [ ] **Squarespace billing** (15 min). In Squarespace, note when the website plan renews and whether the domain is billed separately. Turn on **auto-renew for the domain** with a working card.
+- [x] **Squarespace billing checked** (29 December). Three subscriptions, all in Virginia's Squarespace account:
+  - **Domain** `sozowellness.institute`: paid up, renews 4 February 2032 for $35. Keep it.
+  - **Website** plan: renews 19 February 2027 for $192 a year. This is the one to cancel after launch.
+  - **Acuity Scheduling** (Standard): renewed 20 December 2026, next 20 December 2027 for $324 a year. **Keep it**: the new site's Book buttons go to Acuity (`sozowellnessinstitute.as.me`). It's tied to the Squarespace site, so check it keeps working before cancelling the website plan (section 5).
+- [ ] **Domain auto-renew** (2 min). In **Settings → Billing → Subscriptions → Domains**, check auto-renew is on and the card on file is current, so 2032 doesn't catch anyone out.
 - [ ] **Export the old site** (15 min). Save anything worth keeping before the plan is cancelled: form submissions, blog posts, images that aren't in the new site.
 - [ ] **Check Claude's changes are merged** (programs, Good Faith Estimate if needed) and the Cloudflare deploy after them is green.
 - [ ] Optional, the evening before launch: do step 4.1 (nameservers) early. Visitors keep seeing the Squarespace site overnight because its records are DNS only, and the domain is Active by morning.
@@ -99,5 +106,6 @@ Start around 7:00 am. Until step 4.4 the old Squarespace site stays live, so not
   - **Sitemaps**: shows Success, with about 50 pages discovered.
   - **Performance**: searches start to show within a few days.
 - [ ] **A week after launch, DNSSEC** (Jac, 15 min). In Cloudflare, **DNS → Settings → Enable DNSSEC**, then add the DS record it shows in **Squarespace → Domains → sozowellness.institute → DNS → DNSSEC**.
-- [ ] **After two clean weeks, and after the export: cancel the Squarespace website plan** (Jac). Keep the **domain** registration on auto-renew.
+- [ ] **Before cancelling the website plan, protect Acuity** (Jac, 15 min). Ask Squarespace support (or check Acuity's own billing page) whether the Acuity Scheduling subscription and the `sozowellnessinstitute.as.me` booking pages keep working once the website plan ends. Don't cancel until the answer is yes, or Acuity is moved to its own billing.
+- [ ] **After two clean weeks, after the export, and before 19 February 2027: cancel the Squarespace website plan** (Jac). In **Settings → Billing → Subscriptions → Website**, turn off auto-renew or cancel. Keep the **domain** and **Acuity Scheduling** subscriptions.
 - [ ] Delete this file.

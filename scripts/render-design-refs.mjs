@@ -11,6 +11,10 @@
 // "Online booking is coming soon") follows bookingUrl in src/config.ts, as the
 // site does: with an https:// booking link those blocks are left out.
 //
+// The designs draw every signature program card without a "Coming soon" label.
+// Programs with comingSoon: true in src/data/programs.json get the label here,
+// styled as in src/components/ProgramCards.astro, so the references follow the data.
+//
 // Usage: npm run refs            (all pages)
 //        npm run refs -- LabFamily (only files whose name contains "LabFamily")
 import { readdir, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
@@ -32,6 +36,22 @@ export async function readBooking() {
   const url = match[1].trim();
   const bookByPhone = !/^https:\/\//i.test(url);
   return { bookByPhone, bookHref: bookByPhone ? 'tel:+14122138195' : url };
+}
+
+/** Names of the signature programs marked comingSoon in src/data/programs.json. */
+export async function readComingSoon() {
+  const { programs } = JSON.parse(await readFile(path.join(root, 'src/data/programs.json'), 'utf8'));
+  return programs.filter((p) => p.comingSoon).map((p) => p.name);
+}
+
+const COMING_SOON_LABEL =
+  '<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.5; font-weight: 600; color: #2B5F65">Coming soon</p>';
+
+/** Put the "Coming soon" label above the title of each named program card. */
+export function addComingSoon(src, names) {
+  return src.replace(/(<li\b[^>]*>)(<h3\b[^>]*>([^<]*)<\/h3>)/g, (card, li, title, name) =>
+    names.includes(name.trim()) ? li + COMING_SOON_LABEL + title : card,
+  );
 }
 
 /** Turn a design file into plain HTML a browser renders faithfully. */
@@ -64,6 +84,7 @@ const files = (await readdir(pagesDir))
   .sort();
 
 const booking = await readBooking();
+const comingSoon = await readComingSoon();
 console.log(booking.bookByPhone ? 'booking by phone' : `online booking: ${booking.bookHref}`);
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch({
@@ -75,7 +96,8 @@ const page = await browser.newPage({ viewport: { width: WIDTH, height: 900 }, de
 for (const file of files) {
   const tmp = path.join(pagesDir, `.render-${file}`);
   try {
-    await writeFile(tmp, unwrapDesign(await readFile(path.join(pagesDir, file), 'utf8'), booking));
+    const design = await readFile(path.join(pagesDir, file), 'utf8');
+    await writeFile(tmp, addComingSoon(unwrapDesign(design, booking), comingSoon));
     await page.goto(pathToFileURL(tmp).href, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     const out = path.join(outDir, file.replace('.dc.html', '.png'));

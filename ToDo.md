@@ -7,11 +7,10 @@ Updated 28 December 2026, 11:55 pm Pacific. **The new site is live** at <https:/
 ## 1. This week
 
 - [ ] **HSTS** (Jac, the day after launch, if HTTPS has worked everywhere). **SSL/TLS → Edge Certificates → HSTS**: max-age **1 month**, include subdomains, **no preload**. Raise it to 12 months in February.
-- [ ] **Unpublish the GitHub Pages preview** (Jac, 1 min). Repository **Settings → Pages → ⋯ → Unpublish site**. Check: <https://crbtt.github.io/Sozo/> shows a 404.
 - [ ] **Domain auto-renew** (Anna, 2 min). In Squarespace, **Billing → Subscriptions → Domains**: auto-renew on, card current.
 - [ ] **Export the old site** (Anna, 15 min): form submissions, posts and images worth keeping.
 
-- [ ] **Set Virginia up to make updates** (Jac, 10 min). Merge the pull request "Let Virginia update the site", invite Virginia's own GitHub account as a collaborator on this repository only, and do one small practice change together.
+- [ ] **Set Virginia up to make updates** (Jac, 10 min). Invite Virginia's own GitHub account as a collaborator on this repository only, and do one small practice change together.
 
 ## 2. By mid-February
 
@@ -35,6 +34,7 @@ Updated 28 December 2026, 11:55 pm Pacific. **The new site is live** at <https:/
 
 ## Done
 
+- [x] GitHub Pages preview unpublished; the guide for Virginia's updates ([docs/UPDATING.md](docs/UPDATING.md)) is merged (29 December).
 - [x] Acuity: Squarespace's help pages say booking keeps working after the website plan is cancelled (checked 29 December).
 - [x] The right people have access to Search Console and Cloudflare (28 December).
 - [x] The public workers.dev copy is off and the GitHub Pages workflow is deleted (28 December).

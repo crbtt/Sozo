@@ -7,6 +7,10 @@
   "name": "sozo",
   // Only www.sozowellness.institute serves the site; no public *.workers.dev copy.
   "workers_dev": false,
+  // Each branch gets its own preview link, posted on its pull request (Cloudflare Worker
+  // Previews). Previews are public links but send X-Robots-Tag: noindex.
+  "preview_urls": true,
+  "previews": {},
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
